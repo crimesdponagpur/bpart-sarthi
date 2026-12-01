@@ -155,9 +155,17 @@ var TEXT = (function () {
     var acc = p.slice(i).replace(/^\n?आर[ाो]?प[ेीि]+(?:[\s:ः\-]*\(?\s*विर[ुू]?द्?ध\s*\)?)?[\s:ः\-]*/, '');
     var accAll = p.slice(i);
     if (/निष्पन्न/.test(accAll)) return true;
-    if (acc.trim().length < 4) return /\S{4,}/.test(accAll.replace(/^\n?आर[ाो]?प[ेीि]+/, '')) && !/अज्ञात/.test(accAll);
+    var UNK = /अज्ञा+त|अग्यात|अनोळखी|अनोळखि|माहीत\s*नाही|माहित\s*नाही|नाव\s*माही?ि?त/;
+    if (acc.trim().length < 4) return /\S{4,}/.test(accAll.replace(/^\n?आर[ाो]?प[ेीि]+/, '')) && !UNK.test(accAll);
     var ls = acc.split('\n').filter(function (l) { return l.trim(); });
-    var real = ls.filter(function (l) { return !/अज्ञात|अनोळखी|माहीत\s*नाही|नाव\s*माहीत/.test(l) && /[\u0900-\u097F]{3,}/.test(l); });
+    var real = ls.filter(function (l) {
+      if (UNK.test(l) || !/[\u0900-\u097F]{3,}/.test(l)) return false;
+      // "गुन्हा उघड", "मिळून आली" अशा स्थिती-ओळी नावे नाहीत
+      if (/^\s*(?:गुन्हा\s*)?(?:उघड|अउघड|मिळून\s*आल[ीा]|मिळुन\s*आल[ीा]|फरार|मृत)\s*[-–.]?\s*$/.test(l)) return false;
+      // नाव नसलेला "ट्रक / बस ... चा चालक" = आरोपी अजून निष्पन्न नाही
+      if (/चालक\s*[-–.]?\s*$/.test(l) && !/नामे|नाव/.test(l)) return false;
+      return true;
+    });
     return real.length > 0;
   }
 
