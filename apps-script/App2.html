@@ -19,6 +19,7 @@ var drop = $('drop');
 ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('hover'); }); });
 drop.addEventListener('drop', function (e) { addLocalFiles(e.dataTransfer.files); });
 function renderFiles() {
+  setTimeout(function () { if (typeof renderMonthPick === 'function') renderMonthPick(); }, 0);
   setTimeout(function () { if (typeof syncRestart === 'function') syncRestart(); }, 0);
   $('flist').innerHTML = S.files.map(function (f, i) {
     return '<div class="fitem"><span class="badge">' + (f.driveId ? 'Drive' : 'फाईल') + '</span><div class="nm" title="' + esc(f.name) + '">' + esc(f.name) + '</div>' +
@@ -93,6 +94,7 @@ function renderLog() {
 function updateMergeBox() { if (typeof syncRestart === 'function') syncRestart(); $('mergeBox').classList.toggle('hide', !S.records.length); $('procBtn').textContent = S.records.length && (document.querySelector('input[name=pmode]:checked') || {}).value !== 'fresh' ? 'अद्ययावत फाईल जोडा →' : 'वर्गीकरण करा →'; }
 document.addEventListener('change', function (e) { if (e.target.name === 'pmode') updateMergeBox(); });
 $('procBtn').addEventListener('click', function () {
+  if (!S.month && !($('monthIn').value || '').trim()) { toast('आधी वर "माहे" निवडा', true); var mp = $('mpFiles'); if (mp) mp.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   var merge = S.records.length > 0 && ((document.querySelector('input[name=pmode]:checked') || {}).value !== 'fresh');
   if (S.records.length && !merge && !confirm('आधीचे सर्व काम पुसले जाईल. सुरू करायचे?')) return;
   busy(true, 'फाईल्स वाचत आहे व वर्गीकरण करत आहे…');
@@ -107,7 +109,7 @@ $('procBtn').addEventListener('click', function () {
     r.records = keepR; r.files = keepF;
     S.skipped = []; r.files.forEach(function (f) { (f.skipped || []).forEach(function (x) { S.skipped.push({ ps: f.ps, file: f.name, table: x.table, row: x.row, text: x.text }); }); });
     r.records.forEach(function (x) { x.hx0 = clone(x.hx); });
-    if (merge && r.month && S.month && r.month !== S.month && !confirm('फाईलचा महिना ' + r.month + ' आहे, पण चालू काम ' + S.month + ' चे आहे. तरीही मिसळायचे?')) return;
+    if (r.month && S.month && r.month !== S.month && !confirm('PS फाईल माहे ' + r.month + ' ची दिसते, पण तुम्ही माहे ' + S.month + ' निवडला आहे.\n\nतरीही माहे ' + S.month + ' मध्ये घ्यायची?\n(नाही दाबले तर वर योग्य महिना निवडा)')) return;
     if (merge) {
       var touched = {}; r.files.forEach(function (f) { touched[f.ps] = 1; });
       var m = mergeRecords(r.records, touched), txt = mergeText(m);
@@ -121,7 +123,7 @@ $('procBtn').addEventListener('click', function () {
       toast(r.records.length + ' नोंदी वाचल्या (' + r.files.map(function (f) { return PSU[f.ps] + ' ' + f.count; }).join(', ') + ')');
     }
     if (r.monthFromData) toast('फाईलच्या वरच्या ओळीत माहे ' + r.hdrMonth + ' लिहिले आहे, पण तारखा ' + r.month + ' च्या आहेत – ' + r.month + ' धरले');
-    S.month = (r.monthFromData ? r.month : ($('monthIn').value.trim() || S.month || r.month));
+    S.month = S.month || $('monthIn').value.trim() || r.month;
     $('monthIn').value = S.month;
     $('monthTag').textContent = 'माहे ' + (S.month || '—');
     renderFiles(); updateMergeBox(); renderLog();
@@ -563,20 +565,63 @@ document.addEventListener('click', function (e) {
 /* ---------- नव्याने सुरू करा ---------- */
 function restartWork() {
   if (!S.records.length && !S.files.length) { show('files'); return; }
-  var msg = 'चालू काम बंद करून नव्याने सुरू करायचे?\n\nतिन्ही PS च्या फाईल्स पुन्हा टाकाव्या लागतील. संग्रहात जतन केलेले महिने व शिकवलेले नियम तसेच राहतील.' +
+  var msg = 'चालू काम बंद करून नव्याने सुरू करायचे?\n\nयाच महिन्याच्या (' + (S.month || '') + ') तिन्ही PS च्या फाईल्स पुन्हा टाकाव्या लागतील. संग्रहात जतन केलेले महिने व शिकवलेले नियम तसेच राहतील.' +
     (S.records.length && S.arcDirty ? '\n\n⚠ या महिन्याचे काम अजून जतन केलेले नाही – ते पुसले जाईल.' : '');
   if (!confirm(msg)) return;
-  S.records = []; S.files = []; S.month = ''; S.skipped = []; S.log = []; S.gen = false; S.pvDone = false; S.arcDirty = false;
+  S.records = []; S.files = []; S.skipped = []; S.log = []; S.gen = false; S.pvDone = false; S.arcDirty = false;
   S.batch = { gaps: [], dups: {}, dupList: [] }; S.batchOk = false; S.lastMerge = null;
   S.qIds = []; S.qTotal = 0; S.qPos = 0; S.rvHead = ''; S.filter = 'all'; S.ps = ''; S.q = '';
   S.open = {}; S.edOpen = {}; S.ruleOpen = {}; S.collapsed = {}; _prevFor = null;
-  $('monthIn').value = ''; $('monthTag').textContent = 'माहे —'; try { $('fileIn').value = ''; } catch (e) {}
+  try { $('fileIn').value = ''; } catch (e) {}
   if ($('qF')) $('qF').value = ''; if ($('psF')) $('psF').value = '';
   renderFiles(); updateMergeBox(); renderLog(); renderSteps(); renderHome();
   show('files'); toast('नवीन सुरुवात – तिन्ही PS च्या फाईल्स निवडा');
 }
 document.addEventListener('click', function (e) { var b = e.target.closest('[data-restart]'); if (!b) return; e.stopPropagation(); $('bsheet').classList.remove('on'); restartWork(); }, true);
 function syncRestart() { var on = !!(S.records.length || S.files.length); Array.prototype.forEach.call(document.querySelectorAll('.restartBtn'), function (b) { b.classList.toggle('hide', !on); }); }
+
+/* ---------- माहे निवडा: आधी महिना, मग PS फाईल्स ---------- */
+var MP_DEFAULT = '';
+function renderMonthPick() {
+  var now = new Date(), cy = now.getFullYear(), k = monthKey(S.month) || MP_DEFAULT || (cy + '-' + ('0' + (now.getMonth() + 1)).slice(-2));
+  Array.prototype.forEach.call(document.querySelectorAll('.mpick'), function (box) {
+    box.querySelector('.mpM').innerHTML = MONTHS_MR.map(function (m, i) { var v = ('0' + (i + 1)).slice(-2); return '<option value="' + v + '"' + (k.slice(5) === v ? ' selected' : '') + '>' + m + '</option>'; }).join('');
+    box.querySelector('.mpY').innerHTML = [cy - 2, cy - 1, cy, cy + 1].map(function (y) { return '<option' + (+k.slice(0, 4) === y ? ' selected' : '') + '>' + y + '</option>'; }).join('');
+    box.querySelector('.mp-st').textContent = S.month ? 'चालू: माहे ' + S.month + (S.records.length ? ' · ' + S.records.length + ' नोंदी' : ' · फाईल्स अजून टाकल्या नाहीत') : 'आधी महिना निवडा, मग तिन्ही PS च्या फाईल्स टाका';
+    box.querySelector('.mpGo').textContent = S.month ? 'महिना बदला →' : 'हा महिना उघडा →';
+    box.parentNode.classList.toggle('need', !S.month);
+  });
+}
+// चालू काम शांतपणे जतन (app + Drive)
+function quietSave() {
+  var key = monthKey(S.month);
+  if (!S.records.length || !key || !S.arcDirty) return Promise.resolve();
+  var m = { key: key, month: S.month, savedAt: Date.now(), n: S.records.length, counts: psCounts(S.records), sum: monthSum(S.records), gen: !!S.gen, ok: S.records.filter(function (r) { return r.ok; }).length, records: S.records, log: S.log };
+  return ARC.put(m).then(function () {
+    S.arcDirty = false;
+    if (DRV.on()) return driveUp(m).then(function () { return rotateOld(); }).catch(function () {});
+  }).then(function () { toast('माहे ' + m.month + ' जतन झाले ✓'); });
+}
+function pickMonth(key) {
+  if (!key) return;
+  if (monthKey(S.month) === key) { show(S.records.length ? 'home' : 'files'); return; }
+  busy(true, 'मागचा महिना जतन करत आहे…');
+  quietSave().then(function () { return ARC.get(key); }).then(function (m) {
+    busy(false);
+    if (m && (m.records || m.drive)) { S.arcDirty = false; openMonth(key); return; }
+    // नवीन महिना – रिकामे काम
+    S.records = []; S.files = []; S.skipped = []; S.log = []; S.gen = false; S.pvDone = false; S.arcDirty = false;
+    S.batch = { gaps: [], dups: {}, dupList: [] }; S.batchOk = false; S.lastMerge = null; S.qIds = []; S.qTotal = 0; S.qPos = 0; S.rvHead = ''; S.open = {}; S.edOpen = {}; S.ruleOpen = {}; S.collapsed = {}; _prevFor = null;
+    S.month = keyLabel(key); $('monthIn').value = S.month; $('monthTag').textContent = 'माहे ' + S.month;
+    try { $('fileIn').value = ''; } catch (e) {}
+    renderFiles(); updateMergeBox(); renderLog(); renderSteps(); renderHome();
+    show('files'); toast('माहे ' + S.month + ' – आता तिन्ही PS च्या फाईल्स टाका');
+  }).catch(function (e) { busy(false); fail(e); });
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.mpGo'); if (!b) return;
+  var box = b.closest('.mpick'); pickMonth(box.querySelector('.mpY').value + '-' + box.querySelector('.mpM').value);
+});
 /* ---------- फोनसाठी खालचा मेनू ---------- */
 var BN_MAP = { home: 'home', files: 'files', queue: 'queue', review: 'more', reports: 'reports', hbt: 'reports', preview: 'reports', archive: 'more', rules: 'more', dash: 'more', typing: 'more' };
 function syncBnav() {

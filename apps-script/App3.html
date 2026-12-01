@@ -500,7 +500,7 @@ function renderHome() {
   ];
   $('hpath').innerHTML = st.map(function (x, i) { return '<button class="hstep' + (x.done ? ' done' : x.on ? ' cur' : '') + '" data-go="' + x.v + '"><div class="hn"><i>' + (x.done ? '✓' : i + 1) + '</i>' + x.t + '</div><div class="hs">' + esc(x.s) + '</div></button>'; }).join('');
   $('psHomeSub').textContent = n ? psGot + ' / 3 PS कडून' : '';
-  renderYStrip(); syncRestart();
+  renderYStrip(); syncRestart(); renderMonthPick();
   $('tiles').innerHTML = '';
   var d = n ? null : loadDraft();
   $('draftBox').innerHTML = (d && d.records && d.records.length) ? '<div class="card" style="border-color:var(--brand2)"><h2>अर्धवट काम सापडले</h2><p class="small muted" style="margin-top:0">' + (d.month ? 'माहे ' + esc(d.month) + ' · ' : '') + d.records.length + ' नोंदी · जतन: ' + new Date(d.t).toLocaleDateString('en-GB') + ' ' + new Date(d.t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '</p><div class="row"><button class="btn pri" data-draft="load">सुरू ठेवा</button><button class="btn" data-draft="del">काढून टाका</button></div></div>' : '';
@@ -523,11 +523,11 @@ function renderYStrip() {
     var ck = monthKey(S.month);
     $('ystrip').innerHTML = MONTHS_MR.map(function (m, i) {
       var k = y + '-' + ('0' + (i + 1)).slice(-2), cls = have[k] ? 'ok' : k === ck ? 'cur' : (+y * 100 + i + 1 > nowK ? 'fut' : '');
-      return '<div class="ym ' + cls + '"' + (have[k] ? ' data-open="' + k + '" title="उघडा"' : '') + '><b>' + ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टें', 'ऑक्टो', 'नोव्हें', 'डिसें'][i] + '</b>' + (have[k] ? '✓ ' + (have[k].n || '') : k === ck ? 'चालू' : '—') + '</div>';
+      return '<div class="ym ' + cls + '" data-k="' + k + '" style="cursor:' + (cls === 'fut' ? 'default' : 'pointer') + '" title="' + (have[k] ? 'जतन केलेला – उघडा' : 'हा महिना निवडा') + '"><b>' + ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टें', 'ऑक्टो', 'नोव्हें', 'डिसें'][i] + '</b>' + (have[k] ? '✓ ' + (have[k].n || '') : k === ck ? 'चालू' : '—') + '</div>';
     }).join('');
   });
 }
-$('ystrip').addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b && monthKey(S.month) !== b.dataset.open) openMonth(b.dataset.open); });
+$('ystrip').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b && !b.classList.contains('fut')) pickMonth(b.dataset.k); });
 $('v-home').addEventListener('click', function (e) {
   var d = e.target.closest('[data-draft]');
   if (d && d.dataset.draft === 'del') { lsDel('bps_draft'); try { localStorage.removeItem('bps_draft'); } catch (x) {} renderHome(); }

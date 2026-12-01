@@ -476,7 +476,7 @@ $('histIn').addEventListener('change', function () {
   };
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button[data-v]'), function (b) { if (I[b.dataset.v]) b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[b.dataset.v] + '</svg>'); });
   var sec = { home: 'काम', reports: 'निकाल', archive: 'साधने' };
-  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 01-12-2026 (4)</div>');
+  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 01-12-2026 (5)</div>');
   Object.keys(sec).forEach(function (v) { var b = document.querySelector('#tabs button[data-v="' + v + '"]'); if (b) b.insertAdjacentHTML('beforebegin', '<div class="navh">' + sec[v] + '</div>'); });
 })();
 /* न जतन केलेले काम: वरच्या माहे-चिपवर खूण + बंद करताना इशारा */
@@ -486,7 +486,7 @@ setInterval(function () {
   t.textContent = u ? base + ' ● न जतन – जतन करा' : base;
   t.style.cursor = u ? 'pointer' : ''; t.style.color = u ? '#ffc067' : ''; t.style.fontWeight = u ? '700' : '';
 }, 700);
-$('monthTag').addEventListener('click', function () { if (unsaved()) saveMonth(); });
+$('monthTag').addEventListener('click', function () { if (unsaved()) saveMonth(); else { show('home'); setTimeout(function () { var x = $('mpHome'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50); } });
 window.addEventListener('beforeunload', function (e) { if (unsaved()) { e.preventDefault(); e.returnValue = ''; return ''; } });
 /* सुरुवातीला: शेवटचा जतन केलेला (app मधील) महिना आपोआप उघडतो */
 function autoOpenSaved() {
@@ -494,10 +494,10 @@ function autoOpenSaved() {
   ARC.all().then(function (all) {
     var hot = (all || []).filter(function (m) { return m.records && m.records.length; }).sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); })[0];
     if (!hot || S.records.length) return;
-    S.records = hot.records; S.month = hot.month; S.gen = !!hot.gen; S.log = hot.log || [];
-    S.batch = CHECKS.batch(S.records); S.batchOk = true; S.arcDirty = false;
-    $('monthIn').value = S.month; $('monthTag').textContent = 'माहे ' + S.month;
-    renderHome(); renderSteps();
+    // शेवटचा जतन केलेला महिना आपोआप उघडत नाही – पुढचा महिना सुचवतो
+    var last = (all || []).map(function (m) { return m.key; }).sort().pop();
+    if (last) { var y = +last.slice(0, 4), mm = +last.slice(5) + 1; if (mm > 12) { mm = 1; y++; } MP_DEFAULT = y + '-' + ('0' + mm).slice(-2); }
+    renderHome();
   }).catch(function () {});
 }
 applyMode();

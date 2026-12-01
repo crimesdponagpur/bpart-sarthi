@@ -355,6 +355,9 @@ body.simple .adv{display:none!important}
 .psc .pst span.w{color:var(--warn);border-color:var(--warn)}
 .sugg{margin:8px 0 2px;padding:8px 10px;border:1px solid var(--ok);border-radius:10px;background:var(--okSoft)}.sugg .qq-h{color:var(--ok);font-weight:700;font-size:13.5px;margin-bottom:4px}.sugg .btn{display:block;width:100%;text-align:left;margin-top:4px;white-space:normal;height:auto;padding:6px 10px}
 .qquick{margin:8px 0 2px;padding:8px 10px;border:1px dashed var(--brand2);border-radius:10px;background:var(--brandSoft)}.qquick .qq-h{font-weight:700;font-size:13.5px;color:var(--brand)}.qquick textarea{width:100%;font-size:14px}
+.mpick{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.mpick .mp-l{display:flex;flex-direction:column;gap:2px}.mpick .mp-l b{font-size:16px}
+.mpick .mp-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mpick select{font-size:15px;padding:6px 10px;min-width:110px}
+.mpcard.need{border:2px solid var(--brand2);box-shadow:0 0 0 4px var(--brandSoft)}
 .why{font-size:12.5px;color:var(--muted);margin:3px 0 0;line-height:1.5}.why b{color:var(--ink);font-weight:600}.why .q{display:inline-block;background:var(--brandSoft);color:var(--brand);border-radius:6px;padding:0 6px;margin-right:4px;font-weight:700}
 .psc .pst span.g{color:var(--ok);border-color:var(--ok)}
 .tplg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
@@ -484,6 +487,7 @@ body.simple .adv{display:none!important}
       </div>
       <div class="hpath" id="hpath"></div>
     </div>
+    <div class="card mpcard" id="mpHome"><div class="mpick"><div class="mp-l"><b>कोणत्या महिन्याचे काम?</b><span class="small muted mp-st"></span></div><div class="mp-r"><select class="mpM"></select><select class="mpY"></select><button class="btn pri sm mpGo">हा महिना उघडा →</button></div></div></div>
     <div id="draftBox"></div>
     <div id="skipBox"></div>
     <div id="arcHome" class="adv"></div>
@@ -492,7 +496,7 @@ body.simple .adv{display:none!important}
     <div class="card"><h2>PS कडून फाईल्स <span class="small muted" style="font-weight:400" id="psHomeSub"></span></h2><div id="psHome"></div></div>
     <div class="card"><h2>वर्ष <span id="ystripY"></span> <span class="small muted" style="font-weight:400">– जतन केलेले महिने</span></h2><div class="ystrip" id="ystrip"></div></div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (4)</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (5)</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -555,6 +559,7 @@ body.simple .adv{display:none!important}
 
   <!-- FILES -->
   <section id="v-files" class="hide">
+    <div class="card mpcard" id="mpFiles"><div class="mpick"><div class="mp-l"><b>कोणत्या महिन्याचे काम?</b><span class="small muted mp-st"></span></div><div class="mp-r"><select class="mpM"></select><select class="mpY"></select><button class="btn pri sm mpGo">हा महिना उघडा →</button></div></div></div>
     <div class="card"><h2>कोणत्या PS ची फाईल आली?</h2><div id="psFiles"></div></div>
     <div class="card"><h2>PS साठी प्रमाणित नमुना (Word)</h2>
       <p class="small muted" style="margin-top:0">हा नमुना PS ला द्या. त्यातच B Part भरला तर app 100% अचूक वाचेल – रकाने, तक्ते व शीर्षक आधीच ठरलेले (Kruti Dev) आहेत.</p>
@@ -742,7 +747,7 @@ body.simple .adv{display:none!important}
   <!-- RULES -->
   <section id="v-rules" class="hide">
     <div class="card">
-      <h2>App पद्धत <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (4)</span></h2>
+      <h2>App पद्धत <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (5)</span></h2>
       <div class="seg" id="segMode"><button data-mode="simple">साधी (फक्त B Part)</button><button data-mode="full">सर्व साधने</button></div>
       <p class="muted small" style="margin-bottom:0">साधी पद्धत: मुख्य काम (फाईल्स → तपासणी → अहवाल) एवढेच. "सर्व साधने" निवडल्यास डॅशबोर्ड व टायपिंग ही अतिरिक्त साधने दिसतात.</p>
     </div>
@@ -4073,6 +4078,7 @@ var drop = $('drop');
 ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('hover'); }); });
 drop.addEventListener('drop', function (e) { addLocalFiles(e.dataTransfer.files); });
 function renderFiles() {
+  setTimeout(function () { if (typeof renderMonthPick === 'function') renderMonthPick(); }, 0);
   setTimeout(function () { if (typeof syncRestart === 'function') syncRestart(); }, 0);
   $('flist').innerHTML = S.files.map(function (f, i) {
     return '<div class="fitem"><span class="badge">' + (f.driveId ? 'Drive' : 'फाईल') + '</span><div class="nm" title="' + esc(f.name) + '">' + esc(f.name) + '</div>' +
@@ -4147,6 +4153,7 @@ function renderLog() {
 function updateMergeBox() { if (typeof syncRestart === 'function') syncRestart(); $('mergeBox').classList.toggle('hide', !S.records.length); $('procBtn').textContent = S.records.length && (document.querySelector('input[name=pmode]:checked') || {}).value !== 'fresh' ? 'अद्ययावत फाईल जोडा →' : 'वर्गीकरण करा →'; }
 document.addEventListener('change', function (e) { if (e.target.name === 'pmode') updateMergeBox(); });
 $('procBtn').addEventListener('click', function () {
+  if (!S.month && !($('monthIn').value || '').trim()) { toast('आधी वर "माहे" निवडा', true); var mp = $('mpFiles'); if (mp) mp.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   var merge = S.records.length > 0 && ((document.querySelector('input[name=pmode]:checked') || {}).value !== 'fresh');
   if (S.records.length && !merge && !confirm('आधीचे सर्व काम पुसले जाईल. सुरू करायचे?')) return;
   busy(true, 'फाईल्स वाचत आहे व वर्गीकरण करत आहे…');
@@ -4161,7 +4168,7 @@ $('procBtn').addEventListener('click', function () {
     r.records = keepR; r.files = keepF;
     S.skipped = []; r.files.forEach(function (f) { (f.skipped || []).forEach(function (x) { S.skipped.push({ ps: f.ps, file: f.name, table: x.table, row: x.row, text: x.text }); }); });
     r.records.forEach(function (x) { x.hx0 = clone(x.hx); });
-    if (merge && r.month && S.month && r.month !== S.month && !confirm('फाईलचा महिना ' + r.month + ' आहे, पण चालू काम ' + S.month + ' चे आहे. तरीही मिसळायचे?')) return;
+    if (r.month && S.month && r.month !== S.month && !confirm('PS फाईल माहे ' + r.month + ' ची दिसते, पण तुम्ही माहे ' + S.month + ' निवडला आहे.\n\nतरीही माहे ' + S.month + ' मध्ये घ्यायची?\n(नाही दाबले तर वर योग्य महिना निवडा)')) return;
     if (merge) {
       var touched = {}; r.files.forEach(function (f) { touched[f.ps] = 1; });
       var m = mergeRecords(r.records, touched), txt = mergeText(m);
@@ -4175,7 +4182,7 @@ $('procBtn').addEventListener('click', function () {
       toast(r.records.length + ' नोंदी वाचल्या (' + r.files.map(function (f) { return PSU[f.ps] + ' ' + f.count; }).join(', ') + ')');
     }
     if (r.monthFromData) toast('फाईलच्या वरच्या ओळीत माहे ' + r.hdrMonth + ' लिहिले आहे, पण तारखा ' + r.month + ' च्या आहेत – ' + r.month + ' धरले');
-    S.month = (r.monthFromData ? r.month : ($('monthIn').value.trim() || S.month || r.month));
+    S.month = S.month || $('monthIn').value.trim() || r.month;
     $('monthIn').value = S.month;
     $('monthTag').textContent = 'माहे ' + (S.month || '—');
     renderFiles(); updateMergeBox(); renderLog();
@@ -4617,20 +4624,63 @@ document.addEventListener('click', function (e) {
 /* ---------- नव्याने सुरू करा ---------- */
 function restartWork() {
   if (!S.records.length && !S.files.length) { show('files'); return; }
-  var msg = 'चालू काम बंद करून नव्याने सुरू करायचे?\n\nतिन्ही PS च्या फाईल्स पुन्हा टाकाव्या लागतील. संग्रहात जतन केलेले महिने व शिकवलेले नियम तसेच राहतील.' +
+  var msg = 'चालू काम बंद करून नव्याने सुरू करायचे?\n\nयाच महिन्याच्या (' + (S.month || '') + ') तिन्ही PS च्या फाईल्स पुन्हा टाकाव्या लागतील. संग्रहात जतन केलेले महिने व शिकवलेले नियम तसेच राहतील.' +
     (S.records.length && S.arcDirty ? '\n\n⚠ या महिन्याचे काम अजून जतन केलेले नाही – ते पुसले जाईल.' : '');
   if (!confirm(msg)) return;
-  S.records = []; S.files = []; S.month = ''; S.skipped = []; S.log = []; S.gen = false; S.pvDone = false; S.arcDirty = false;
+  S.records = []; S.files = []; S.skipped = []; S.log = []; S.gen = false; S.pvDone = false; S.arcDirty = false;
   S.batch = { gaps: [], dups: {}, dupList: [] }; S.batchOk = false; S.lastMerge = null;
   S.qIds = []; S.qTotal = 0; S.qPos = 0; S.rvHead = ''; S.filter = 'all'; S.ps = ''; S.q = '';
   S.open = {}; S.edOpen = {}; S.ruleOpen = {}; S.collapsed = {}; _prevFor = null;
-  $('monthIn').value = ''; $('monthTag').textContent = 'माहे —'; try { $('fileIn').value = ''; } catch (e) {}
+  try { $('fileIn').value = ''; } catch (e) {}
   if ($('qF')) $('qF').value = ''; if ($('psF')) $('psF').value = '';
   renderFiles(); updateMergeBox(); renderLog(); renderSteps(); renderHome();
   show('files'); toast('नवीन सुरुवात – तिन्ही PS च्या फाईल्स निवडा');
 }
 document.addEventListener('click', function (e) { var b = e.target.closest('[data-restart]'); if (!b) return; e.stopPropagation(); $('bsheet').classList.remove('on'); restartWork(); }, true);
 function syncRestart() { var on = !!(S.records.length || S.files.length); Array.prototype.forEach.call(document.querySelectorAll('.restartBtn'), function (b) { b.classList.toggle('hide', !on); }); }
+
+/* ---------- माहे निवडा: आधी महिना, मग PS फाईल्स ---------- */
+var MP_DEFAULT = '';
+function renderMonthPick() {
+  var now = new Date(), cy = now.getFullYear(), k = monthKey(S.month) || MP_DEFAULT || (cy + '-' + ('0' + (now.getMonth() + 1)).slice(-2));
+  Array.prototype.forEach.call(document.querySelectorAll('.mpick'), function (box) {
+    box.querySelector('.mpM').innerHTML = MONTHS_MR.map(function (m, i) { var v = ('0' + (i + 1)).slice(-2); return '<option value="' + v + '"' + (k.slice(5) === v ? ' selected' : '') + '>' + m + '</option>'; }).join('');
+    box.querySelector('.mpY').innerHTML = [cy - 2, cy - 1, cy, cy + 1].map(function (y) { return '<option' + (+k.slice(0, 4) === y ? ' selected' : '') + '>' + y + '</option>'; }).join('');
+    box.querySelector('.mp-st').textContent = S.month ? 'चालू: माहे ' + S.month + (S.records.length ? ' · ' + S.records.length + ' नोंदी' : ' · फाईल्स अजून टाकल्या नाहीत') : 'आधी महिना निवडा, मग तिन्ही PS च्या फाईल्स टाका';
+    box.querySelector('.mpGo').textContent = S.month ? 'महिना बदला →' : 'हा महिना उघडा →';
+    box.parentNode.classList.toggle('need', !S.month);
+  });
+}
+// चालू काम शांतपणे जतन (app + Drive)
+function quietSave() {
+  var key = monthKey(S.month);
+  if (!S.records.length || !key || !S.arcDirty) return Promise.resolve();
+  var m = { key: key, month: S.month, savedAt: Date.now(), n: S.records.length, counts: psCounts(S.records), sum: monthSum(S.records), gen: !!S.gen, ok: S.records.filter(function (r) { return r.ok; }).length, records: S.records, log: S.log };
+  return ARC.put(m).then(function () {
+    S.arcDirty = false;
+    if (DRV.on()) return driveUp(m).then(function () { return rotateOld(); }).catch(function () {});
+  }).then(function () { toast('माहे ' + m.month + ' जतन झाले ✓'); });
+}
+function pickMonth(key) {
+  if (!key) return;
+  if (monthKey(S.month) === key) { show(S.records.length ? 'home' : 'files'); return; }
+  busy(true, 'मागचा महिना जतन करत आहे…');
+  quietSave().then(function () { return ARC.get(key); }).then(function (m) {
+    busy(false);
+    if (m && (m.records || m.drive)) { S.arcDirty = false; openMonth(key); return; }
+    // नवीन महिना – रिकामे काम
+    S.records = []; S.files = []; S.skipped = []; S.log = []; S.gen = false; S.pvDone = false; S.arcDirty = false;
+    S.batch = { gaps: [], dups: {}, dupList: [] }; S.batchOk = false; S.lastMerge = null; S.qIds = []; S.qTotal = 0; S.qPos = 0; S.rvHead = ''; S.open = {}; S.edOpen = {}; S.ruleOpen = {}; S.collapsed = {}; _prevFor = null;
+    S.month = keyLabel(key); $('monthIn').value = S.month; $('monthTag').textContent = 'माहे ' + S.month;
+    try { $('fileIn').value = ''; } catch (e) {}
+    renderFiles(); updateMergeBox(); renderLog(); renderSteps(); renderHome();
+    show('files'); toast('माहे ' + S.month + ' – आता तिन्ही PS च्या फाईल्स टाका');
+  }).catch(function (e) { busy(false); fail(e); });
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.mpGo'); if (!b) return;
+  var box = b.closest('.mpick'); pickMonth(box.querySelector('.mpY').value + '-' + box.querySelector('.mpM').value);
+});
 /* ---------- फोनसाठी खालचा मेनू ---------- */
 var BN_MAP = { home: 'home', files: 'files', queue: 'queue', review: 'more', reports: 'reports', hbt: 'reports', preview: 'reports', archive: 'more', rules: 'more', dash: 'more', typing: 'more' };
 function syncBnav() {
@@ -5211,7 +5261,7 @@ function renderHome() {
   ];
   $('hpath').innerHTML = st.map(function (x, i) { return '<button class="hstep' + (x.done ? ' done' : x.on ? ' cur' : '') + '" data-go="' + x.v + '"><div class="hn"><i>' + (x.done ? '✓' : i + 1) + '</i>' + x.t + '</div><div class="hs">' + esc(x.s) + '</div></button>'; }).join('');
   $('psHomeSub').textContent = n ? psGot + ' / 3 PS कडून' : '';
-  renderYStrip(); syncRestart();
+  renderYStrip(); syncRestart(); renderMonthPick();
   $('tiles').innerHTML = '';
   var d = n ? null : loadDraft();
   $('draftBox').innerHTML = (d && d.records && d.records.length) ? '<div class="card" style="border-color:var(--brand2)"><h2>अर्धवट काम सापडले</h2><p class="small muted" style="margin-top:0">' + (d.month ? 'माहे ' + esc(d.month) + ' · ' : '') + d.records.length + ' नोंदी · जतन: ' + new Date(d.t).toLocaleDateString('en-GB') + ' ' + new Date(d.t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '</p><div class="row"><button class="btn pri" data-draft="load">सुरू ठेवा</button><button class="btn" data-draft="del">काढून टाका</button></div></div>' : '';
@@ -5234,11 +5284,11 @@ function renderYStrip() {
     var ck = monthKey(S.month);
     $('ystrip').innerHTML = MONTHS_MR.map(function (m, i) {
       var k = y + '-' + ('0' + (i + 1)).slice(-2), cls = have[k] ? 'ok' : k === ck ? 'cur' : (+y * 100 + i + 1 > nowK ? 'fut' : '');
-      return '<div class="ym ' + cls + '"' + (have[k] ? ' data-open="' + k + '" title="उघडा"' : '') + '><b>' + ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टें', 'ऑक्टो', 'नोव्हें', 'डिसें'][i] + '</b>' + (have[k] ? '✓ ' + (have[k].n || '') : k === ck ? 'चालू' : '—') + '</div>';
+      return '<div class="ym ' + cls + '" data-k="' + k + '" style="cursor:' + (cls === 'fut' ? 'default' : 'pointer') + '" title="' + (have[k] ? 'जतन केलेला – उघडा' : 'हा महिना निवडा') + '"><b>' + ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टें', 'ऑक्टो', 'नोव्हें', 'डिसें'][i] + '</b>' + (have[k] ? '✓ ' + (have[k].n || '') : k === ck ? 'चालू' : '—') + '</div>';
     }).join('');
   });
 }
-$('ystrip').addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b && monthKey(S.month) !== b.dataset.open) openMonth(b.dataset.open); });
+$('ystrip').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b && !b.classList.contains('fut')) pickMonth(b.dataset.k); });
 $('v-home').addEventListener('click', function (e) {
   var d = e.target.closest('[data-draft]');
   if (d && d.dataset.draft === 'del') { lsDel('bps_draft'); try { localStorage.removeItem('bps_draft'); } catch (x) {} renderHome(); }
@@ -5770,7 +5820,7 @@ $('histIn').addEventListener('change', function () {
   };
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button[data-v]'), function (b) { if (I[b.dataset.v]) b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[b.dataset.v] + '</svg>'); });
   var sec = { home: 'काम', reports: 'निकाल', archive: 'साधने' };
-  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 01-12-2026 (4)</div>');
+  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 01-12-2026 (5)</div>');
   Object.keys(sec).forEach(function (v) { var b = document.querySelector('#tabs button[data-v="' + v + '"]'); if (b) b.insertAdjacentHTML('beforebegin', '<div class="navh">' + sec[v] + '</div>'); });
 })();
 /* न जतन केलेले काम: वरच्या माहे-चिपवर खूण + बंद करताना इशारा */
@@ -5780,7 +5830,7 @@ setInterval(function () {
   t.textContent = u ? base + ' ● न जतन – जतन करा' : base;
   t.style.cursor = u ? 'pointer' : ''; t.style.color = u ? '#ffc067' : ''; t.style.fontWeight = u ? '700' : '';
 }, 700);
-$('monthTag').addEventListener('click', function () { if (unsaved()) saveMonth(); });
+$('monthTag').addEventListener('click', function () { if (unsaved()) saveMonth(); else { show('home'); setTimeout(function () { var x = $('mpHome'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50); } });
 window.addEventListener('beforeunload', function (e) { if (unsaved()) { e.preventDefault(); e.returnValue = ''; return ''; } });
 /* सुरुवातीला: शेवटचा जतन केलेला (app मधील) महिना आपोआप उघडतो */
 function autoOpenSaved() {
@@ -5788,10 +5838,10 @@ function autoOpenSaved() {
   ARC.all().then(function (all) {
     var hot = (all || []).filter(function (m) { return m.records && m.records.length; }).sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); })[0];
     if (!hot || S.records.length) return;
-    S.records = hot.records; S.month = hot.month; S.gen = !!hot.gen; S.log = hot.log || [];
-    S.batch = CHECKS.batch(S.records); S.batchOk = true; S.arcDirty = false;
-    $('monthIn').value = S.month; $('monthTag').textContent = 'माहे ' + S.month;
-    renderHome(); renderSteps();
+    // शेवटचा जतन केलेला महिना आपोआप उघडत नाही – पुढचा महिना सुचवतो
+    var last = (all || []).map(function (m) { return m.key; }).sort().pop();
+    if (last) { var y = +last.slice(0, 4), mm = +last.slice(5) + 1; if (mm > 12) { mm = 1; y++; } MP_DEFAULT = y + '-' + ('0' + mm).slice(-2); }
+    renderHome();
   }).catch(function () {});
 }
 applyMode();
