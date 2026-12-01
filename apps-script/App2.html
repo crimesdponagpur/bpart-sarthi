@@ -183,7 +183,7 @@ function whyHtml(r) {
     var m = String(r.rule || '').match(/^(ipc|s|x)(\d+)/), law = /^l-/.test(r.rule || '');
     why = m ? 'कलम ' + m[2] + (m[1] === 'ipc' ? ' भादवि' : ' बीएनएस') : law ? 'विशेष कायद्याचे नाव गुन्ह्यात आहे' : 'कलमांवरून';
   }
-  var secs = (r.secs || []).slice(0, 8).map(secLabel).join(', ');
+  var secs = (r.secs || []).map(function (x) { return String(x).split(':')[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 8).join(', ');
   return '<div class="why"><span class="q">का?</span>' + why + (secs && !r.manual ? ' · <span class="muted">कलमे: ' + esc(secs) + (r.acts && r.acts.length ? ' (' + esc(r.acts.map(function (x) { return ACTMR[x] || x; }).join(', ')) + ')' : '') + '</span>' : '') + '</div>';
 }
 function itemHtml(r, opt) {
@@ -315,17 +315,31 @@ function onReviewClick(e) {
   var qr = e.target.closest('[data-qremove]');
   if (qr && confirm('ही नोंद यादीतून काढायची? (PS च्या नवीन फाईलमध्ये ती नाही)')) { S.records = S.records.filter(function (x) { return x.id !== qr.dataset.qremove; }); S.qIds = S.qIds.filter(function (x) { return x !== qr.dataset.qremove; }); S.batch = CHECKS.batch(S.records); S.pvDone = false; renderQueue(); renderSteps(); return; }
   var qo = e.target.closest('[data-qok]'); if (qo) { qApprove(qo.dataset.qok); return; }
+  var sgb = e.target.closest('[data-sug]'); if (sgb) {
+    var rs = rec(sgb.dataset.sug), x = ((S.sugg || {})[rs.id] || [])[+sgb.dataset.i]; if (!x) return;
+    if (x.t === 'head') { rs.head = x.v; rs.manual = true; rs.rule = 'manual'; rs.subEdited = false; S.pvDone = false; renderQueue(); renderSteps(); toast('head बदलला ✓'); return; }
+    var ta2 = document.createElement('textarea'); ta2.dataset.ed = rs.id; ta2.dataset.k = x.k; ta2.value = x.v; sgb.closest('.qcard').appendChild(ta2); onReviewChange({ target: ta2 }); return;
+  }
+  var qx = e.target.closest('[data-qfix]'); if (qx) {
+    var rx = rec(qx.dataset.qfix), it = issuesOf(rx).filter(function (i) { return i.k === qx.dataset.k && i.qfix; })[0]; if (!it) return;
+    var f = it.qfix, ta = document.createElement('textarea'); ta.dataset.ed = rx.id; ta.dataset.k = f.k; ta.value = ((rx.u && rx.u[f.k]) || '').replace(f.from, f.to);
+    var host = qx.closest('.qcard'); host.appendChild(ta); onReviewChange({ target: ta }); return;
+  }
   var qs = e.target.closest('[data-qskip]'); if (qs) { var i = S.qIds.indexOf(qs.dataset.qskip); if (i >= 0) { S.qIds.splice(i, 1); S.qIds.push(qs.dataset.qskip); } renderQueue(); return; }
   var qh = e.target.closest('[data-qhead]'); if (qh) { var rq = rec(qh.dataset.qhead); rq.head = qh.dataset.h; rq.manual = true; rq.rule = 'manual'; rq.subEdited = false; S.pvDone = false; refreshView(); toast('head बदलला ✓'); return; }
 }
 function onReviewChange(e) {
   var ed = e.target.closest('textarea[data-ed]');
   if (ed) {
-    var rd = rec(ed.dataset.ed), k = ed.dataset.k, v = ed.value;
+    var rd = rec(ed.dataset.ed), k = ed.dataset.k, v = ed.value, prevV = rd.u ? rd.u[k] : '';
     rd.u = rd.u || {}; rd.ed = rd.ed || {}; rd.u0 = rd.u0 || {};
     if (!(k in rd.u0)) rd.u0[k] = rd.u[k];
     if (v === rd.u0[k]) { delete rd.ed[k]; delete rd.u0[k]; } else rd.ed[k] = v;
-    rd.u[k] = v; S.pvDone = false; toast('दुरुस्ती जतन ✓'); return;
+    rd.u[k] = v; S.pvDone = false;
+    if (k === 'crime') { learnEdit(prevV, v); if (!('crime0' in rd)) rd.crime0 = rd.crime; rd.crime = v === rd.u0.crime ? rd.crime0 : TEXT.u2k(v); if (v === rd.u0.crime) delete rd.crime0; var hb = rd.head; reclassify(rd); S.batch = CHECKS.batch(S.records); toast(rd.head !== hb ? 'दुरुस्ती जतन ✓ – head: ' + (rd.head || 'ठरला नाही') : 'दुरुस्ती जतन ✓'); }
+    else toast('दुरुस्ती जतन ✓');
+    if (ed.closest('.qcard')) { renderQueue(); renderSteps(); } else if (k === 'crime') { rerenderItem(rd.id); renderSteps(); }
+    return;
   }
   var hx = e.target.closest('[data-hx]');
   if (hx) { var rh = rec(hx.dataset.hx); rh.hx = rh.hx || {}; rh.hx[hx.dataset.k] = hx.value; S.pvDone = false; var card = hx.closest('.qcard'); if (card) updateChips(card, rh); renderSteps(); return; }
@@ -346,7 +360,7 @@ function onReviewChange(e) {
   var el = $('it-' + r.id); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 $('groups').addEventListener('click', onReviewClick); $('groups').addEventListener('change', onReviewChange);
-$('qList').addEventListener('click', onReviewClick); $('qList').addEventListener('change', onReviewChange);
+$('qList').addEventListener('click', onReviewClick); $('qList').addEventListener('change', onReviewChange); $('qFocus').addEventListener('click', onReviewClick); $('qFocus').addEventListener('change', onReviewChange);
 $('qList').addEventListener('input', function (e) { var t = e.target; if (t.dataset && t.dataset.hx) { var r = rec(t.dataset.hx); r.hx = r.hx || {}; r.hx[t.dataset.k] = t.value; S.pvDone = false; } });
 function saveRule(id, box) {
   var r = rec(id);

@@ -266,6 +266,96 @@ function diffHtml(r) {
   var cut = function (t) { t = String(t || '—').replace(/\n/g, ' '); return t.length > 150 ? t.slice(0, 150) + '…' : t; };
   return '<div class="simbox" style="border-color:var(--warn)"><div class="ttl">PS च्या नवीन फाईलमध्ये काय बदलले</div>' + r.chg.map(function (c) { return '<div class="small"><b>' + esc(c.label) + ':</b> <s class="muted">' + esc(cut(c.was)) + '</s> → ' + esc(cut(c.now)) + '</div>'; }).join('') + '</div>';
 }
+
+
+/* ---------- app स्वतः दुरुस्ती सुचवते (मागील महिने + तुमच्या दुरुस्त्यांतून शिकून) ---------- */
+var LEARN = { heads: {}, built: '' };
+function secKey(r) {
+  var n = (r.secs || []).map(function (x) { return String(x).split(':')[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).sort();
+  return n.length ? n.join(',') + '|' + (r.acts || []).slice().sort().join(',') : '';
+}
+function learnAdd(r, w) { var k = secKey(r); if (!k || !r.head) return; var o = LEARN.heads[k] = LEARN.heads[k] || {}; o[r.head] = (o[r.head] || 0) + (w || 1); }
+function buildLearn() {
+  var key = monthKey(S.month) || 'x'; if (LEARN.built === key) return; LEARN.built = key;
+  ARC.all().catch(function () { return []; }).then(function (list) {
+    LEARN.heads = {};
+    (list || []).forEach(function (m) { if (m.key !== key && m.records) m.records.forEach(function (r) { if (!r.secs) { try { var sec = ENG.parseSections(r.crime); r.secs = sec.order; r.acts = Object.keys(ENG.acts(ENG.norm(r.crime))); } catch (e) {} } learnAdd(r); }); });
+    if (S.cur === 'queue') renderQueue();
+  });
+}
+// तुम्ही गुन्हा ओळीत केलेले शब्द-बदल लक्षात ठेवा (उदा. मपोका → मदाका)
+function learnEdit(oldV, newV) {
+  var a = String(oldV || '').split(/\s+/), b = String(newV || '').split(/\s+/); if (a.length !== b.length) return;
+  var d = []; for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) d.push([a[i], b[i]]);
+  if (!d.length || d.length > 2) return;
+  var m = lsJSON('bps_edlearn', {});
+  d.forEach(function (x) { if (/^\d/.test(x[0]) || x[0].length < 2) return; var k = x[0] + '→' + x[1]; m[k] = (m[k] || 0) + 1; });
+  lsSet('bps_edlearn', JSON.stringify(m));
+}
+function dateFromText(t) {
+  t = String(t || ''); var m = t.match(/(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(20\d\d|\d\d)(?!\d)/); if (!m) return '';
+  var rest = t.slice(m.index + m[0].length, m.index + m[0].length + 60), tm = rest.match(/(\d{1,2})\s*[\/.:]\s*(\d{2})\s*(?:वा|वाज)/);
+  var p2 = function (x) { return ('0' + x).slice(-2); };
+  return p2(m[1]) + '/' + p2(m[2]) + '/' + m[3].slice(-2) + (tm ? ' चे ' + p2(tm[1]) + '/' + tm[2] + ' वा' : '');
+}
+function suggestionsOf(r, is) {
+  var out = [], u = r.u || {}, txt = is.map(function (i) { return i.t; }).join(' | ');
+  // 1) head – मागील महिन्यांत याच कलमांना तुम्ही कोणता head दिला
+  var hk = LEARN.heads[secKey(r)];
+  if (hk) {
+    var best = Object.keys(hk).sort(function (a, b) { return hk[b] - hk[a]; })[0], tot = Object.keys(hk).reduce(function (s0, k) { return s0 + hk[k]; }, 0);
+    if (best && best !== r.head && hk[best] >= 2 && hk[best] / tot >= 0.7) out.push({ t: 'head', v: best, label: best, why: 'मागील महिन्यांत याच कलमांच्या ' + hk[best] + ' पैकी ' + tot + ' गुन्ह्यांत हाच head' });
+  }
+  // 2) घटना तारीख – हकिगतीतून
+  if (/घटना तारीख/.test(txt) && r.table !== 'M') { var d = dateFromText(u.details); if (d) out.push({ t: 'ed', k: 'occ', v: d, label: 'घटना: ' + d, why: 'हकिगतीत लिहिलेली तारीख' }); }
+  // 3) कायद्याचे नाव – head वरून
+  if (/कायद्याचे नाव/.test(txt) && u.crime) {
+    var act = /एनडीपीएस/.test(r.head) ? 'एनडीपीएस ॲक्ट' : /दारूबंदी/.test(r.head) ? 'मदाका' : /जुगार/.test(r.head) ? 'मजुका' : /मोटार वाहन/.test(r.head) ? 'मोवाका' : /आर्म/.test(r.head) ? 'आर्म ॲक्ट' : /पोलीस अधिनियम/.test(r.head) ? 'मपोका' : r.head && /बीएनएस/.test(r.head) ? 'बीएनएस' : '';
+    if (act) out.push({ t: 'ed', k: 'crime', v: u.crime.replace(/\s*$/, '') + ' ' + act, label: '"' + act + '" जोडा', why: 'head "' + r.head + '" वरून' });
+  }
+  // 4) तुम्ही आधी केलेले शब्द-बदल
+  var m = lsJSON('bps_edlearn', {});
+  Object.keys(m).forEach(function (k) {
+    var p = k.split('→'); if (!u.crime || u.crime.split(/\s+/).indexOf(p[0]) < 0) return;
+    var nv = u.crime.split(/(\s+)/).map(function (w) { return w === p[0] ? p[1] : w; }).join('');
+    out.push({ t: 'ed', k: 'crime', v: nv, label: '"' + p[0] + '" → "' + p[1] + '"', why: 'तुम्ही आधी ' + m[k] + ' वेळा असे दुरुस्त केले' });
+  });
+  return out;
+}
+// तपासणी कार्डवरच लगेच दुरुस्ती: कोणत्या त्रुटीसाठी कोणता रकाना
+var QF_FIELD = [
+  [/^घटना तारीख/, 'occ'], [/दाखल तारीख|दाखल ता/, 'filed'], [/^घटनास्थळ/, 'place'], [/तपास अधिकारी/, 'invest'],
+  [/कायद्याचे नाव|head ठरलेला|भादवि \(IPC\)|बीएनएसमध्ये नाही|कलम .*असावे|अप\.?क्र|गुन्हा क्र/, 'crime'],
+  [/अटक|सूचनापत्र|प्रतिबंधक/, 'arrest'], [/मरणाचे कारण/, 'cause'], [/मृतक/, 'deceased']
+];
+function quickFixHtml(r, is) {
+  var keys = [], btns = [];
+  is.forEach(function (i) {
+    QF_FIELD.forEach(function (q) { if (q[0].test(i.t) && keys.indexOf(q[1]) < 0) keys.push(q[1]); });
+    if (i.qfix) btns.push('<button class="btn sm pri" data-qfix="' + esc(r.id) + '" data-k="' + i.k + '">' + esc(i.qfix.label) + '</button>');
+  });
+  var sg = suggestionsOf(r, is); S.sugg = S.sugg || {}; S.sugg[r.id] = sg;
+  var sgh = sg.length ? '<div class="sugg"><div class="qq-h">💡 app ची सूचना</div>' + sg.map(function (x, i) { return '<button class="btn sm" data-sug="' + esc(r.id) + '" data-i="' + i + '" title="' + esc(x.why) + '"><b>' + esc(x.label) + '</b><span class="small muted"> – ' + esc(x.why) + '</span></button>'; }).join('') + '</div>' : '';
+  if (!keys.length && !btns.length) return sgh;
+  var id = esc(r.id);
+  return sgh + '<div class="qquick"><div class="qq-h">✎ लगेच दुरुस्त करा <span class="muted small">– बदल लिहून बाहेर क्लिक करा; Word मध्ये हेच जाईल</span></div>' + (btns.length ? '<div class="row" style="margin:4px 0 6px">' + btns.join('') + '</div>' : '') +
+    '<div class="qfix">' + keys.map(function (k) {
+      var v = (r.u && r.u[k]) || '', wide = /crime|arrest|cause|deceased/.test(k);
+      return '<div' + (wide ? ' style="grid-column:1/-1"' : '') + '><label>' + (EDLBL[k] || k) + '</label><textarea rows="' + (wide ? 2 : 1) + '" data-ed="' + id + '" data-k="' + k + '" placeholder="' + (k === 'occ' || k === 'filed' ? 'उदा. 05/11/26 चे 14/30 वा' : '') + '">' + esc(v) + '</textarea></div>';
+    }).join('') + '</div></div>';
+}
+// गुन्हा ओळ बदलली की कलम / head पुन्हा ठरवा
+function reclassify(r) {
+  if (r.manual || /^learned/.test(r.rule || '')) return;
+  try {
+    var lr = []; try { lr = getRules_(); } catch (e) {}
+    var res = ENG.classify({ table: r.table, crimeText: r.crime, extraText: [r.stolen, r.details, r.party].join(' ') }, null, lr);
+    r.head = res.head; r.rule = res.rule; r.auto = res.head;
+    var sec = ENG.parseSections(r.crime);
+    r.secs = sec.order.map(function (n) { var x = sec.nums[n].filter(function (y, i, a) { return a.indexOf(y) === i; }); return x.length ? x.map(function (y) { return n + ':' + y; }) : [n]; }).reduce(function (a, b) { return a.concat(b); }, []);
+    r.acts = Object.keys(ENG.acts(ENG.norm(r.crime)));
+  } catch (e) {}
+}
 function qCardHtml(r) {
   var is = lookIssues(r), id = esc(r.id), fixes = [], alts = [];
   is.forEach(function (i) { if (i.fix && fixes.indexOf(i.fix) < 0) fixes.push(i.fix); (i.alt || []).forEach(function (a) { if (alts.indexOf(a) < 0) alts.push(a); }); });
@@ -275,7 +365,7 @@ function qCardHtml(r) {
   }).join('');
   var alt = alts.length ? '<div class="row" style="margin-top:6px"><span class="small muted">किंवा head:</span>' + alts.map(function (a) { return '<button class="btn sm" data-qhead="' + id + '" data-h="' + esc(a) + '">' + esc(a) + '</button>'; }).join('') + '</div>' : '';
   return '<div class="qcard' + (is.some(function (i) { return i.lv === 'hi'; }) ? ' hi' : '') + (is.length ? '' : ' clean') + '" id="q-' + id + '">' +
-    '<div class="item" style="padding-bottom:0"><div class="chips">' + chipsHtml(r) + '</div>' + diffHtml(r) + (fx ? '<div class="qfix">' + fx + '</div>' : '') + alt + '</div>' +
+    '<div class="item" style="padding-bottom:0"><div class="chips">' + chipsHtml(r) + '</div>' + diffHtml(r) + (fx ? '<div class="qfix">' + fx + '</div>' : '') + alt + quickFixHtml(r, is) + '</div>' +
     itemHtml(r, { noWarn: true }) +
     '<div class="qact"><button class="btn pri sm" data-qok="' + id + '">✓ ठीक आहे</button><button class="btn sm" data-qskip="' + id + '">नंतर पाहतो</button>' + (r.missing ? '<button class="btn sm danger" data-qremove="' + id + '">यादीतून काढा</button>' : '') + '</div></div>';
 }
@@ -296,7 +386,7 @@ function qApprove(id) {
 function qOpenIds() { return S.qIds.filter(function (id) { var r = rec(id); return r && !r.ok; }); }
 function renderQueue() {
   var n = S.records.length;
-  syncBnav();
+  syncBnav(); if (n) buildLearn();
   if (!n) { $('qHead').innerHTML = '<div class="empty">आधी फाईल्स निवडून "वर्गीकरण करा" दाबा.<br><br><button class="btn pri" data-go="files">फाईल्स निवडा →</button></div>'; $('qBatch').innerHTML = ''; $('qList').innerHTML = ''; return; }
   var ids = S.qIds.filter(function (id) { var r = rec(id); return r && !r.ok; });
   var total = Math.max(S.qTotal, ids.length), doneN = total - ids.length, pct = total ? Math.round(doneN * 100 / total) : 100;
@@ -490,249 +580,5 @@ function applyBackup(text) {
 }
 $('bkFile').addEventListener('click', makeBackup);
 $('bkIn').addEventListener('change', function (e) { var f = e.target.files[0]; e.target.value = ''; if (!f) return; var rd = new FileReader(); rd.onload = function () { applyBackup(String(rd.result)); }; rd.readAsText(f); });
-
-/* ---------- संग्रह: महिन्यानुसार जतन (IndexedDB) + जुने महिने आपोआप Google Drive मध्ये ---------- */
-var ARC = (function () {
-  var dbp = null;
-  function open() {
-    if (dbp) return dbp;
-    dbp = new Promise(function (res, rej) {
-      try {
-        var rq = indexedDB.open('bps_archive', 1);
-        rq.onupgradeneeded = function () { rq.result.createObjectStore('months', { keyPath: 'key' }); };
-        rq.onsuccess = function () { res(rq.result); };
-        rq.onerror = function () { rej(rq.error || new Error('साठवण उघडता आली नाही')); };
-      } catch (e) { rej(e); }
-    });
-    dbp.catch(function () { dbp = null; });
-    return dbp;
-  }
-  function run(mode, fn) {
-    return open().then(function (db) {
-      return new Promise(function (res, rej) {
-        var t = db.transaction('months', mode), rq = fn(t.objectStore('months'));
-        t.oncomplete = function () { res(rq && rq.result); };
-        t.onerror = t.onabort = function () { rej(t.error || new Error('साठवण अयशस्वी')); };
-      });
-    });
-  }
-  return {
-    all: function () { return run('readonly', function (st) { return st.getAll(); }); },
-    get: function (k) { return run('readonly', function (st) { return st.get(k); }); },
-    put: function (m) { return run('readwrite', function (st) { return st.put(m); }); },
-    del: function (k) { return run('readwrite', function (st) { return st.delete(k); }); }
-  };
-})();
-/* Google Drive (तुमच्या स्वतःच्या छोट्या Apps Script सेवेतून) */
-var DRV = {
-  cfg: function () { try { return JSON.parse(lsGet('bps_drive') || 'null'); } catch (e) { return null; } },
-  on: function () { var c = this.cfg(); return !!(c && c.url && c.key); },
-  call: function (action, extra, cfg) {
-    var c = cfg || this.cfg(); if (!c) return Promise.reject(new Error('Drive जोडलेले नाही'));
-    var body = { key: c.key, action: action }; for (var k in (extra || {})) body[k] = extra[k];
-    return fetch(c.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
-      .then(function (r) { return r.text(); })
-      .then(function (t) { var j; try { j = JSON.parse(t); } catch (e) { throw new Error('सेवेकडून उत्तर समजले नाही – लिंक आणि "Who has access: Anyone" तपासा'); } if (j.err) throw new Error(j.err); return j; });
-  }
-};
-function monthKey(m) { var x = String(m || '').match(/(\d{1,2})\s*[\/\-]\s*(\d{4})/); return x ? x[2] + '-' + ('0' + x[1]).slice(-2) : null; }
-function fmtDT(t) { var d = new Date(t); return d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
-function psCounts(recs) { var c = {}; recs.forEach(function (r) { c[r.ps] = (c[r.ps] || 0) + 1; }); return c; }
-function psLine(c) { return Object.keys(PSU).filter(function (k) { return c[k]; }).map(function (k) { return PSU[k] + ' ' + c[k]; }).join(' · '); }
-function metaOf(m) { return { key: m.key, month: m.month, savedAt: m.savedAt, n: m.n, counts: m.counts, gen: m.gen, ok: m.ok, sum: m.sum || (m.records ? monthSum(m.records) : null) }; }
-var ARCS = [], ARC_OK = true;
-
-// Drive वर पाठवा; यशस्वी झाले तर जुने (सर्वात नवीन सोडून) महिने फक्त Drive मध्ये ठेवा
-function driveUp(m) {
-  return DRV.call('put', { meta: metaOf(m), data: JSON.stringify(m) }).then(function () { m.drive = true; return ARC.put(m); });
-}
-function rotateOld() {
-  return ARC.all().then(function (list) {
-    var newest = list.reduce(function (a, m) { return m.key > a ? m.key : a; }, ''), jobs = [];
-    list.forEach(function (m) {
-      if (m.key < newest && m.drive && m.records) { var c = metaOf(m); c.drive = true; c.sum = c.sum || monthSum(m.records); c.cold = true; c.records = null; jobs.push(ARC.put(c)); }
-    });
-    return Promise.all(jobs).then(function () { return jobs.length; });
-  });
-}
-function saveMonth() {
-  if (!S.records.length) { toast('आधी फाईल्स प्रक्रिया करा', true); return; }
-  var key = monthKey(S.month);
-  if (!key) { toast('आधी "माहे" लिहा (उदा. 09/2026) – फाईल्स टॅबमध्ये', true); return; }
-  var m = { key: key, month: S.month, savedAt: Date.now(), n: S.records.length, counts: psCounts(S.records), sum: monthSum(S.records), gen: !!S.gen, ok: S.records.filter(function (r) { return r.ok; }).length, records: S.records, log: S.log };
-  var msg = 'जतन झाले ✓';
-  ARC.get(key).then(function (old) {
-    if (old && !confirm('माहे ' + S.month + ' आधीच जतन आहे (' + fmtDT(old.savedAt) + '). नवीन कामाने बदलायचे?')) return;
-    return ARC.put(m).then(function () {
-      S.arcDirty = false; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
-      if (!DRV.on()) return msg;
-      return driveUp(m).then(function () { return rotateOld(); }).then(function (n) { return 'जतन झाले ✓ Drive मध्येही गेले' + (n ? ' · ' + n + ' जुने महिने फक्त Drive मध्ये' : ''); })
-        .catch(function (e) { toast('Drive मध्ये जाऊ शकले नाही: ' + ((e && e.message) || e) + ' – app मध्ये जतन आहे', true); return null; });
-    }).then(function (t) { if (t) toast('माहे ' + S.month + ' ' + t); renderArchive(); renderHome(); });
-  }).catch(function (e) { toast('इथे साठवण चालत नाही (' + ((e && e.message) || e) + '). "संग्रह फाईल" वापरा.', true); });
-}
-function loadFull(key) {
-  return ARC.get(key).then(function (m) {
-    if (m && m.records) return m;
-    if (!DRV.on()) throw new Error('हा महिना Drive मध्ये आहे – आधी Drive जोडा');
-    return DRV.call('get', { k: key }).then(function (j) { return JSON.parse(j.data); });
-  });
-}
-function openMonth(key, no) {
-  busy(true, 'महिना उघडत आहे…');
-  loadFull(key).then(function (m) {
-    busy(false);
-    if (!m) return;
-    if (S.records.length && S.arcDirty && !confirm('सध्याचे न जतन केलेले काम जाईल. माहे ' + m.month + ' उघडायचे?')) return;
-    S.records = m.records; S.month = m.month; S.gen = !!m.gen; S.log = m.log || []; S.batch = CHECKS.batch(S.records); S.batchOk = true; S.pvDone = false; S.arcDirty = false;
-    S.q = no || ''; $('qF').value = S.q; $('monthIn').value = S.month; updateMergeBox(); $('monthTag').textContent = 'माहे ' + S.month;
-    saveDraftSoon(); toast('माहे ' + m.month + ' उघडले ✓'); show(no ? 'review' : 'home');
-  }).catch(fail);
-}
-// Drive मधील महिन्यांची यादी या device च्या यादीत आणा (नवीन फोन/Mac वर उपयोगी)
-function pullDriveList() {
-  if (!DRV.on()) return Promise.resolve(0);
-  return DRV.call('list').then(function (j) {
-    return ARC.all().then(function (cur) {
-      var have = {}; cur.forEach(function (m) { have[m.key] = 1; }); var jobs = [];
-      (j.items || []).forEach(function (x) {
-        if (have[x.key]) return; var mt = x.meta || {};
-        jobs.push(ARC.put({ key: x.key, month: mt.month || x.key, savedAt: mt.savedAt || 0, n: mt.n || 0, counts: mt.counts || {}, sum: mt.sum || null, gen: mt.gen, ok: mt.ok, drive: true, cold: true, records: null }));
-      });
-      return Promise.all(jobs).then(function () { return jobs.length; });
-    });
-  });
-}
-function syncAllToDrive() {
-  if (!DRV.on()) { toast('आधी Drive जोडा', true); return; }
-  busy(true, 'Drive मध्ये पाठवत आहे…');
-  ARC.all().then(function (list) {
-    var todo = list.filter(function (m) { return m.records && !m.drive; });
-    return todo.reduce(function (p, m) { return p.then(function () { return driveUp(m); }); }, Promise.resolve()).then(function () { return rotateOld(); }).then(function () { return todo.length; });
-  }).then(function (n) { busy(false); toast(n + ' महिने Drive मध्ये पाठवले ✓'); renderArchive(); }).catch(fail);
-}
-function renderDriveCard() {
-  var c = DRV.cfg();
-  $('drvState').innerHTML = DRV.on() ? '<span style="color:var(--ok)">✓ जोडले आहे</span> <span class="small muted">· नवीन महिना जतन केला की जुने महिने आपोआप फक्त Drive मध्ये जातात</span>' : '<span class="muted">जोडलेले नाही</span>';
-  $('drvUrl').value = c ? c.url : ''; $('drvKey').value = c ? c.key : '';
-  $('drvBtns').classList.toggle('hide', !DRV.on());
-}
-function renderArchive() {
-  var n = S.records.length, key = monthKey(S.month);
-  renderDriveCard();
-  var pre = DRV.on() ? pullDriveList().catch(function () { return 0; }) : Promise.resolve(0);
-  pre.then(function () { return ARC.all(); }).then(function (list) {
-    ARC_OK = true; ARCS = list.sort(function (a, b) { return a.key < b.key ? 1 : -1; });
-    var cur = key && ARCS.filter(function (m) { return m.key === key; })[0];
-    $('arcNow').innerHTML = !n ? '<div class="muted small">आधी फाईल्स प्रक्रिया करा, मग इथे जतन करा.</div>' :
-      '<div class="small" style="margin-bottom:8px"><b>माहे ' + esc(S.month || '—') + '</b> · ' + n + ' नोंदी' + (cur ? ' · <span style="color:' + (S.arcDirty ? 'var(--warn)' : 'var(--ok)') + '">' + (S.arcDirty ? 'जतनानंतर बदल झाले – पुन्हा जतन करा' : 'जतन झाले ✓ ' + fmtDT(cur.savedAt) + (cur.drive ? ' · Drive ✓' : '')) + '</span>' : ' · <span style="color:var(--warn)">अजून जतन केले नाही</span>') + '</div><button class="btn pri" data-arc="save">' + (cur ? 'पुन्हा जतन करा' : 'या महिन्याचे जतन करा') + '</button>';
-    $('arcN').textContent = ARCS.length;
-    $('arcList').innerHTML = ARCS.map(function (m) {
-      return '<div class="li"><div class="tx"><b>' + esc(m.month) + '</b> <span class="small muted">· ' + m.n + ' नोंदी' + (m.gen ? ' · Word बनवले' : '') + '</span>' + (m.cold ? ' <span class="badge">☁ फक्त Drive मध्ये</span>' : m.drive ? ' <span class="badge learned">☁ Drive ✓</span>' : '') + '<div class="small muted">' + esc(psLine(m.counts || {})) + ' · जतन: ' + (m.savedAt ? fmtDT(m.savedAt) : '—') + '</div></div>' +
-        '<button class="btn sm pri" data-arcopen="' + esc(m.key) + '">उघडा</button><button class="btn sm danger" data-arcdel="' + esc(m.key) + '">काढा</button></div>';
-    }).join('') || '<div class="muted small">अजून कोणताही महिना जतन केलेला नाही.</div>';
-    arcSearch();
-  }).catch(function (e) {
-    ARC_OK = false; ARCS = [];
-    $('arcNow').innerHTML = '<div class="small" style="color:var(--bad)">या आवृत्तीत ब्राउझर साठवण चालत नाही. Install केलेली app (Home Screen वरील) वापरा. तोपर्यंत खालील "संग्रह फाईल" ने या महिन्याची प्रत ठेवता येते.</div>';
-    $('arcList').innerHTML = ''; $('arcN').textContent = 0; arcSearch();
-  });
-}
-var _aq, _atok = 0;
-function hitHtml(h) {
-  return '<div class="li"><div class="tx"><span class="badge">' + esc(h.month) + '</span> <span class="badge ps">' + esc(PSU[h.ps] || h.ps) + '</span> <b>' + esc(h.no) + '</b> <span class="small muted">' + esc(h.head || '') + '</span><div class="small">' + esc(h.crime || '') + '</div><div class="small muted">' + esc(h.place || '') + '</div></div><button class="btn sm" data-arcopen="' + esc(h.key) + '" data-no="' + esc(h.no) + '">पहा</button></div>';
-}
-function arcSearch() {
-  var q = ($('arcQ').value || '').trim().toLowerCase(), box = $('arcHits'), tok = ++_atok;
-  if (!q) { box.innerHTML = '<div class="muted small">नाव, गावाचे नाव, गुन्हा क्रमांक किंवा कलम लिहा.</div>'; return; }
-  var terms = q.split(/\s+/), hits = [], hot = {};
-  ARCS.forEach(function (m) {
-    if (!m.records) return; hot[m.key] = 1;
-    m.records.forEach(function (r) {
-      var u = r.u || {}, hay = [m.month, PSU[r.ps], r.no, r.head, u.crime, u.party, u.place, u.stolen, u.invest].join(' ').toLowerCase();
-      if (terms.every(function (t) { return hay.indexOf(t) >= 0; })) hits.push({ key: m.key, month: m.month, ps: r.ps, no: r.no, head: r.head, crime: (u.crime || '').split('\n')[0], place: (u.place || '').replace(/\n/g, ' ') });
-    });
-  });
-  function paint(extra, note) {
-    var all = hits.concat(extra || []);
-    box.innerHTML = '<div class="small muted" style="margin-bottom:6px">' + all.length + ' नोंदी सापडल्या' + (all.length > 80 ? ' (पहिल्या 80)' : '') + (note || '') + '</div>' + all.slice(0, 80).map(hitHtml).join('');
-  }
-  paint(null, ARCS.some(function (m) { return !m.records; }) && DRV.on() ? ' · Drive मध्ये शोधत आहे…' : '');
-  if (DRV.on() && ARCS.some(function (m) { return !m.records; })) {
-    DRV.call('search', { q: q }).then(function (j) {
-      if (tok !== _atok) return;
-      paint((j.hits || []).filter(function (h) { return !hot[h.key]; }), '');
-    }).catch(function (e) { if (tok === _atok) paint(null, ' · Drive शोध अयशस्वी: ' + esc((e && e.message) || e)); });
-  }
-}
-$('arcQ').addEventListener('input', function () { clearTimeout(_aq); _aq = setTimeout(arcSearch, 300); });
-$('v-archive').addEventListener('click', function (e) {
-  if (e.target.closest('[data-arc="save"]')) saveMonth();
-  var o = e.target.closest('[data-arcopen]'); if (o) openMonth(o.dataset.arcopen, o.dataset.no);
-  var d = e.target.closest('[data-arcdel]');
-  if (d) {
-    var k = d.dataset.arcdel, m = ARCS.filter(function (x) { return x.key === k; })[0];
-    if (!confirm('माहे ' + k + ' चे जतन केलेले काम काढायचे? ' + (m && m.drive ? '(Drive मधूनही जाईल) ' : '') + '(परत मिळणार नाही)')) return;
-    (m && m.drive && DRV.on() ? DRV.call('del', { k: k }) : Promise.resolve()).then(function () { return ARC.del(k); }).then(function () { toast('काढले'); renderArchive(); renderHome(); }).catch(fail);
-  }
-  if (e.target.closest('#drvSave')) {
-    var cfg = { url: $('drvUrl').value.trim(), key: $('drvKey').value.trim() };
-    if (!/^https:\/\/script\.google\.com\//.test(cfg.url) || !cfg.key) { toast('Drive सेवेची लिंक (https://script.google.com/…/exec) आणि चावी दोन्ही टाका', true); return; }
-    busy(true, 'Drive जोडणी तपासत आहे…');
-    DRV.call('ping', {}, cfg).then(function () { lsSet('bps_drive', JSON.stringify(cfg)); busy(false); toast('Drive जोडले ✓'); renderArchive(); renderHome(); }).catch(fail);
-  }
-  if (e.target.closest('#drvOff')) { if (confirm('Drive जोडणी तोडायची? (Drive मधील फाईल्स तशाच राहतील)')) { lsDel('bps_drive'); renderArchive(); } }
-  if (e.target.closest('#drvSyncAll')) syncAllToDrive();
-});
-function exportArchive() {
-  var cur = (S.records.length && monthKey(S.month)) ? [{ key: monthKey(S.month), month: S.month, savedAt: Date.now(), n: S.records.length, counts: psCounts(S.records), gen: !!S.gen, ok: 0, records: S.records }] : [];
-  (ARC_OK ? ARC.all() : Promise.resolve([])).catch(function () { return []; }).then(function (list) {
-    var map = {}; cur.forEach(function (m) { map[m.key] = m; });
-    list.forEach(function (m) { if (m.records) map[m.key] = m; });
-    var months = Object.keys(map).map(function (k) { return map[k]; });
-    if (!months.length) { toast('या device वर फाईलमध्ये ठेवण्यासारखा महिना नाही (जुने महिने Drive मध्येच आहेत)', true); return; }
-    var d = new Date(), pad = function (x) { return ('0' + x).slice(-2); };
-    var name = 'bpart-sarthi-sangrah-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.json';
-    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify({ app: 'bps', kind: 'archive', v: 1, saved: d.toISOString(), months: months }))));
-    var box = $('arcRes'); box.innerHTML = '';
-    showFile(box, { b64: b64, name: name, mime: 'application/json' });
-    lsSet('bps_lastarc', new Date().toISOString());
-    toast(months.length + ' महिने फाईलमध्ये – "शेअर / Files मध्ये जतन" दाबून सुरक्षित ठेवा');
-  });
-}
-function importArchive(p) {
-  var ms = (p.months || []).filter(function (m) { return m && m.key && m.records; });
-  if (!ms.length) { toast('या फाईलमध्ये महिने नाहीत', true); return; }
-  ARC.all().then(function (cur) {
-    var have = {}; cur.forEach(function (m) { have[m.key] = m; });
-    var jobs = ms.filter(function (m) { return !have[m.key] || !have[m.key].records || (m.savedAt || 0) >= have[m.key].savedAt; }).map(function (m) { return ARC.put(m); });
-    return Promise.all(jobs).then(function () { toast(jobs.length + ' महिने परत आणले ✓'); renderArchive(); renderHome(); });
-  }).catch(function (e) { toast('इथे साठवण चालत नाही: ' + ((e && e.message) || e), true); });
-}
-$('arcExp').addEventListener('click', exportArchive);
-$('arcIn').addEventListener('change', function (e) { var f = e.target.files[0]; e.target.value = ''; if (!f) return; var rd = new FileReader(); rd.onload = function () { var p = null; try { p = JSON.parse(String(rd.result)); } catch (x) {} if (p && p.kind === 'archive') importArchive(p); else toast('ही संग्रह फाईल नाही', true); }; rd.readAsText(f); });
-function homeArc() {
-  var box = $('arcHome'); if (!box) return;
-  ARC.all().then(function (list) {
-    list.sort(function (a, b) { return a.key < b.key ? 1 : -1; });
-    var days = lsGet('bps_lastarc') ? Math.floor((Date.now() - new Date(lsGet('bps_lastarc')).getTime()) / 86400000) : null;
-    var warn = list.length && !DRV.on() && (days === null || days >= 30) ? '<div class="banner" style="margin:10px 0 0"><b>' + (days === null ? 'संग्रहाची फाईल प्रत अजून घेतली नाही.' : 'संग्रहाची शेवटची फाईल प्रत ' + days + ' दिवसांपूर्वी घेतली.') + ' (किंवा Drive जोडा)</b><button class="btn sm" data-go="archive">संग्रह टॅब</button></div>' : '';
-    box.innerHTML = '<div class="card"><h2>जतन केलेले महिने <span class="count">' + list.length + '</span></h2>' + (list.length ? '<div class="row">' + list.slice(0, 12).map(function (m) { return '<button class="chipbtn" data-arcopen="' + esc(m.key) + '">' + (m.cold ? '☁ ' : '') + esc(m.month) + ' · ' + m.n + '</button>'; }).join('') + '</div>' : '<div class="muted small">अजून कोणताही महिना जतन केलेला नाही. Word बनवल्यानंतर "संग्रह" टॅबमध्ये जतन करा.</div>') + warn + '<div class="row" style="margin-top:8px"><button class="btn sm" data-go="archive">संग्रह / शोध →</button></div></div>';
-  }).catch(function () { box.innerHTML = ''; });
-}
-$('arcHome').addEventListener('click', function (e) { var o = e.target.closest('[data-arcopen]'); if (o) openMonth(o.dataset.arcopen); });
-
-/* ---------- splash ---------- */
-if (window.BPS_PWA) document.body.classList.add('pwa');
-(function () {
-  var sp = $('splash'), t0 = Date.now(), done = false;
-  function hide() { if (done) return; done = true; var wait = Math.max(0, 2700 - (Date.now() - t0)); setTimeout(function () { sp.classList.add('out'); setTimeout(function () { sp.remove(); }, 500); }, wait); }
-  window._hideSplash = hide;
-  setTimeout(hide, 6000);
-  sp.addEventListener('click', function () { t0 = 0; hide(); });
-  $('hdrLogo').addEventListener('click', function () { var l = this; l.classList.remove('anim'); void l.offsetWidth; l.classList.add('anim'); });
-})();
-/* ---------- boot ---------- */
-applyLook(); renderSteps(); renderHome();
 
 ;(window.__BPS_PARTS = window.__BPS_PARTS || []).push('App3'); /* ===== END OF App3 ===== */

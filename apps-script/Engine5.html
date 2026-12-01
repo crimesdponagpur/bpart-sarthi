@@ -94,6 +94,7 @@ var CHECKS = (function () {
           if (big.length) out.push({ lv: 'mid', k: 'bnsno', t: 'कलम ' + big.join(', ') + ' बीएनएसमध्ये नाही (बीएनएस 1–358) – भादवि कलम तर लिहिले नाही?' });
         }
         if (sec.order.length && !Object.keys(ac).length && !Object.keys(ENG.acts(ENG.norm([r.crime, r.details].join(' ')))).length) out.push({ lv: 'mid', k: 'noact', t: 'कलमासोबत कायद्याचे नाव (बीएनएस / मोवाका / ...) लिहिलेले नाही' });
+        if (ac.MPOKA && !ac.MDA && (r.table === 'D' || /दारूबंदी/.test(h)) && sec.nums['65']) out.push({ lv: 'mid', k: 'mpoka65', t: 'कलम 65 हे दारूबंदी कायद्याचे आहे – "मपोका" ऐवजी "मदाका" असावे', qfix: { k: 'crime', from: /म\.?\s*पो\.?\s*का\.?|मपोका/g, to: 'मदाका', label: '"मदाका" करा' } });
       } catch (e) {}
       // arrest before the incident
       var ad = pdate(u.arrest);
