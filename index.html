@@ -496,7 +496,7 @@ body.simple .adv{display:none!important}
     <div class="card"><h2>PS कडून फाईल्स <span class="small muted" style="font-weight:400" id="psHomeSub"></span></h2><div id="psHome"></div></div>
     <div class="card"><h2>वर्ष <span id="ystripY"></span> <span class="small muted" style="font-weight:400">– जतन केलेले महिने</span></h2><div class="ystrip" id="ystrip"></div></div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (5)</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (6)</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -747,7 +747,7 @@ body.simple .adv{display:none!important}
   <!-- RULES -->
   <section id="v-rules" class="hide">
     <div class="card">
-      <h2>App पद्धत <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (5)</span></h2>
+      <h2>App पद्धत <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (6)</span></h2>
       <div class="seg" id="segMode"><button data-mode="simple">साधी (फक्त B Part)</button><button data-mode="full">सर्व साधने</button></div>
       <p class="muted small" style="margin-bottom:0">साधी पद्धत: मुख्य काम (फाईल्स → तपासणी → अहवाल) एवढेच. "सर्व साधने" निवडल्यास डॅशबोर्ड व टायपिंग ही अतिरिक्त साधने दिसतात.</p>
     </div>
@@ -1047,7 +1047,7 @@ var ENG = (function () {
     BNS:   /\bBNS\b|\bB\.\s*N\.\s*S\b|(?:ch|fc|chh|ck)\s*-?\s*,\s*u\s*-?\s*,\s*l|Hkk[\s\-.]*U;k(?![a-zA-Z])|Hkk[\s\-.]*U;k;?[\s\-.]*(?:l|la)|Hkkjrh;\s*U;k;\s*la|Hkk[\s\-.]*U;k[\s\-.]*la/,
     MVA:   /eks[\s\-.]*ok[\s\-.]*dk|ekssokdk|eksVkj\s*okgu|eksVj\s*okgu|,e\s*Ogh\s*vWDV|,eOgh|eks[\s\-.]*ok[\s\-.]*dk;nk|eks[\s\-.]*ok[\s\-.]*vf\/k|eksVkj\s*okgu/,
     MPOKA: /e[q]?iksdk|iksyhl[\s\-.]*(?:vf\/k|dk;nk|vf)|e[q]?[\s\-.]+iks[\s\-.]+(?:dk|v)|e\s+iks\s+vf\/k|e\s*iks\s*dk|e[\s\-.]+iks[\s\-.]+dk/,
-    MDA:   /enkdk|e[q]?[\s\-.]*nk[\s\-.]*(?:dk|vf\/k)|eqnkdk|eknkdk|nk:\s*C?canh|nk:Ckanh|nkjw\s*canh|egk[\s\-.]*nk/,
+    MDA:   /enkdk|e[q]?a?[\s\-.]*nk[\s\-.]*(?:dk|vf\/k)|eqnkdk|eknkdk|nk[:#]\s*C?canh|nk[:#]Ckanh|nkj[wq]\s*canh|egk[\s\-.]*nk/,
     MJKA:  /etqdk|etwdk|e[q]?[\s\-.]*t[qw][\s\-.]*dk|rtqdk|egk[\s\-.]*tqxkj|e\s*tqxkj|tqxkj\s*(?:izfrca|dk;nk|vf\/k)/,
     NDPS:  /,[uy][\s\-.]*(?:Mh|fM|Mha)[\s\-.]*(?:ih|fi|,u)(?:[\s\-.]*,l|[\s\-.]*v[W]?DV)|,uMhih,l|NDPS|,u[\s\-.]*Mh(?=\s*(?:$|[\n,;)]|v[W]?DV|dk;nk))|xq[a]?xhdkjd|Xkaqxhdkjd|xaqxhdkjd|eukscy|euksO;kikj/,
     IPC:   /Hkk[\s\-.]*n[\s\-.]*fo|Hkknoh|Hkk[\s\-.]*n[\s\-.]*oh/,
@@ -1423,7 +1423,7 @@ var TEXT = (function () {
     ['बीएनएस', new RegExp('भारतीय\\s*न्याय\\s*संहि?ी?ता(?:\\s*,?\\s*2023)?|भा' + D + 'न्या' + D + '(?:य' + D + ')?(?:सं(?:हि?ी?ता)?|स)(?:\\s*,?\\s*2023)?(?![ऀ-ॿ])|भान्यास|ब[ीि]' + D + 'एन' + D + '(?:एस|ए)(?:' + D + '2023)?(?![ऀ-ॿ])|\\bB\\.?\\s*N\\.?\\s*S\\b\\.?(?:\\s*2023)?', 'g')],
     ['भादवि', new RegExp('भा' + D + 'द' + D + 'वि?ी?(?![ऀ-ॿ])|भारतीय\\s*दंड\\s*विधान|\\bI\\.?\\s*P\\.?\\s*C\\b\\.?', 'g')],
     ['मोवाका', new RegExp('मो' + D + 'वा' + D + '(?:का(?:यदा)?|अधि(?:नियम)?)(?:' + D + '1988)?|मो[ेे]?वाका|मोटा?र\\s*वाहन\\s*(?:कायदा|अधिनियम|अधि\\.?|ॲक्ट|अॅक्ट)(?:\\s*,?\\s*1988)?|एमव्ही\\s*(?:ॲक्ट|अॅक्ट)|\\bM\\.?\\s*V\\.?\\s*Act\\b', 'g')],
-    ['मदाका', new RegExp('(?:महा|मु?)' + D + 'दा' + D + 'का(?![ऀ-ॿ])|महा' + D + 'दा(?![ऀ-ॿ])|मुदाका|मदाका|म' + D + 'दा' + D + 'अधि(?:नियम)?|महा(?:राष्ट्र)?' + D + 'दारू\\s*बंदी\\s*(?:कायदा|अधिनि[यम]{1,2}[यम]?|अधि\\.?)?(?:\\s*,?\\s*1949)?|दारूबंदी\\s*(?:कायदा|अधिनियम)', 'g')],
+    ['मदाका', new RegExp('(?:महा|मुं?)' + D + 'दा' + D + 'का(?![ऀ-ॿ])|महा' + D + 'दा(?![ऀ-ॿ])|मुदाका|मदाका|म' + D + 'दा' + D + 'अधि(?:नियम)?|महा(?:राष्ट्र)?' + D + 'दार[ूु]\\s*बंदी\\s*(?:कायदा|अधिनि[यम]{1,2}[यम]?|अधि\\.?)?(?:\\s*,?\\s*1949)?|दार[ूु]बंदी\\s*(?:कायदा|अधिनियम)', 'g')],
     ['मजुका', new RegExp('मु?' + D + '[जत]' + D + 'ु?ं?' + D + 'का(?![ऀ-ॿ])|म' + D + 'जु' + D + 'का|मुजुका|मजंका|तजुका|महा(?:राष्ट्र)?' + D + 'जुगार' + D + '(?:प्रति?ि?(?:बंधक|बधंक|बंध)?' + D + ')?(?:कायदा|अधिनियम|अधि\\.?)(?:\\s*,?\\s*1887)?|जुगार\\s*कायदा', 'g')],
     ['मपोका', new RegExp('मु?' + D + 'पो' + D + '(?:का|अ(?:धि)?)(?![ऀ-ॿ])|मुपोका|मपोअ|(?:महा(?:राष्ट्र)?|मुंबई)' + D + 'पोलीस' + D + '(?:कायदा|अधिनी?ि?यम|अधि\\.?)(?:\\s*,?\\s*1951)?', 'g')],
     ['एनडीपीएस ॲक्ट', new RegExp('एन' + D + 'डी?ि?' + D + 'पी?ि?' + D + 'एस(?:' + D + '(?:ॲक्ट|अॅक्ट|अक्ट|कायदा))?(?:\\s*,?\\s*1985)?|एनडीएनएस\\s*(?:ॲक्ट|अॅक्ट)|एन' + D + 'डी(?![ऀ-ॿ])(?:\\s*(?:ॲक्ट|अॅक्ट|कायदा))?|\\bNDPS\\b(?:\\s*Act)?', 'gi')],
@@ -4111,6 +4111,9 @@ var RAW = ['crime', 'place', 'occ', 'filed', 'party', 'arrest', 'stolen', 'recov
 var RAWLBL = { crime: 'अप.क्र./कलम', place: 'घटनास्थळ', occ: 'घटना ता.वेळ', filed: 'दाखल ता.वेळ', party: 'फिर्यादी/आरोपी', arrest: 'अटक', stolen: 'चोरीस गेलेला माल', recovered: 'वसुल माल', invest: 'तपास अधिकारी', details: 'हकिगत', deceased: 'मृतक', cause: 'मरणाचे कारण' };
 function recKey(r) { return r.ps + '|' + (r.table === 'M' ? 'M' : 'A') + '|' + r.no; }
 function nz(x) { return String(x || '').replace(/\s+/g, ' ').trim(); }
+// कायद्याचे नाव वेगळ्या शब्दांत (मदाका / म.दा.का. / महाराष्ट्र दारूबंदी कायदा) तरी गुन्हा ओळ एकच
+function canonCrime(raw) { try { return TEXT.normCrime(KD.convert(String(raw || '').replace(/¼/g, '(').replace(/½/g, ')'))).replace(/[\s.,\-]+/g, ''); } catch (e) { return nz(raw); } }
+function sameCrime(a, b) { return canonCrime(a) === canonCrime(b); }
 function mergeRecords(newRecs, touched) {
   var oldBy = {}, seen = {}, out = S.records.slice(), ids = {}, st = {}, tot = { added: 0, changed: 0, same: 0, missing: 0 };
   S.records.forEach(function (r) { (oldBy[recKey(r)] = oldBy[recKey(r)] || []).push(r); ids[r.id] = 1; });
@@ -4121,7 +4124,7 @@ function mergeRecords(newRecs, touched) {
       n.isNew = true; n.ok = false; n.hx0 = clone(n.hx); out.push(n); tot.added++; x.added++; return;
     }
     seen[o.id] = 1;
-    var diff = RAW.filter(function (f) { return nz(o[f]) !== nz(n[f]); });
+    var diff = RAW.filter(function (f) { return nz(o[f]) !== nz(n[f]) && !(f === 'crime' && sameCrime(o[f], n[f])); });
     if (!diff.length) { tot.same++; x.same++; return; }
     var chg = diff.map(function (f) { return { k: f, label: RAWLBL[f], was: (o.u && o.u[f]) || nz(o[f]), now: (n.u && n.u[f]) || nz(n[f]) }; });
     RAW.forEach(function (f) { o[f] = n[f]; });
@@ -5050,7 +5053,7 @@ function learnEdit(oldV, newV) {
   var d = []; for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) d.push([a[i], b[i]]);
   if (!d.length || d.length > 2) return;
   var m = lsJSON('bps_edlearn', {});
-  d.forEach(function (x) { if (/^\d/.test(x[0]) || x[0].length < 2) return; var k = x[0] + '→' + x[1]; m[k] = (m[k] || 0) + 1; });
+  d.forEach(function (x) { if (/^\d/.test(x[0]) || x[0].length < 2) return; try { if (TEXT.normCrime('1/2026 कलम 1 ' + x[0]) === TEXT.normCrime('1/2026 कलम 1 ' + x[1])) return; } catch (e) {} var k = x[0] + '→' + x[1]; m[k] = (m[k] || 0) + 1; });
   lsSet('bps_edlearn', JSON.stringify(m));
 }
 function dateFromText(t) {
@@ -5820,7 +5823,7 @@ $('histIn').addEventListener('change', function () {
   };
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button[data-v]'), function (b) { if (I[b.dataset.v]) b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[b.dataset.v] + '</svg>'); });
   var sec = { home: 'काम', reports: 'निकाल', archive: 'साधने' };
-  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 01-12-2026 (5)</div>');
+  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 01-12-2026 (6)</div>');
   Object.keys(sec).forEach(function (v) { var b = document.querySelector('#tabs button[data-v="' + v + '"]'); if (b) b.insertAdjacentHTML('beforebegin', '<div class="navh">' + sec[v] + '</div>'); });
 })();
 /* न जतन केलेले काम: वरच्या माहे-चिपवर खूण + बंद करताना इशारा */

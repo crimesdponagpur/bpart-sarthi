@@ -289,7 +289,7 @@ function learnEdit(oldV, newV) {
   var d = []; for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) d.push([a[i], b[i]]);
   if (!d.length || d.length > 2) return;
   var m = lsJSON('bps_edlearn', {});
-  d.forEach(function (x) { if (/^\d/.test(x[0]) || x[0].length < 2) return; var k = x[0] + '→' + x[1]; m[k] = (m[k] || 0) + 1; });
+  d.forEach(function (x) { if (/^\d/.test(x[0]) || x[0].length < 2) return; try { if (TEXT.normCrime('1/2026 कलम 1 ' + x[0]) === TEXT.normCrime('1/2026 कलम 1 ' + x[1])) return; } catch (e) {} var k = x[0] + '→' + x[1]; m[k] = (m[k] || 0) + 1; });
   lsSet('bps_edlearn', JSON.stringify(m));
 }
 function dateFromText(t) {

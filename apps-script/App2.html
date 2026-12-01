@@ -52,6 +52,9 @@ var RAW = ['crime', 'place', 'occ', 'filed', 'party', 'arrest', 'stolen', 'recov
 var RAWLBL = { crime: 'अप.क्र./कलम', place: 'घटनास्थळ', occ: 'घटना ता.वेळ', filed: 'दाखल ता.वेळ', party: 'फिर्यादी/आरोपी', arrest: 'अटक', stolen: 'चोरीस गेलेला माल', recovered: 'वसुल माल', invest: 'तपास अधिकारी', details: 'हकिगत', deceased: 'मृतक', cause: 'मरणाचे कारण' };
 function recKey(r) { return r.ps + '|' + (r.table === 'M' ? 'M' : 'A') + '|' + r.no; }
 function nz(x) { return String(x || '').replace(/\s+/g, ' ').trim(); }
+// कायद्याचे नाव वेगळ्या शब्दांत (मदाका / म.दा.का. / महाराष्ट्र दारूबंदी कायदा) तरी गुन्हा ओळ एकच
+function canonCrime(raw) { try { return TEXT.normCrime(KD.convert(String(raw || '').replace(/¼/g, '(').replace(/½/g, ')'))).replace(/[\s.,\-]+/g, ''); } catch (e) { return nz(raw); } }
+function sameCrime(a, b) { return canonCrime(a) === canonCrime(b); }
 function mergeRecords(newRecs, touched) {
   var oldBy = {}, seen = {}, out = S.records.slice(), ids = {}, st = {}, tot = { added: 0, changed: 0, same: 0, missing: 0 };
   S.records.forEach(function (r) { (oldBy[recKey(r)] = oldBy[recKey(r)] || []).push(r); ids[r.id] = 1; });
@@ -62,7 +65,7 @@ function mergeRecords(newRecs, touched) {
       n.isNew = true; n.ok = false; n.hx0 = clone(n.hx); out.push(n); tot.added++; x.added++; return;
     }
     seen[o.id] = 1;
-    var diff = RAW.filter(function (f) { return nz(o[f]) !== nz(n[f]); });
+    var diff = RAW.filter(function (f) { return nz(o[f]) !== nz(n[f]) && !(f === 'crime' && sameCrime(o[f], n[f])); });
     if (!diff.length) { tot.same++; x.same++; return; }
     var chg = diff.map(function (f) { return { k: f, label: RAWLBL[f], was: (o.u && o.u[f]) || nz(o[f]), now: (n.u && n.u[f]) || nz(n[f]) }; });
     RAW.forEach(function (f) { o[f] = n[f]; });
