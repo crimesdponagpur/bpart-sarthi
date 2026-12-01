@@ -336,7 +336,7 @@ function onReviewChange(e) {
     if (!(k in rd.u0)) rd.u0[k] = rd.u[k];
     if (v === rd.u0[k]) { delete rd.ed[k]; delete rd.u0[k]; } else rd.ed[k] = v;
     rd.u[k] = v; S.pvDone = false;
-    if (k === 'crime') { learnEdit(prevV, v); if (!('crime0' in rd)) rd.crime0 = rd.crime; rd.crime = v === rd.u0.crime ? rd.crime0 : TEXT.u2k(v); if (v === rd.u0.crime) delete rd.crime0; var hb = rd.head; reclassify(rd); S.batch = CHECKS.batch(S.records); toast(rd.head !== hb ? 'दुरुस्ती जतन ✓ – head: ' + (rd.head || 'ठरला नाही') : 'दुरुस्ती जतन ✓'); }
+    if (k === 'crime') { learnEdit(prevV, v); if (!('crime0' in rd)) rd.crime0 = rd.crime; rd.crime = v === rd.u0.crime ? rd.crime0 : TEXT.u2k(v); if (v === rd.u0.crime) delete rd.crime0; var hb = rd.head; reclassifyOne(rd); S.batch = CHECKS.batch(S.records); toast(rd.head !== hb ? 'दुरुस्ती जतन ✓ – head: ' + (rd.head || 'ठरला नाही') : 'दुरुस्ती जतन ✓'); }
     else toast('दुरुस्ती जतन ✓');
     if (ed.closest('.qcard')) { renderQueue(); renderSteps(); } else if (k === 'crime') { rerenderItem(rd.id); renderSteps(); }
     return;

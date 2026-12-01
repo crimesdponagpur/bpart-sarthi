@@ -492,7 +492,7 @@ body.simple .adv{display:none!important}
     <div class="card"><h2>PS कडून फाईल्स <span class="small muted" style="font-weight:400" id="psHomeSub"></span></h2><div id="psHome"></div></div>
     <div class="card"><h2>वर्ष <span id="ystripY"></span> <span class="small muted" style="font-weight:400">– जतन केलेले महिने</span></h2><div class="ystrip" id="ystrip"></div></div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (3)</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (4)</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -742,7 +742,7 @@ body.simple .adv{display:none!important}
   <!-- RULES -->
   <section id="v-rules" class="hide">
     <div class="card">
-      <h2>App पद्धत <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (3)</span></h2>
+      <h2>App पद्धत <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (4)</span></h2>
       <div class="seg" id="segMode"><button data-mode="simple">साधी (फक्त B Part)</button><button data-mode="full">सर्व साधने</button></div>
       <p class="muted small" style="margin-bottom:0">साधी पद्धत: मुख्य काम (फाईल्स → तपासणी → अहवाल) एवढेच. "सर्व साधने" निवडल्यास डॅशबोर्ड व टायपिंग ही अतिरिक्त साधने दिसतात.</p>
     </div>
@@ -4390,7 +4390,7 @@ function onReviewChange(e) {
     if (!(k in rd.u0)) rd.u0[k] = rd.u[k];
     if (v === rd.u0[k]) { delete rd.ed[k]; delete rd.u0[k]; } else rd.ed[k] = v;
     rd.u[k] = v; S.pvDone = false;
-    if (k === 'crime') { learnEdit(prevV, v); if (!('crime0' in rd)) rd.crime0 = rd.crime; rd.crime = v === rd.u0.crime ? rd.crime0 : TEXT.u2k(v); if (v === rd.u0.crime) delete rd.crime0; var hb = rd.head; reclassify(rd); S.batch = CHECKS.batch(S.records); toast(rd.head !== hb ? 'दुरुस्ती जतन ✓ – head: ' + (rd.head || 'ठरला नाही') : 'दुरुस्ती जतन ✓'); }
+    if (k === 'crime') { learnEdit(prevV, v); if (!('crime0' in rd)) rd.crime0 = rd.crime; rd.crime = v === rd.u0.crime ? rd.crime0 : TEXT.u2k(v); if (v === rd.u0.crime) delete rd.crime0; var hb = rd.head; reclassifyOne(rd); S.batch = CHECKS.batch(S.records); toast(rd.head !== hb ? 'दुरुस्ती जतन ✓ – head: ' + (rd.head || 'ठरला नाही') : 'दुरुस्ती जतन ✓'); }
     else toast('दुरुस्ती जतन ✓');
     if (ed.closest('.qcard')) { renderQueue(); renderSteps(); } else if (k === 'crime') { rerenderItem(rd.id); renderSteps(); }
     return;
@@ -5056,7 +5056,7 @@ function quickFixHtml(r, is) {
     }).join('') + '</div></div>';
 }
 // गुन्हा ओळ बदलली की कलम / head पुन्हा ठरवा
-function reclassify(r) {
+function reclassifyOne(r) {
   if (r.manual || /^learned/.test(r.rule || '')) return;
   try {
     var lr = []; try { lr = getRules_(); } catch (e) {}
@@ -5770,7 +5770,7 @@ $('histIn').addEventListener('change', function () {
   };
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button[data-v]'), function (b) { if (I[b.dataset.v]) b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[b.dataset.v] + '</svg>'); });
   var sec = { home: 'काम', reports: 'निकाल', archive: 'साधने' };
-  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 01-12-2026 (3)</div>');
+  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 01-12-2026 (4)</div>');
   Object.keys(sec).forEach(function (v) { var b = document.querySelector('#tabs button[data-v="' + v + '"]'); if (b) b.insertAdjacentHTML('beforebegin', '<div class="navh">' + sec[v] + '</div>'); });
 })();
 /* न जतन केलेले काम: वरच्या माहे-चिपवर खूण + बंद करताना इशारा */

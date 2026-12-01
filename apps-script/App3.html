@@ -345,7 +345,7 @@ function quickFixHtml(r, is) {
     }).join('') + '</div></div>';
 }
 // गुन्हा ओळ बदलली की कलम / head पुन्हा ठरवा
-function reclassify(r) {
+function reclassifyOne(r) {
   if (r.manual || /^learned/.test(r.rule || '')) return;
   try {
     var lr = []; try { lr = getRules_(); } catch (e) {}
