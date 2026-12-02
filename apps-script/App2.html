@@ -74,7 +74,7 @@ function renderYear() {
     var miss = [], ok = [], n = 0;
     for (i = 1; i <= cu; i++) { var k = y + '-' + ('0' + i).slice(-2); if (have[k]) { ok.push(MONTHS_MR[i - 1]); n += have[k].n || (have[k].records || []).length || 0; } else miss.push(MONTHS_MR[i - 1]); }
     $('yrMonths').innerHTML = (ok.length ? '<span style="color:var(--ok)">✓ ' + ok.length + ' महिने (' + ok.join(', ') + ') · सुमारे ' + n + ' नोंदी</span>' : '<span class="muted">अजून या वर्षाचा एकही महिना जतन नाही.</span>') +
-      (miss.length ? '<br><span style="color:var(--bad)">✗ जतन नसलेले महिने: ' + miss.join(', ') + '</span> <span class="muted">– ते महिने उघडून "जतन करा", किंवा "जुने महिने जोडा" ने अंतिम विभाग B Part द्या.</span>' : '');
+      (miss.length ? '<br><span style="color:var(--bad)">✗ app मध्ये नसलेले महिने: ' + miss.join(', ') + '</span> <span class="muted">– त्या महिन्याच्या PS फाईल्स टाका, किंवा "जुने महिने जोडा" ने अंतिम विभाग B Part द्या.</span>' : '');
     Array.prototype.forEach.call(document.querySelectorAll('[data-yr]'), function (b) { b.disabled = !ok.length; });
   });
 }
@@ -187,7 +187,7 @@ document.addEventListener('click', function (e) {
 function restartWork() {
   if (!S.records.length && !S.files.length) { show('files'); return; }
   var msg = 'चालू काम बंद करून नव्याने सुरू करायचे?\n\nयाच महिन्याच्या (' + (S.month || '') + ') तिन्ही PS च्या फाईल्स पुन्हा टाकाव्या लागतील. संग्रहात जतन केलेले महिने व शिकवलेले नियम तसेच राहतील.' +
-    (S.records.length && S.arcDirty ? '\n\n⚠ या महिन्याचे काम अजून जतन केलेले नाही – ते पुसले जाईल.' : '');
+    '';
   if (!confirm(msg)) return;
   S.records = []; S.files = []; S.skipped = []; S.log = []; S.gen = false; S.pvDone = false; S.arcDirty = false;
   S.batch = { gaps: [], dups: {}, dupList: [] }; S.batchOk = false; S.lastMerge = null;
@@ -242,6 +242,21 @@ function pickMonth(key) {
 document.addEventListener('click', function (e) {
   var b = e.target.closest('.mpGo'); if (!b) return;
   var box = b.closest('.mpick'); pickMonth(box.querySelector('.mpY').value + '-' + box.querySelector('.mpM').value);
+});
+
+function renderResetInfo() { ARC.all().then(function (a) { var n = (a || []).length; var x = $('rsInfo'); if (x) x.textContent = n ? 'सध्या ' + n + ' महिने app मध्ये आहेत: ' + (a || []).map(function (m) { return m.key; }).sort().map(keyLabel).join(', ') + '.' : 'सध्या कोणताही महिना जतन नाही.'; }).catch(function () {}); }
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('#fullReset')) return;
+  if (!confirm('सर्व जुने महिने व चालू काम कायमचे पुसले जाईल.\\n\\nWord फाईल्स आधीच download केल्या आहेत ना? नवीन सुरुवात करायची?')) return;
+  if (!confirm('खरंच सर्व पुसायचे? हे परत आणता येणार नाही.')) return;
+  clearTimeout(_as);
+  ARC.all().then(function (a) { return Promise.all((a || []).map(function (m) { return ARC.del(m.key); })); }).then(function () {
+    try { lsSet('bps_hist', '{}'); } catch (x) {}
+    S.records = []; S.files = []; S.skipped = []; S.log = []; S.month = ''; S.gen = false; S.pvDone = false; S.arcDirty = false; S.prevNos = {}; S.prevMax = {}; _prevFor = null; LEARN.built = ''; LEARN.heads = {};
+    S.batch = { gaps: [], dups: {}, dupList: [] }; S.qIds = []; S.qTotal = 0; MP_DEFAULT = '';
+    $('monthIn').value = ''; $('monthTag').textContent = 'माहे —'; try { $('fileIn').value = ''; } catch (x) {}
+    renderFiles(); updateMergeBox(); renderLog(); renderSteps(); show('files'); toast('नवीन सुरुवात ✓ – आता महिना निवडून फाईल्स टाका');
+  }).catch(fail);
 });
 /* ---------- फोनसाठी खालचा मेनू ---------- */
 var BN_MAP = { files: 'files', queue: 'queue', review: 'queue', reports: 'reports', hbt: 'reports', preview: 'reports', archive: 'rules', rules: 'rules' };

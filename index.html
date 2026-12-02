@@ -473,8 +473,8 @@ details.tplcard>summary{cursor:pointer;list-style:none}details.tplcard>summary::
 </nav>
 <main>
   <!-- ARCHIVE -->
-  <section id="v-archive" class="hide">
-    <div class="subtabs"><button data-go="rules">सेटिंग</button><button data-go="archive" class="on">जतन केलेले महिने व शोध</button></div>
+  <section id="v-archive" class="hide" style="display:none!important">
+    
     <div class="card">
       <h2>या महिन्याचे जतन</h2>
       <p class="muted small" style="margin-top:0">तुम्ही "जतन करा" दाबाल तेव्हाच साठवले जाते. या फोन/Mac च्या app मध्ये साठते (इंटरनेटवर कुठेही जात नाही). ब्राउझरचा data पुसला किंवा app काढली तर हा साठा जातो, म्हणून खाली "संग्रह फाईल" ने एक प्रत Files / iCloud / WhatsApp मध्ये ठेवा.</p>
@@ -631,7 +631,7 @@ details.tplcard>summary{cursor:pointer;list-style:none}details.tplcard>summary::
     <div class="card rcard" id="yearCard">
       <div class="ricon" style="background:var(--okSoft);color:var(--ok)">व</div>
       <h2>वार्षिक (एकत्रित) B Part <span class="small muted" style="font-weight:400">जानेवारीपासून</span></h2>
-      <p class="muted small" style="margin-top:0">जतन केलेले सर्व महिने एकत्र: पहिल्या पानावर head × महिना सारांश, मग प्रत्येक head (PS नुसार – बेला, बोरी, एमआयडीसी). Excel मध्ये सारांश व प्रत्येक head चा वेगळा tab.</p>
+      <p class="muted small" style="margin-top:0">app मधील सर्व महिने एकत्र: पहिल्या पानावर head × महिना सारांश, मग प्रत्येक head (PS नुसार – बेला, बोरी, एमआयडीसी). Excel मध्ये सारांश व प्रत्येक head चा वेगळा tab.</p>
       <div class="row" style="margin-left:52px">
         <label class="small muted">वर्ष <select id="yrYear"></select></label>
         <label class="small muted">महिन्यापर्यंत <select id="yrUpto"></select></label>
@@ -667,13 +667,18 @@ details.tplcard>summary{cursor:pointer;list-style:none}details.tplcard>summary::
 
   <!-- RULES -->
   <section id="v-rules" class="hide">
-    <div class="subtabs"><button data-go="rules" class="on">सेटिंग</button><button data-go="archive">जतन केलेले महिने व शोध</button></div>
+    
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 02-12-2026</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 03-12-2026</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
       </div>
+    </div>
+    <div class="card" style="border-color:var(--bad)">
+      <h2 style="color:var(--bad)">पूर्ण रीसेट – नवीन सुरुवात</h2>
+      <p class="muted small" style="margin-top:0">app मध्ये आतापर्यंतचे <b>सर्व महिने</b> राहतात (तुम्हाला जतन करावे लागत नाही). रीसेट केले की सर्व जुने महिने, चालू काम आणि दुबार गुन्ह्यांची आठवण पुसली जाते. शिकवलेले नियम व बॅकअप तसेच राहतात. <span id="rsInfo"></span></p>
+      <button class="btn danger" id="fullReset">सर्व पुसून नव्याने सुरू करा</button>
     </div>
     <div class="card">
       <h2>अंतिम विभाग B Part वरून शिका</h2>
@@ -3885,7 +3890,7 @@ function lsSet(k, v) { MEM[k] = String(v); try { localStorage.setItem(k, String(
 function lsDel(k) { delete MEM[k]; try { localStorage.removeItem(k); } catch (e) {} }
 /* automatic draft: unfinished work survives a phone/app reload */
 var _dt;
-function saveDraft() {} /* स्वयंचलित draft बंद – फक्त 'जतन करा' ने काम राहते */
+function saveDraft() { if (typeof autoSaveNow === 'function') autoSaveNow(); }
 function saveDraftSoon() { clearTimeout(_dt); _dt = setTimeout(saveDraft, 700); }
 function loadDraft() { return null; }
 try { localStorage.removeItem('bps_draft'); } catch (e) {}
@@ -3918,12 +3923,12 @@ var VIEWS = ['files', 'queue', 'review', 'hbt', 'preview', 'archive', 'reports',
 var NAVOF = { review: 'queue', archive: 'rules', hbt: 'reports', preview: 'reports' };
 function show(v) {
   if (v === 'download') v = 'reports';
-  if (v === 'home' || v === 'dash' || v === 'typing' || VIEWS.indexOf(v) < 0) v = 'files';
+  if (v === 'home' || v === 'dash' || v === 'typing' || v === 'archive' || VIEWS.indexOf(v) < 0) v = 'files';
   S.cur = v;
   VIEWS.forEach(function (x) { $('v-' + x).classList.toggle('hide', x !== v); });
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.dataset.v === (NAVOF[v] || v)); });
   if (v === 'files') { renderHome(); updateMergeBox(); renderLog(); } if (v === 'queue') { buildQueue(); renderQueue(); }
-  if (v === 'archive') renderArchive(); if (v === 'review') renderReview(); if (v === 'hbt') renderHbt(); if (v === 'preview') renderPreview(); if (v === 'reports') { renderDownload(); renderReports(); renderYear(); } if (v === 'rules') renderRules();
+  if (v === 'archive') renderArchive(); if (v === 'review') renderReview(); if (v === 'hbt') renderHbt(); if (v === 'preview') renderPreview(); if (v === 'reports') { renderDownload(); renderReports(); renderYear(); } if (v === 'rules') { renderRules(); renderResetInfo(); }
   renderSteps(); syncBnav(); syncRestart();
   window.scrollTo(0, 0);
 }
@@ -4487,7 +4492,7 @@ function renderYear() {
     var miss = [], ok = [], n = 0;
     for (i = 1; i <= cu; i++) { var k = y + '-' + ('0' + i).slice(-2); if (have[k]) { ok.push(MONTHS_MR[i - 1]); n += have[k].n || (have[k].records || []).length || 0; } else miss.push(MONTHS_MR[i - 1]); }
     $('yrMonths').innerHTML = (ok.length ? '<span style="color:var(--ok)">✓ ' + ok.length + ' महिने (' + ok.join(', ') + ') · सुमारे ' + n + ' नोंदी</span>' : '<span class="muted">अजून या वर्षाचा एकही महिना जतन नाही.</span>') +
-      (miss.length ? '<br><span style="color:var(--bad)">✗ जतन नसलेले महिने: ' + miss.join(', ') + '</span> <span class="muted">– ते महिने उघडून "जतन करा", किंवा "जुने महिने जोडा" ने अंतिम विभाग B Part द्या.</span>' : '');
+      (miss.length ? '<br><span style="color:var(--bad)">✗ app मध्ये नसलेले महिने: ' + miss.join(', ') + '</span> <span class="muted">– त्या महिन्याच्या PS फाईल्स टाका, किंवा "जुने महिने जोडा" ने अंतिम विभाग B Part द्या.</span>' : '');
     Array.prototype.forEach.call(document.querySelectorAll('[data-yr]'), function (b) { b.disabled = !ok.length; });
   });
 }
@@ -4600,7 +4605,7 @@ document.addEventListener('click', function (e) {
 function restartWork() {
   if (!S.records.length && !S.files.length) { show('files'); return; }
   var msg = 'चालू काम बंद करून नव्याने सुरू करायचे?\n\nयाच महिन्याच्या (' + (S.month || '') + ') तिन्ही PS च्या फाईल्स पुन्हा टाकाव्या लागतील. संग्रहात जतन केलेले महिने व शिकवलेले नियम तसेच राहतील.' +
-    (S.records.length && S.arcDirty ? '\n\n⚠ या महिन्याचे काम अजून जतन केलेले नाही – ते पुसले जाईल.' : '');
+    '';
   if (!confirm(msg)) return;
   S.records = []; S.files = []; S.skipped = []; S.log = []; S.gen = false; S.pvDone = false; S.arcDirty = false;
   S.batch = { gaps: [], dups: {}, dupList: [] }; S.batchOk = false; S.lastMerge = null;
@@ -4655,6 +4660,21 @@ function pickMonth(key) {
 document.addEventListener('click', function (e) {
   var b = e.target.closest('.mpGo'); if (!b) return;
   var box = b.closest('.mpick'); pickMonth(box.querySelector('.mpY').value + '-' + box.querySelector('.mpM').value);
+});
+
+function renderResetInfo() { ARC.all().then(function (a) { var n = (a || []).length; var x = $('rsInfo'); if (x) x.textContent = n ? 'सध्या ' + n + ' महिने app मध्ये आहेत: ' + (a || []).map(function (m) { return m.key; }).sort().map(keyLabel).join(', ') + '.' : 'सध्या कोणताही महिना जतन नाही.'; }).catch(function () {}); }
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('#fullReset')) return;
+  if (!confirm('सर्व जुने महिने व चालू काम कायमचे पुसले जाईल.\\n\\nWord फाईल्स आधीच download केल्या आहेत ना? नवीन सुरुवात करायची?')) return;
+  if (!confirm('खरंच सर्व पुसायचे? हे परत आणता येणार नाही.')) return;
+  clearTimeout(_as);
+  ARC.all().then(function (a) { return Promise.all((a || []).map(function (m) { return ARC.del(m.key); })); }).then(function () {
+    try { lsSet('bps_hist', '{}'); } catch (x) {}
+    S.records = []; S.files = []; S.skipped = []; S.log = []; S.month = ''; S.gen = false; S.pvDone = false; S.arcDirty = false; S.prevNos = {}; S.prevMax = {}; _prevFor = null; LEARN.built = ''; LEARN.heads = {};
+    S.batch = { gaps: [], dups: {}, dupList: [] }; S.qIds = []; S.qTotal = 0; MP_DEFAULT = '';
+    $('monthIn').value = ''; $('monthTag').textContent = 'माहे —'; try { $('fileIn').value = ''; } catch (x) {}
+    renderFiles(); updateMergeBox(); renderLog(); renderSteps(); show('files'); toast('नवीन सुरुवात ✓ – आता महिना निवडून फाईल्स टाका');
+  }).catch(fail);
 });
 /* ---------- फोनसाठी खालचा मेनू ---------- */
 var BN_MAP = { files: 'files', queue: 'queue', review: 'queue', reports: 'reports', hbt: 'reports', preview: 'reports', archive: 'rules', rules: 'rules' };
@@ -5359,7 +5379,7 @@ function openMonth(key, no) {
   loadFull(key).then(function (m) {
     busy(false);
     if (!m) return;
-    if (S.records.length && S.arcDirty && !confirm('सध्याचे न जतन केलेले काम जाईल. माहे ' + m.month + ' उघडायचे?')) return;
+
     S.records = m.records; S.month = m.month; S.gen = !!m.gen; S.log = m.log || []; S.batch = CHECKS.batch(S.records); S.batchOk = true; S.pvDone = false; S.arcDirty = false;
     S.q = no || ''; $('qF').value = S.q; $('monthIn').value = S.month; updateMergeBox(); $('monthTag').textContent = 'माहे ' + S.month;
     saveDraftSoon(); toast('माहे ' + m.month + ' उघडले ✓'); show(no ? 'review' : 'home');
@@ -5536,17 +5556,27 @@ function keyLabel(k) { var m = String(k).split('-'); return m[1] + '/' + m[0]; }
   };
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button[data-v]'), function (b) { if (I[b.dataset.v]) b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[b.dataset.v] + '</svg>'); });
   var sec = {};
-  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 02-12-2026</div>');
+  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 03-12-2026</div>');
   Object.keys(sec).forEach(function (v) { var b = document.querySelector('#tabs button[data-v="' + v + '"]'); if (b) b.insertAdjacentHTML('beforebegin', '<div class="navh">' + sec[v] + '</div>'); });
 })();
 /* न जतन केलेले काम: वरच्या माहे-चिपवर खूण + बंद करताना इशारा */
-function unsaved() { return !!(S.records.length && S.arcDirty); }
-setInterval(function () {
-  var t = $('monthTag'), u = unsaved(), base = 'माहे ' + (S.month || '—');
-  t.textContent = u ? base + ' ● न जतन – जतन करा' : base;
-  t.style.cursor = u ? 'pointer' : ''; t.style.color = u ? '#ffc067' : ''; t.style.fontWeight = u ? '700' : '';
-}, 700);
-$('monthTag').addEventListener('click', function () { if (unsaved()) saveMonth(); else { show('files'); setTimeout(function () { var x = $('mpFiles'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50); } });
+
+/* ---------- आपोआप जतन: सर्व महिने app मध्ये राहतात, रीसेट केल्यावरच पुसले जातात ---------- */
+var _as = null, _asBusy = false;
+function autoSaveNow() {
+  var key = monthKey(S.month); if (!S.records.length || !key || _asBusy) return Promise.resolve();
+  _asBusy = true;
+  var m = { key: key, month: S.month, savedAt: Date.now(), n: S.records.length, counts: psCounts(S.records), sum: monthSum(S.records), gen: !!S.gen, ok: S.records.filter(function (r) { return r.ok; }).length, records: S.records, log: S.log };
+  return ARC.put(m).then(function () { S.arcDirty = false; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {} }).catch(function () {}).then(function () { _asBusy = false; });
+}
+function autoSaveSoon() { clearTimeout(_as); _as = setTimeout(autoSaveNow, 1200); }
+['click', 'change', 'input'].forEach(function (ev) { document.addEventListener(ev, function () { if (S.records.length) autoSaveSoon(); }, true); });
+document.addEventListener('visibilitychange', function () { if (document.hidden) autoSaveNow(); });
+window.addEventListener('pagehide', autoSaveNow);
+function quietSave() { return autoSaveNow(); }
+function unsaved() { return false; }
+setInterval(function () { $('monthTag').textContent = 'माहे ' + (S.month || '—'); }, 700);
+$('monthTag').addEventListener('click', function () { { show('files'); setTimeout(function () { var x = $('mpFiles'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50); } });
 window.addEventListener('beforeunload', function (e) { if (unsaved()) { e.preventDefault(); e.returnValue = ''; return ''; } });
 /* सुरुवातीला: शेवटचा जतन केलेला (app मधील) महिना आपोआप उघडतो */
 function autoOpenSaved() {
@@ -5554,7 +5584,10 @@ function autoOpenSaved() {
   ARC.all().then(function (all) {
     var hot = (all || []).filter(function (m) { return m.records && m.records.length; }).sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); })[0];
     if (!hot || S.records.length) return;
-    // शेवटचा जतन केलेला महिना आपोआप उघडत नाही – पुढचा महिना सुचवतो
+    if (!hot.gen && hot.records && hot.records.length) {   // काम अर्धवट होते – तिथूनच सुरू
+      S.records = hot.records; S.month = hot.month; S.gen = false; S.log = hot.log || []; S.batch = CHECKS.batch(S.records); S.batchOk = true; S.arcDirty = false;
+      $('monthIn').value = S.month; $('monthTag').textContent = 'माहे ' + S.month; renderHome(); renderSteps(); show('queue'); toast('माहे ' + S.month + ' चे अर्धवट काम सुरू ठेवले'); return;
+    }
     var last = (all || []).map(function (m) { return m.key; }).sort().pop();
     if (last) { var y = +last.slice(0, 4), mm = +last.slice(5) + 1; if (mm > 12) { mm = 1; y++; } MP_DEFAULT = y + '-' + ('0' + mm).slice(-2); }
     renderHome();

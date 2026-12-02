@@ -6,7 +6,7 @@ function lsSet(k, v) { MEM[k] = String(v); try { localStorage.setItem(k, String(
 function lsDel(k) { delete MEM[k]; try { localStorage.removeItem(k); } catch (e) {} }
 /* automatic draft: unfinished work survives a phone/app reload */
 var _dt;
-function saveDraft() {} /* स्वयंचलित draft बंद – फक्त 'जतन करा' ने काम राहते */
+function saveDraft() { if (typeof autoSaveNow === 'function') autoSaveNow(); }
 function saveDraftSoon() { clearTimeout(_dt); _dt = setTimeout(saveDraft, 700); }
 function loadDraft() { return null; }
 try { localStorage.removeItem('bps_draft'); } catch (e) {}
@@ -39,12 +39,12 @@ var VIEWS = ['files', 'queue', 'review', 'hbt', 'preview', 'archive', 'reports',
 var NAVOF = { review: 'queue', archive: 'rules', hbt: 'reports', preview: 'reports' };
 function show(v) {
   if (v === 'download') v = 'reports';
-  if (v === 'home' || v === 'dash' || v === 'typing' || VIEWS.indexOf(v) < 0) v = 'files';
+  if (v === 'home' || v === 'dash' || v === 'typing' || v === 'archive' || VIEWS.indexOf(v) < 0) v = 'files';
   S.cur = v;
   VIEWS.forEach(function (x) { $('v-' + x).classList.toggle('hide', x !== v); });
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.dataset.v === (NAVOF[v] || v)); });
   if (v === 'files') { renderHome(); updateMergeBox(); renderLog(); } if (v === 'queue') { buildQueue(); renderQueue(); }
-  if (v === 'archive') renderArchive(); if (v === 'review') renderReview(); if (v === 'hbt') renderHbt(); if (v === 'preview') renderPreview(); if (v === 'reports') { renderDownload(); renderReports(); renderYear(); } if (v === 'rules') renderRules();
+  if (v === 'archive') renderArchive(); if (v === 'review') renderReview(); if (v === 'hbt') renderHbt(); if (v === 'preview') renderPreview(); if (v === 'reports') { renderDownload(); renderReports(); renderYear(); } if (v === 'rules') { renderRules(); renderResetInfo(); }
   renderSteps(); syncBnav(); syncRestart();
   window.scrollTo(0, 0);
 }
