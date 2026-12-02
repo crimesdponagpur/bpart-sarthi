@@ -44,7 +44,7 @@ function show(v) {
   VIEWS.forEach(function (x) { $('v-' + x).classList.toggle('hide', x !== v); });
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.dataset.v === (NAVOF[v] || v)); });
   if (v === 'files') { renderHome(); updateMergeBox(); renderLog(); } if (v === 'queue') { buildQueue(); renderQueue(); }
-  if (v === 'archive') renderArchive(); if (v === 'review') renderReview(); if (v === 'hbt') renderHbt(); if (v === 'preview') renderPreview(); if (v === 'reports') { renderDownload(); renderReports(); renderYear(); } if (v === 'rules') { renderRules(); renderResetInfo(); }
+  if (v === 'archive') renderArchive(); if (v === 'review') renderReview(); if (v === 'hbt') renderHbt(); if (v === 'preview') renderPreview(); if (v === 'reports') { renderDownload(); renderReports(); renderYear(); } if (v === 'rules') renderRules();
   renderSteps(); syncBnav(); syncRestart();
   window.scrollTo(0, 0);
 }
