@@ -40,7 +40,7 @@
   <button class="topsearch" id="kOpen" title="शोधा (Ctrl+K)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>शोधा</span><kbd>Ctrl K</kbd></button>
   <div class="month" id="monthTag">माहे —</div>
 </div>
-<div class="steps" id="steps">
+<div class="steps" id="steps" style="display:none">
   <button data-s="files" id="stp1"><i>1</i><span>फाईल्स<small id="stpT1">निवडा</small></span></button><span class="ln" id="ln1"></span>
   <button data-s="queue" id="stp2"><i>2</i><span>तपासा<small id="stpT2">—</small></span></button><span class="ln" id="ln2"></span>
   <button data-s="reports" id="stp3"><i>3</i><span>अहवाल<small id="stpT3">बनवा</small></span></button>
@@ -249,7 +249,7 @@
   <section id="v-rules" class="hide">
     
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 03-12-2026</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 04-12-2026</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -261,15 +261,16 @@
       <button class="btn danger" id="fullReset">सर्व पुसून नव्याने सुरू करा</button>
     </div>
     <div class="card">
+      <h2>शिकलेले नियम <span class="count" id="ruleN">0</span></h2>
+      <p class="muted small" style="margin-top:0">तुम्ही जतन केलेले नियम मूळ नियमांपेक्षा आधी लागू होतात.</p>
+      <div class="list" id="ruleList"></div>
+    </div>
+    <details class="card" id="moreSet"><summary style="cursor:pointer;font-weight:700">आणखी साधने (क्वचित लागणारी)</summary><div style="margin-top:10px">
+    <div class="card">
       <h2>अंतिम विभाग B Part वरून शिका</h2>
       <p class="muted small" style="margin-top:0">तुम्ही हाताने तपासून पाठवलेली <b>अंतिम विभाग B Part</b> (.docx, एक किंवा अनेक महिने) निवडा. app प्रत्येक गुन्ह्याचा तुमचा head आणि app चा head जुळवून पाहील. जिथे फरक आहे ते खाली दिसेल – निवडलेल्यांसाठी नियम शिकला जाईल आणि पुढच्या महिन्यापासून तसाच head लागेल. चालू महिन्याच्या नोंदी उघड्या असतील तर त्यांनाही तो head लागतो.</p>
       <div class="row"><label class="btn pri" style="cursor:pointer">अंतिम विभाग B Part निवडा<input type="file" id="finalIn" accept=".docx" multiple hidden></label><span class="small muted" id="finalInfo"></span></div>
       <div id="finalBox" style="margin-top:10px"></div>
-    </div>
-    <div class="card">
-      <h2>शिकलेले नियम <span class="count" id="ruleN">0</span></h2>
-      <p class="muted small" style="margin-top:0">तुम्ही जतन केलेले नियम मूळ नियमांपेक्षा आधी लागू होतात.</p>
-      <div class="list" id="ruleList"></div>
     </div>
     <div class="card">
       <h2>Head क्रम</h2>
@@ -291,6 +292,7 @@
       <div class="dl-res" id="bkRes"></div>
       <textarea id="bkTxt" class="hide" style="margin-top:8px;min-height:120px" data-notype="1"></textarea>
     </div>
+      </div></details>
   </section>
 </main>
 <div class="kpal" id="kpal"><div class="kbox"><input type="text" id="kq" placeholder="गुन्हा क्र., नाव, कलम, गाव… (उदा. 344, 303, बेला)" data-notype="1" autocomplete="off"><div class="klist" id="klist"></div><div class="small muted khint">↑↓ निवडा · Enter उघडा · Esc बंद</div></div></div>
