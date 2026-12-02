@@ -232,7 +232,7 @@ nav.tabs .navh{display:none}
   nav.tabs button .n{margin-left:auto}
   nav.tabs .navh{display:block;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;padding:14px 12px 4px}
   nav.tabs .navh:first-child{padding-top:2px}
-  .steps,main{margin-left:var(--navw)}
+  .steps,main{margin-left:0}
   .steps{padding:12px 28px}
   main{padding:22px 28px;max-width:calc(1180px + var(--navw))}
 }
@@ -344,6 +344,36 @@ body.simple .adv{display:none!important}
 .subtabs button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}.subtabs .n{margin-left:4px}
 details.tplcard>summary{cursor:pointer;list-style:none}details.tplcard>summary::-webkit-details-marker{display:none}details.tplcard[open]>summary{margin-bottom:8px}
 .afbox{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);font-size:13px}.afbox .btn{margin-left:6px}
+
+/* ---- v4: साधी रचना: वर 3 मोठ्या पायऱ्या, बाजूचा मेनू नाही ---- */
+nav.tabs,.bnav,.bsheet{display:none!important}
+:root{--navw:0px!important}
+body{padding-bottom:0!important}
+.steps{position:sticky;top:54px;z-index:19;padding:10px 16px;gap:10px;justify-content:center}
+.steps button{flex:1;max-width:340px;justify-content:center;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);font-size:15px}
+.steps button small{display:block!important}
+.steps button.on{background:var(--brandSoft);border-color:var(--brand2);color:var(--brand2);box-shadow:0 2px 10px -4px var(--brand2)}
+.steps .ln{display:none}
+@media (max-width:600px){.steps{padding:8px;gap:6px;top:0}.steps button{padding:8px 4px;flex-direction:column;gap:2px;font-size:13px}.steps button small{display:block!important;font-size:10.5px}}
+.top .gear{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.top .gear:hover{background:rgba(255,255,255,.18)}
+.pss{grid-template-columns:repeat(3,minmax(0,1fr))}
+.psc.slot{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:150px;transition:box-shadow .15s,border-color .15s}
+.psc.slot.drag{border-color:var(--brand2);box-shadow:0 0 0 4px var(--brandSoft)}
+.psc.slot.miss{border-style:dashed;border-color:var(--line2,var(--line));background:var(--surface2)}
+.psc.slot h4{font-size:17px}
+.slotbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 14px;font-size:15px;cursor:pointer;margin-top:auto}
+.psc.slot details summary{cursor:pointer;font-size:12.5px;color:var(--muted);margin-top:4px}
+.drop.mini{padding:12px;margin-top:12px;font-size:14px;color:var(--muted)}
+.bigcount{font-size:15px;color:var(--muted)}.bigcount b{font-size:44px;line-height:1;color:var(--warn);margin-right:6px;font-weight:800}
+.alldone{text-align:center;padding:10px 0 4px}.alldone .ok{font-size:26px;font-weight:800;color:var(--ok)}
+.btn.xl{font-size:18px;padding:16px 28px;border-radius:14px;font-weight:700}
+.bigdl{text-align:center;padding:24px 16px}.bigdl h2{font-size:22px;margin:0 0 4px}
+.bigdl .row{justify-content:center;margin-top:10px}
+details.moreBox{margin-top:14px}details.moreBox>summary{cursor:pointer;font-weight:700;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;list-style:none}
+details.moreBox[open]>summary{margin-bottom:12px}
+@media (max-width:700px){.pss{grid-template-columns:1fr}.psc.slot{min-height:0}}
+@media print{#v-reports>.moreBox{display:none!important}}
 .why{font-size:12.5px;color:var(--muted);margin:3px 0 0;line-height:1.5}.why b{color:var(--ink);font-weight:600}.why .q{display:inline-block;background:var(--brandSoft);color:var(--brand);border-radius:6px;padding:0 6px;margin-right:4px;font-weight:700}
 .psc .pst span.g{color:var(--ok);border-color:var(--ok)}
 .tplg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}

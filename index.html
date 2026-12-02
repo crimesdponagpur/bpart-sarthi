@@ -250,7 +250,7 @@ nav.tabs .navh{display:none}
   nav.tabs button .n{margin-left:auto}
   nav.tabs .navh{display:block;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;padding:14px 12px 4px}
   nav.tabs .navh:first-child{padding-top:2px}
-  .steps,main{margin-left:var(--navw)}
+  .steps,main{margin-left:0}
   .steps{padding:12px 28px}
   main{padding:22px 28px;max-width:calc(1180px + var(--navw))}
 }
@@ -362,6 +362,36 @@ body.simple .adv{display:none!important}
 .subtabs button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}.subtabs .n{margin-left:4px}
 details.tplcard>summary{cursor:pointer;list-style:none}details.tplcard>summary::-webkit-details-marker{display:none}details.tplcard[open]>summary{margin-bottom:8px}
 .afbox{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);font-size:13px}.afbox .btn{margin-left:6px}
+
+/* ---- v4: साधी रचना: वर 3 मोठ्या पायऱ्या, बाजूचा मेनू नाही ---- */
+nav.tabs,.bnav,.bsheet{display:none!important}
+:root{--navw:0px!important}
+body{padding-bottom:0!important}
+.steps{position:sticky;top:54px;z-index:19;padding:10px 16px;gap:10px;justify-content:center}
+.steps button{flex:1;max-width:340px;justify-content:center;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);font-size:15px}
+.steps button small{display:block!important}
+.steps button.on{background:var(--brandSoft);border-color:var(--brand2);color:var(--brand2);box-shadow:0 2px 10px -4px var(--brand2)}
+.steps .ln{display:none}
+@media (max-width:600px){.steps{padding:8px;gap:6px;top:0}.steps button{padding:8px 4px;flex-direction:column;gap:2px;font-size:13px}.steps button small{display:block!important;font-size:10.5px}}
+.top .gear{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.top .gear:hover{background:rgba(255,255,255,.18)}
+.pss{grid-template-columns:repeat(3,minmax(0,1fr))}
+.psc.slot{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:150px;transition:box-shadow .15s,border-color .15s}
+.psc.slot.drag{border-color:var(--brand2);box-shadow:0 0 0 4px var(--brandSoft)}
+.psc.slot.miss{border-style:dashed;border-color:var(--line2,var(--line));background:var(--surface2)}
+.psc.slot h4{font-size:17px}
+.slotbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 14px;font-size:15px;cursor:pointer;margin-top:auto}
+.psc.slot details summary{cursor:pointer;font-size:12.5px;color:var(--muted);margin-top:4px}
+.drop.mini{padding:12px;margin-top:12px;font-size:14px;color:var(--muted)}
+.bigcount{font-size:15px;color:var(--muted)}.bigcount b{font-size:44px;line-height:1;color:var(--warn);margin-right:6px;font-weight:800}
+.alldone{text-align:center;padding:10px 0 4px}.alldone .ok{font-size:26px;font-weight:800;color:var(--ok)}
+.btn.xl{font-size:18px;padding:16px 28px;border-radius:14px;font-weight:700}
+.bigdl{text-align:center;padding:24px 16px}.bigdl h2{font-size:22px;margin:0 0 4px}
+.bigdl .row{justify-content:center;margin-top:10px}
+details.moreBox{margin-top:14px}details.moreBox>summary{cursor:pointer;font-weight:700;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;list-style:none}
+details.moreBox[open]>summary{margin-bottom:12px}
+@media (max-width:700px){.pss{grid-template-columns:1fr}.psc.slot{min-height:0}}
+@media print{#v-reports>.moreBox{display:none!important}}
 .why{font-size:12.5px;color:var(--muted);margin:3px 0 0;line-height:1.5}.why b{color:var(--ink);font-weight:600}.why .q{display:inline-block;background:var(--brandSoft);color:var(--brand);border-radius:6px;padding:0 6px;margin-right:4px;font-weight:700}
 .psc .pst span.g{color:var(--ok);border-color:var(--ok)}
 .tplg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
@@ -458,11 +488,12 @@ details.tplcard>summary{cursor:pointer;list-style:none}details.tplcard>summary::
   <div><h1>बी-पार्ट सारथी</h1><small>नागपूर उपविभाग</small></div>
   <div class="sp"></div>
   <button class="topsearch" id="kOpen" title="शोधा (Ctrl+K)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>शोधा</span><kbd>Ctrl K</kbd></button>
-  <div class="month" id="monthTag">माहे —</div>
+  <div class="month" id="monthTag" title="माहे बदलण्यासाठी क्लिक करा">माहे —</div>
+  <button class="gear" id="gearBtn" title="सेटिंग">⚙</button>
 </div>
-<div class="steps" id="steps" style="display:none">
-  <button data-s="files" id="stp1"><i>1</i><span>फाईल्स<small id="stpT1">निवडा</small></span></button><span class="ln" id="ln1"></span>
-  <button data-s="queue" id="stp2"><i>2</i><span>तपासा<small id="stpT2">—</small></span></button><span class="ln" id="ln2"></span>
+<div class="steps" id="steps">
+  <button data-s="files" id="stp1"><i>1</i><span>फाईल्स<small id="stpT1">फाईल्स टाका</small></span></button><span class="ln" id="ln1"></span>
+  <button data-s="queue" id="stp2"><i>2</i><span>तपासणी<small id="stpT2">चुका तपासा</small></span></button><span class="ln" id="ln2"></span>
   <button data-s="reports" id="stp3"><i>3</i><span>अहवाल<small id="stpT3">बनवा</small></span></button>
 </div>
 <nav class="tabs" id="tabs">
@@ -513,45 +544,27 @@ details.tplcard>summary{cursor:pointer;list-style:none}details.tplcard>summary::
 
   <!-- FILES -->
   <section id="v-files">
-    <div class="card mpcard" id="mpFiles"><div class="mpick"><div class="mp-l"><b>कोणत्या महिन्याचे काम?</b><span class="small muted mp-st"></span></div><div class="mp-r"><select class="mpM"></select><select class="mpY"></select><button class="btn pri sm mpGo">हा महिना उघडा →</button></div></div></div>
-    <div class="card"><h2>कोणत्या PS ची फाईल आली?</h2><div id="psFiles"></div></div>
-    <div id="skipBox"></div>
     <div class="card">
-      <h2>PS चे B Part निवडा <button class="btn sm restartBtn hide" data-restart="1" style="margin-left:auto">↻ नव्याने सुरू करा</button></h2>
-      <p class="muted small" style="margin-top:0">बेला, बोरी, एमआयडीसी यांच्या .docx फाईल्स (Kruti Dev) निवडा. पोलीस स्टेशन आपोआप ओळखले जाते; चुकले तर यादीत बदला.</p>
-      <label class="drop" id="drop">
-        <input type="file" id="fileIn" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
-        <div style="font-weight:600">फाईल्स इथे ओढा किंवा टॅप करून निवडा</div>
-        <div class="muted small">Mac / iPhone (Files, Drive) / संगणक – .docx</div>
-      </label>
-      <details style="margin-top:12px" class="gdrive">
-        <summary class="small" style="cursor:pointer">किंवा Google Drive फोल्डरमधून घ्या</summary>
-        <div class="row" style="margin-top:8px">
-          <input type="text" id="folderIn" placeholder="Drive फोल्डर लिंक" style="flex:1;min-width:220px">
-          <button class="btn" id="folderBtn">फोल्डर उघडा</button>
-        </div>
-        <div id="folderList" class="list" style="margin-top:8px"></div>
-      </details>
+      <div class="row" style="align-items:center;gap:10px"><h2 style="margin:0">PS ची B Part फाईल टाका</h2><span id="monthChip" class="badge" style="display:none"></span><span style="flex:1"></span><button class="btn sm restartBtn hide" data-restart="1">↻ नवीन महिना सुरू करा</button></div>
+      <p class="muted small" style="margin:4px 0 12px">प्रत्येक PS च्या खान्यात त्याची .docx फाईल टाका. तिन्ही आल्या की app आपोआप वाचून चुका शोधते. महिना फाईलमधूनच ओळखला जातो.</p>
+      <div id="psFiles"></div>
+      <label class="drop mini" id="drop"><input type="file" id="fileIn" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden><div>📂 तिन्ही फाईल्स एकदम निवडायच्या असतील तर इथे टॅप करा / ओढा</div></label>
+      <div id="autoHint" class="small" style="margin-top:8px"></div>
       <div class="flist" id="flist"></div>
-      <div id="mergeBox" class="hide" style="margin-top:12px;border:1px solid var(--brand2);background:var(--brandSoft);border-radius:10px;padding:10px 12px">
-        <div class="small" style="margin-bottom:4px"><b>या महिन्याचे काम आधीच app मध्ये आहे. आता काय करायचे?</b></div>
-        <label class="small" style="display:block;margin:4px 0"><input type="radio" name="pmode" value="merge" checked> <b>अद्ययावत फाईल जोडा</b> – आधीचे सर्व काम (वर्गीकरण, तुमच्या दुरुस्त्या, मंजुरी) तसेच राहील. फक्त <b>नवीन</b> आणि <b>बदललेल्या</b> नोंदीच तपासायला येतील.</label>
-        <label class="small" style="display:block;margin:4px 0"><input type="radio" name="pmode" value="fresh"> सगळे नव्याने सुरू करा (आधीचे काम पुसले जाईल)</label>
-      </div>
-      <div class="row" style="margin-top:14px">
-        <label class="small" style="display:none">माहे <input type="text" id="monthIn" placeholder="09/2026" style="width:110px" data-notype="1"></label>
-        <div style="flex:1"></div>
-        <button class="btn pri" id="procBtn" disabled>वर्गीकरण करा →</button>
-      </div>
     </div>
+    <div id="skipBox"></div>
     <details class="card tplcard"><summary><b>PS साठी प्रमाणित नमुना (Word)</b> <span class="small muted">– PS ला द्यायचा</span></summary>
       <p class="small muted" style="margin-top:0">हा नमुना PS ला द्या. त्यातच B Part भरला तर app 100% अचूक वाचेल – रकाने, तक्ते व शीर्षक आधीच ठरलेले (Kruti Dev) आहेत.</p>
       <div class="row"><label class="small">माहे <input type="text" id="tplMonth" placeholder="11/2026" style="width:100px" data-notype="1"></label></div>
       <div class="tplg"><button class="btn" data-tpl="bela">⬇ बेला नमुना</button><button class="btn" data-tpl="bori">⬇ बोरी नमुना</button><button class="btn" data-tpl="midc">⬇ एमआयडीसी नमुना</button></div>
       <div id="tplOut" style="margin-top:8px"></div>
       <details style="margin-top:6px"><summary class="small" style="cursor:pointer">नमुन्यात PS ला दिलेल्या सूचना</summary><ol class="tplhelp" id="tplHelp"></ol></details>
-    </details>
-    <div class="card hide" id="logCard"><h2>अद्ययावत इतिहास</h2><div id="logList" class="list"></div></div>
+    <div id="legacyFiles" style="display:none">
+      <div id="mergeBox" class="hide"><input type="radio" name="pmode" value="merge" checked><input type="radio" name="pmode" value="fresh"></div>
+      <input type="text" id="monthIn" data-notype="1"><button id="procBtn" disabled>वर्गीकरण करा →</button>
+      <div class="gdrive"><input type="text" id="folderIn"><button id="folderBtn">x</button><div id="folderList"></div></div>
+      <div class="card hide" id="logCard"><div id="logList"></div></div>
+    </div>
   </section>
 
   <!-- REVIEW -->
@@ -595,26 +608,21 @@ details.tplcard>summary{cursor:pointer;list-style:none}details.tplcard>summary::
 
   <!-- REPORTS (अहवाल) -->
   <section id="v-reports" class="hide">
-    <div class="rhead">
-      <div><h2 style="margin:0;font-size:22px;font-weight:700">अहवाल</h2><div class="small muted" id="divSum">—</div></div>
-      <div class="row ropts">
+    <div class="card bigdl">
+      <div class="small muted" id="divSum">—</div>
+      <h2>विभाग B Part <span class="small muted" style="font-weight:400">(head नुसार)</span></h2>
+      <p class="muted small" style="margin:0 0 14px">तिन्ही PS चे गुन्हे head-wise, प्रत्येक head नवीन पानावर.</p>
+      <button class="btn pri xl" data-gen="division:0">⬇ Word डाउनलोड करा</button>
+      <div class="row"><button class="btn sm" data-gen="division:1">Kruti Dev Word</button><button class="btn sm ghost" data-go="preview">पूर्वावलोकन →</button></div>
+      <div class="dl-res" id="res-division"></div>
+      <p class="small muted" style="margin:14px 0 0">Word download झाल्यावर नवीन महिन्यासाठी फाईल्स पानावर <b>"↻ नवीन महिना सुरू करा"</b> दाबा.</p>
+    </div>
+    <details class="moreBox"><summary>आणखी अहवाल व पर्याय (HBT यादी, इतर अहवाल, कागद)</summary>
+      <div class="row ropts" style="margin-bottom:12px">
         <b>हकिगत:</b>
         <select id="dlFull"><option value="0">संक्षिप्त (साचेबद्ध वाक्ये काढून, माहिती तीच)</option><option value="1">पूर्ण (जशी PS ने दिली तशी)</option></select>
         <b style="margin-left:8px">कागद:</b>
         <select id="dlPaper"><option value="a4">A4 (आडवा)</option><option value="legal">Legal (आडवा)</option></select>
-      </div>
-    </div>
-    <div class="dlgrid">
-      <div class="card rcard">
-        <div class="ricon">B</div>
-        <h2>विभाग B Part <span class="small muted" style="font-weight:400">head नुसार</span></h2>
-        <p class="muted small" style="margin-top:0">तिन्ही PS चे गुन्हे head-wise, प्रत्येक head नवीन पानावर.</p>
-        <div class="row">
-          <button class="btn pri" data-gen="division:0">Unicode Word</button>
-          <button class="btn" data-gen="division:1">Kruti Dev Word</button>
-          <button class="btn ghost" data-go="preview">पूर्वावलोकन →</button>
-        </div>
-        <div class="dl-res" id="res-division"></div>
       </div>
       <div class="card rcard">
         <div class="ricon" style="background:var(--accentSoft);color:var(--accent)">H</div>
@@ -627,7 +635,6 @@ details.tplcard>summary{cursor:pointer;list-style:none}details.tplcard>summary::
         </div>
         <div class="dl-res" id="res-hbt"></div>
       </div>
-    </div>
     <div class="card rcard" id="yearCard" style="display:none">
       <div class="ricon" style="background:var(--okSoft);color:var(--ok)">व</div>
       <h2>वार्षिक (एकत्रित) B Part <span class="small muted" style="font-weight:400">जानेवारीपासून</span></h2>
@@ -652,10 +659,6 @@ details.tplcard>summary{cursor:pointer;list-style:none}details.tplcard>summary::
       <div class="list" id="ahList"></div>
       <div class="dl-res" id="res-ahwal"></div>
     </div>
-    <div class="card hide" id="ahPrevCard">
-      <div class="row"><b id="ahPrevTitle"></b><div style="flex:1"></div><button class="btn sm" id="ahPrint">प्रिंट / PDF</button><button class="btn sm" id="ahClose">बंद</button></div>
-      <div id="ahPrev" class="ahprev" style="margin-top:10px;overflow:auto"></div>
-    </div>
     <div class="card">
       <h2>त्रुटी यादी व PS ला दुरुस्तीसाठी पाठवा <span class="count" id="warnCount">0</span></h2>
       <div id="warnList" class="list"></div>
@@ -663,13 +666,18 @@ details.tplcard>summary{cursor:pointer;list-style:none}details.tplcard>summary::
       <div class="small muted" style="margin-top:12px">PS ला दुरुस्तीसाठी पाठवा (WhatsApp / शेअर):</div>
       <div class="row" style="margin-top:6px" id="psSend"></div>
     </div>
+    </details>
+    <div class="card hide" id="ahPrevCard">
+      <div class="row"><b id="ahPrevTitle"></b><div style="flex:1"></div><button class="btn sm" id="ahPrint">प्रिंट / PDF</button><button class="btn sm" id="ahClose">बंद</button></div>
+      <div id="ahPrev" class="ahprev" style="margin-top:10px;overflow:auto"></div>
+    </div>
   </section>
 
   <!-- RULES -->
   <section id="v-rules" class="hide">
     
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 05-12-2026</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 06-12-2026</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -3978,25 +3986,21 @@ function renderSteps() {
   var cur = !d1 ? 1 : !d2 ? 2 : !d3 ? 3 : 0;
   [[1, d1], [2, d2], [3, d3]].forEach(function (x) { var b = $('stp' + x[0]); b.className = x[1] ? 'done' : (cur === x[0] ? 'cur' : ''); b.querySelector('i').textContent = x[1] ? '✓' : x[0]; });
   $('ln1').className = 'ln' + (d1 ? ' done' : ''); $('ln2').className = 'ln' + (d2 ? ' done' : '');
-  $('stpT1').textContent = n ? n + ' नोंदी' : 'निवडा';
-  $('stpT2').textContent = !n ? '—' : d2 ? 'सर्व ठीक' : (pend ? pend + ' तपासायच्या' : '') + (unc ? (pend ? ' · ' : '') + unc + ' अवर्गीकृत' : '');
-  $('stpT3').textContent = d3 ? 'तयार' : 'बनवा';
+  var curStep = { files: 1, queue: 2, review: 2, reports: 3, hbt: 3, preview: 3 }[S.cur] || 0;
+  [1, 2, 3].forEach(function (i) { $('stp' + i).classList.toggle('on', curStep === i); });
+  $('stpT1').textContent = n ? n + ' नोंदी' : 'फाईल्स टाका';
+  $('stpT2').textContent = !n ? 'चुका तपासा' : d2 ? 'सर्व ठीक ✓' : (pend ? pend + ' चुका बाकी' : '') + (unc ? (pend ? ' · ' : '') + unc + ' अवर्गीकृत' : '');
+  $('stpT3').textContent = d3 ? 'Word तयार ✓' : 'Word बनवा';
   var q = $('qN'); q.textContent = pend; q.classList.toggle('hide', !pend);
 }
 
 /* ---------- files ---------- */
 function detectPs(n) { n = n.toLowerCase(); if (/bela|बेला/.test(n)) return 'bela'; if (/midc|एमआयडीसी/.test(n)) return 'midc'; if (/bori|buti|बोरी/.test(n)) return 'bori'; return ''; }
 function addLocalFiles(list) {
-  Array.prototype.forEach.call(list, function (f) {
-    if (!/\.docx$/i.test(f.name)) { toast(f.name + ': फक्त .docx फाईल चालते', true); return; }
-    var rd = new FileReader();
-    rd.onload = function () {
-      var b64 = String(rd.result).split(',')[1];
-      S.files = S.files.filter(function (x) { return x.name !== f.name; });
-      S.files.push({ name: f.name, b64: b64, ps: detectPs(f.name) });
-      renderFiles();
-    };
-    rd.readAsDataURL(f);
+  var arr = Array.prototype.slice.call(list);
+  Promise.all(arr.map(readDocx)).then(function (xs) {
+    xs.forEach(function (x) { if (!x) return; var ps = detectPs(x.name); S.files = S.files.filter(function (y) { return y.name !== x.name && !(ps && y.ps === ps); }); S.files.push({ name: x.name, b64: x.b64, ps: ps }); });
+    renderFiles(); maybeAutoProcess(arr.length);
   });
 }
 $('fileIn').addEventListener('change', function (e) { addLocalFiles(e.target.files); e.target.value = ''; });
@@ -4008,6 +4012,7 @@ function renderFiles() {
   setTimeout(function () { if (typeof renderMonthPick === 'function') renderMonthPick(); }, 0);
   setTimeout(function () { if (typeof syncRestart === 'function') syncRestart(); }, 0);
   $('flist').innerHTML = S.files.map(function (f, i) {
+    if (f.ps) return '';
     return '<div class="fitem"><span class="badge">' + (f.driveId ? 'Drive' : 'फाईल') + '</span><div class="nm" title="' + esc(f.name) + '">' + esc(f.name) + '</div>' +
       '<select data-i="' + i + '" class="psSel"><option value="">PS आपोआप</option>' + Object.keys(PSU).map(function (k) { return '<option value="' + k + '"' + (f.ps === k ? ' selected' : '') + '>' + PSU[k] + '</option>'; }).join('') + '</select>' +
       '<button class="btn sm ghost danger" data-rm="' + i + '">✕</button></div>';
@@ -4015,7 +4020,7 @@ function renderFiles() {
   $('procBtn').disabled = !S.files.length;
   renderPsStatus();
 }
-$('flist').addEventListener('change', function (e) { if (e.target.classList.contains('psSel')) { S.files[+e.target.dataset.i].ps = e.target.value; renderPsStatus(); } });
+$('flist').addEventListener('change', function (e) { if (e.target.classList.contains('psSel')) { S.files[+e.target.dataset.i].ps = e.target.value; renderPsStatus(); maybeAutoProcess(1); } });
 $('flist').addEventListener('click', function (e) { var b = e.target.closest('[data-rm]'); if (b) { S.files.splice(+b.dataset.rm, 1); renderFiles(); } });
 $('folderBtn').addEventListener('click', function () {
   var v = $('folderIn').value.trim(); if (!v) return;
@@ -4043,12 +4048,12 @@ function canonCrime(raw) { try { return TEXT.normCrime(KD.convert(String(raw || 
 function sameCrime(a, b) { return canonCrime(a) === canonCrime(b); }
 function mergeRecords(newRecs, touched) {
   var oldBy = {}, seen = {}, out = S.records.slice(), ids = {}, st = {}, tot = { added: 0, changed: 0, same: 0, missing: 0 };
-  S.records.forEach(function (r) { (oldBy[recKey(r)] = oldBy[recKey(r)] || []).push(r); ids[r.id] = 1; });
+  var psHad = {}; S.records.forEach(function (r) { psHad[r.ps] = 1; (oldBy[recKey(r)] = oldBy[recKey(r)] || []).push(r); ids[r.id] = 1; });
   newRecs.forEach(function (n) {
     var arr = oldBy[recKey(n)], o = arr && arr.shift(), x = st[n.ps] = st[n.ps] || { added: 0, changed: 0, same: 0, missing: 0 };
     if (!o) {
       while (ids[n.id]) n.id += '+'; ids[n.id] = 1;
-      n.isNew = true; n.ok = false; n.hx0 = clone(n.hx); out.push(n); tot.added++; x.added++; return;
+      n.isNew = !!psHad[n.ps]; n.ok = false; n.hx0 = clone(n.hx); out.push(n); tot.added++; x.added++; return;
     }
     seen[o.id] = 1;
     var diff = RAW.filter(function (f) { return nz(o[f]) !== nz(n[f]) && !(f === 'crime' && sameCrime(o[f], n[f])); });
@@ -4082,14 +4087,18 @@ function renderLog() {
 }
 function updateMergeBox() { if (typeof syncRestart === 'function') syncRestart(); $('mergeBox').classList.toggle('hide', !S.records.length); $('procBtn').textContent = S.records.length && (document.querySelector('input[name=pmode]:checked') || {}).value !== 'fresh' ? 'अद्ययावत फाईल जोडा →' : 'वर्गीकरण करा →'; }
 document.addEventListener('change', function (e) { if (e.target.name === 'pmode') updateMergeBox(); });
-$('procBtn').addEventListener('click', function () {
-  if (!S.month && !($('monthIn').value || '').trim()) { toast('आधी वर "माहे" निवडा', true); var mp = $('mpFiles'); if (mp) mp.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-  var merge = S.records.length > 0 && ((document.querySelector('input[name=pmode]:checked') || {}).value !== 'fresh');
-  if (S.records.length && !merge && !confirm('आधीचे सर्व काम पुसले जाईल. सुरू करायचे?')) return;
-  busy(true, 'फाईल्स वाचत आहे व वर्गीकरण करत आहे…');
-  var payload = S.files.map(function (f) { return { name: f.name, b64: f.b64, driveId: f.driveId, ps: f.ps }; });
+var _procBusy = false;
+function todayMonth() { var d = new Date(); return ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
+$('procBtn').addEventListener('click', function () { startProcess(); });
+function startProcess() {
+  var fresh = S.files.filter(function (f) { return !f.done; });
+  if (_procBusy || !fresh.length) return;
+  if (fresh.some(function (f) { return !f.ps; })) { toast('एका फाईलचा PS ओळखला नाही – PS निवडा', true); return; }
+  _procBusy = true; var hadWork = S.records.length > 0;
+  busy(true, 'फाईल्स वाचत आहे व चुका शोधत आहे…');
+  var payload = fresh.map(function (f) { return { name: f.name, b64: f.b64, driveId: f.driveId, ps: f.ps }; });
   call('api_process', payload).then(function (r) {
-    busy(false);
+    busy(false); _procBusy = false;
     r.files.forEach(function (f) { var x = S.files.filter(function (y) { return y.name === f.name; })[0]; if (x) x.ps = f.ps; });
     var lastF = {}; r.files.forEach(function (f, i) { lastF[f.ps] = i; });
     var pos = 0, keepR = [], keepF = [];
@@ -4098,7 +4107,11 @@ $('procBtn').addEventListener('click', function () {
     r.records = keepR; r.files = keepF;
     S.skipped = []; r.files.forEach(function (f) { (f.skipped || []).forEach(function (x) { S.skipped.push({ ps: f.ps, file: f.name, table: x.table, row: x.row, text: x.text }); }); });
     r.records.forEach(function (x) { x.hx0 = clone(x.hx); });
-    if (r.month && S.month && r.month !== S.month && !confirm('PS फाईल माहे ' + r.month + ' ची दिसते, पण तुम्ही माहे ' + S.month + ' निवडला आहे.\n\nतरीही माहे ' + S.month + ' मध्ये घ्यायची?\n(नाही दाबले तर वर योग्य महिना निवडा)')) return;
+    var merge = hadWork;
+    if (hadWork && r.month && S.month && r.month !== S.month) {
+      if (!confirm('ही फाईल माहे ' + r.month + ' ची आहे, पण चालू काम माहे ' + S.month + ' चे आहे.\n\nनवीन महिना (' + r.month + ') सुरू करायचा?\nचालू काम पुसले जाईल – Word आधी download केला आहे ना?')) { S.files = S.files.filter(function (f) { return f.done; }); renderFiles(); renderPsStatus(); return; }
+      merge = false; S.month = ''; S.files = S.files.filter(function (f) { return !f.done; });
+    }
     if (merge) {
       var touched = {}; r.files.forEach(function (f) { touched[f.ps] = 1; });
       var m = mergeRecords(r.records, touched), txt = mergeText(m);
@@ -4106,21 +4119,20 @@ $('procBtn').addEventListener('click', function () {
       S.batch = CHECKS.batch(S.records); S.batchOk = false; S.gen = false; S.pvDone = false;
       toast('अद्ययावत झाले: ' + m.tot.added + ' नवीन, ' + m.tot.changed + ' बदललेल्या, ' + m.tot.same + ' तशाच');
     } else {
-      S.records = r.records; S.pvDone = false; S.gen = false; S.batchOk = false; S.lastMerge = null;
+      S.records = r.records; S.pvDone = false; S.gen = false; S.batchOk = false; S.lastMerge = null; S.qIds = []; S.qTotal = 0; S.qPos = 0; S.open = {}; S.edOpen = {}; S.ruleOpen = {}; S.collapsed = {}; S.rvHead = '';
       S.log = [{ t: Date.now(), txt: 'नवीन सुरुवात: ' + r.records.length + ' नोंदी (' + r.files.map(function (f) { return PSU[f.ps] + ' ' + f.count; }).join(', ') + ')' }];
       S.batch = CHECKS.batch(S.records);
       toast(r.records.length + ' नोंदी वाचल्या (' + r.files.map(function (f) { return PSU[f.ps] + ' ' + f.count; }).join(', ') + ')');
     }
     if (r.monthFromData) toast('फाईलच्या वरच्या ओळीत माहे ' + r.hdrMonth + ' लिहिले आहे, पण तारखा ' + r.month + ' च्या आहेत – ' + r.month + ' धरले');
-    S.month = S.month || $('monthIn').value.trim() || r.month;
-    var afn = autoFix(S.records); if (afn) setTimeout(function () { toast('🤖 app ने ' + afn + ' दुरुस्त्या आपोआप केल्या – तपासणीत पाहा'); }, 2600);
-    $('monthIn').value = S.month;
-    $('monthTag').textContent = 'माहे ' + (S.month || '—');
-    renderFiles(); updateMergeBox(); renderLog();
-    saveDraft();
+    S.month = S.month || r.month || todayMonth();
+    S.files.forEach(function (f) { f.done = true; });
+    var afn = autoFix(S.records); if (afn) setTimeout(function () { toast('🤖 app ने ' + afn + ' दुरुस्त्या आपोआप केल्या'); }, 2600);
+    $('monthIn').value = S.month; $('monthTag').textContent = 'माहे ' + S.month;
+    renderFiles(); updateMergeBox(); renderLog(); saveDraft();
     show('queue');
-  }).catch(fail);
-});
+  }).catch(function (e) { _procBusy = false; fail(e); });
+}
 $('monthIn').addEventListener('change', function () { S.month = this.value.trim(); $('monthTag').textContent = 'माहे ' + (S.month || '—'); S.pvDone = false; renderSteps(); });
 
 /* ---------- review ---------- */
@@ -5135,9 +5147,9 @@ function renderQueue() {
   var ids = S.qIds.filter(function (id) { var r = rec(id); return r && !r.ok; });
   var total = Math.max(S.qTotal, ids.length), doneN = total - ids.length, pct = total ? Math.round(doneN * 100 / total) : 100;
   var unc = S.records.filter(function (r) { return !r.head; }).length;
-  var h = '<h2>तपासणी रांग</h2><div class="small muted">' + n + ' नोंदींपैकी ' + total + ' नोंदींकडे तुमचे लक्ष हवे. बाकीच्या ' + (n - total) + ' नोंदी बिनचूक वाटतात.</div><div class="qbar"><div style="width:' + pct + '%"></div></div><div class="small">' + doneN + ' / ' + total + ' तपासल्या</div>';
+  var h = (ids.length ? '<div class="bigcount"><b>' + ids.length + '</b> चुका बाकी</div><div class="qbar"><div style="width:' + pct + '%"></div></div><div class="small muted">' + n + ' नोंदींपैकी ' + total + ' नोंदींकडे लक्ष हवे; बाकीच्या बिनचूक वाटतात.</div>' : '');
   if (ids.length) h += '<div class="row" style="margin-top:8px"><button class="btn sm" id="qAllClean">त्रुटी नसलेल्या सर्व मंजूर करा</button></div>';
-  else h += '<div style="margin-top:10px"><b style="color:var(--ok)">✓ सर्व नोंदी तपासल्या.</b> ' + (unc ? '<span style="color:var(--bad)">पण ' + unc + ' अवर्गीकृत आहेत – "वर्गीकरण" टॅब पाहा.</span>' : '') + '<div class="row" style="margin-top:8px"><button class="btn pri" data-go="download">Word बनवा →</button><button class="btn" data-go="review">सर्व वर्गीकरण पाहा</button></div></div>';
+  else h += '<div class="alldone"><div class="ok">✓ सर्व तपासले</div>' + (unc ? '<p style="color:var(--bad)">पण ' + unc + ' नोंदींचा प्रकार (head) ठरलेला नाही – "सर्व गुन्हे" मध्ये निवडा.</p>' : '<p class="muted">आता Word बनवा.</p>') + '<div class="row" style="justify-content:center;margin-top:8px"><button class="btn pri xl" data-go="reports">Word बनवा →</button></div><div style="margin-top:10px"><button class="btn sm ghost" data-go="review">सर्व गुन्हे पाहा</button></div></div>';
   if (S.lastMerge) h = '<div class="banner" style="margin:0 0 10px;background:var(--brandSoft);color:var(--brand);border-color:var(--brand2)"><b>अद्ययावत फाईलनंतर (' + fmtDT(S.lastMerge.t) + '): ' + esc(S.lastMerge.txt) + '</b></div>' + h;
   var afr = S.records.filter(function (r) { return r.af && r.af.length; });
   if (afr.length) h += '<details class="small" style="margin-top:10px"><summary style="cursor:pointer">🤖 app ने ' + afr.reduce(function (t, r) { return t + r.af.length; }, 0) + ' दुरुस्त्या आपोआप केल्या (' + afr.length + ' गुन्हे) – पाहा / मूळ परत आणा</summary><div class="list" style="margin-top:6px">' +
@@ -5180,20 +5192,55 @@ document.addEventListener('click', function (e) { var g = e.target.closest('[dat
 /* ---------- PS file status + WhatsApp reminder ---------- */
 function renderPsStatus() {
   var html = '<div class="pss">' + Object.keys(PSU).map(function (k) {
-    var files = S.files.filter(function (f) { return f.ps === k; }), nrec = S.records.filter(function (r) { return r.ps === k; }).length;
-    var got = files.length > 0 || nrec > 0;
-    var pr = S.records.filter(function (r) { return r.ps === k; }), pp = pr.filter(needsLook).length, pu = pr.filter(function (r) { return !r.head; }).length;
+    var files = S.files.filter(function (f) { return f.ps === k; }), pr = S.records.filter(function (r) { return r.ps === k; }), nrec = pr.length;
+    var pp = pr.filter(needsLook).length, pu = pr.filter(function (r) { return !r.head; }).length, errN = nrec ? psErrors(k).length : 0;
     var ci = contInfo().filter(function (c) { return c.ps === k && !c.marg; })[0];
-    var cchip = ci ? (ci.miss.length ? '<span class="b" title="मागील महिन्याचा शेवटचा क्र. ' + ci.prev + '">क्र. ' + ci.from + '–' + ci.to + ' · ' + ci.miss.length + ' सुटले</span>' : ci.prev !== undefined ? '<span class="g" title="मागील महिन्याचा शेवटचा क्र. ' + ci.prev + '">क्र. ' + ci.from + '–' + ci.to + ' ✓ सलग</span>' : '<span title="मागील महिना जतन नाही">क्र. ' + ci.from + '–' + ci.to + '</span>') : '';
-    var stats = nrec ? '<div class="pst"><span>' + nrec + ' नोंदी</span>' + cchip + (pp ? '<span class="w">' + pp + ' तपासायच्या</span>' : '<span>✓ तपासले</span>') + (pu ? '<span class="b">' + pu + ' अवर्गीकृत</span>' : '') + '</div>' : '';
-    return '<div class="psc ' + (got ? 'got' : 'miss') + '"><h4><span class="badge ps" data-ps="' + k + '">' + PSU[k] + '</span> ' + (got ? '✓' : '⚠') + '</h4><div class="st">' + (got ? (nrec ? 'फाईल वाचली' : files.length + ' फाईल निवडली') : 'फाईल आलेली नाही') + '</div>' + stats +
-      (nrec && psErrors(k).length ? '<div class="row"><button class="btn sm" data-waerr="' + k + '">PS ला ' + psErrors(k).length + ' त्रुटी पाठवा</button></div>' : '') +
-      (got ? '' : '<input type="text" inputmode="numeric" placeholder="PS चा WhatsApp नंबर (एकदाच)" data-psnum="' + k + '" value="' + esc(lsGet('psnum_' + k) || '') + '" data-notype="1"><div class="row"><button class="btn sm" data-wa="' + k + '">WhatsApp वर आठवण पाठवा</button></div>') + '</div>';
+    var cchip = ci ? (ci.miss.length ? '<span class="b">क्र. ' + ci.from + '–' + ci.to + ' · ' + ci.miss.length + ' सुटले</span>' : ci.prev !== undefined ? '<span class="g">क्र. ' + ci.from + '–' + ci.to + ' ✓ सलग</span>' : '<span>क्र. ' + ci.from + '–' + ci.to + '</span>') : '';
+    var inp = '<input type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-slot="' + k + '" hidden>';
+    var body;
+    if (nrec) {
+      body = '<div class="st">✓ फाईल वाचली</div><div class="pst"><span>' + nrec + ' नोंदी</span>' + cchip + (pp ? '<span class="w">' + pp + ' तपासायच्या</span>' : '<span>✓ तपासले</span>') + (pu ? '<span class="b">' + pu + ' अवर्गीकृत</span>' : '') + '</div>' +
+        (errN ? '<button class="btn sm" data-waerr="' + k + '">PS ला ' + errN + ' चुका पाठवा</button>' : '') +
+        '<label class="btn sm ghost slotbtn" style="margin-top:auto">↻ दुरुस्त फाईल टाका' + inp + '</label>';
+    } else if (files.length) {
+      body = '<div class="st">📄 ' + esc(files[0].name.slice(0, 34)) + '</div><label class="btn sm ghost slotbtn">फाईल बदला' + inp + '</label>';
+    } else {
+      body = '<div class="st">फाईल अजून आलेली नाही</div><label class="btn pri slotbtn">📄 फाईल टाका' + inp + '</label>' +
+        '<details><summary>PS ला WhatsApp आठवण</summary><input type="text" inputmode="numeric" placeholder="PS चा WhatsApp नंबर (एकदाच)" data-psnum="' + k + '" value="' + esc(lsGet('psnum_' + k) || '') + '" data-notype="1" style="width:100%;margin-top:6px"><div class="row" style="margin-top:6px"><button class="btn sm" data-wa="' + k + '">आठवण पाठवा</button></div></details>';
+    }
+    return '<div class="psc slot ' + (nrec || files.length ? 'got' : 'miss') + '" data-slot-card="' + k + '"><h4><span class="badge ps" data-ps="' + k + '">' + PSU[k] + '</span></h4>' + body + '</div>';
   }).join('') + '</div>';
-  var unk = S.files.filter(function (f) { return !f.ps; }).length;
-  if (unk) html += '<div class="small muted" style="margin-top:8px">⚠ ' + unk + ' फाईलचा PS ओळखला नाही – यादीत PS निवडा.</div>';
   $('psFiles').innerHTML = html;
+  var mc = $('monthChip'); if (mc) { mc.textContent = S.month ? 'माहे ' + S.month : ''; mc.style.display = S.month ? '' : 'none'; }
 }
+// फाईल एका PS च्या खान्यात टाकली
+function readDocx(f) {
+  return new Promise(function (res) {
+    if (!/\.docx$/i.test(f.name)) { toast(f.name + ': फक्त .docx फाईल चालते', true); res(null); return; }
+    var rd = new FileReader(); rd.onload = function () { res({ name: f.name, b64: String(rd.result).split(',')[1] }); }; rd.onerror = function () { res(null); }; rd.readAsDataURL(f);
+  });
+}
+function addSlotFile(k, f) {
+  readDocx(f).then(function (x) {
+    if (!x) return;
+    S.files = S.files.filter(function (y) { return y.ps !== k && y.name !== x.name; }); S.files.push({ name: x.name, b64: x.b64, ps: k });
+    renderFiles(); maybeAutoProcess(1);
+  });
+}
+document.addEventListener('change', function (e) { var t = e.target; if (t && t.dataset && t.dataset.slot && t.files && t.files[0]) { addSlotFile(t.dataset.slot, t.files[0]); t.value = ''; } });
+['dragover', 'dragenter'].forEach(function (ev) { document.addEventListener(ev, function (e) { var c = e.target.closest && e.target.closest('[data-slot-card]'); if (c) { e.preventDefault(); c.classList.add('drag'); } }); });
+['dragleave', 'drop'].forEach(function (ev) { document.addEventListener(ev, function (e) { var c = e.target.closest && e.target.closest('[data-slot-card]'); if (c) { e.preventDefault(); c.classList.remove('drag'); if (ev === 'drop' && e.dataTransfer.files[0]) addSlotFile(c.dataset.slotCard, e.dataTransfer.files[0]); } }); });
+// फाईल्स आल्यावर आपोआप वाचा: तिन्ही PS आल्या / एकदम अनेक फाईल्स / आधीच काम सुरू असेल तर लगेच
+function maybeAutoProcess(batch) {
+  var h = $('autoHint'); if (!h) return;
+  if (!S.files.some(function (f) { return !f.done; })) { h.innerHTML = ''; return; }
+  if (S.files.some(function (f) { return !f.ps; })) { h.innerHTML = '<span style="color:var(--warn)">⚠ एका फाईलचा PS ओळखला नाही – खालील यादीत PS निवडा.</span>'; return; }
+  var cov = {}; S.files.forEach(function (f) { cov[f.ps] = 1; });
+  if (S.records.length || Object.keys(cov).length === 3 || batch > 1) { h.innerHTML = ''; startProcess(); return; }
+  var miss = Object.keys(PSU).filter(function (k) { return !cov[k]; }).map(function (k) { return PSU[k]; }).join(', ');
+  h.innerHTML = 'आणखी <b>' + miss + '</b> ची फाईल टाका. <button class="btn sm" id="goNow">आत्ता आहेत त्या घेऊन पुढे जा →</button>';
+}
+document.addEventListener('click', function (e) { if (e.target.closest('#goNow')) { $('autoHint').innerHTML = ''; startProcess(); } });
 
 // PS ने दुरुस्त करायच्या गोष्टी (WhatsApp संदेशासाठी)
 function psErrors(k) {
@@ -5217,7 +5264,7 @@ document.addEventListener('click', function (e) {
 document.addEventListener('change', function (e) { var t = e.target; if (t.dataset && t.dataset.psnum) { lsSet('psnum_' + t.dataset.psnum, t.value.trim()); } });
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-wa]'); if (!b) return;
-  var k = b.dataset.wa, inp = b.closest('.psc').querySelector('input'), num = ((inp && inp.value) || lsGet('psnum_' + k) || '').replace(/\D/g, '');
+  var k = b.dataset.wa, inp = b.closest('.psc').querySelector('input[data-psnum]'), num = ((inp && inp.value) || lsGet('psnum_' + k) || '').replace(/\D/g, '');
   if (inp) lsSet('psnum_' + k, inp.value.trim());
   if (num.length === 10) num = '91' + num;
   var mo = S.month || ($('monthIn').value || '').trim();
@@ -5550,7 +5597,7 @@ function keyLabel(k) { var m = String(k).split('-'); return m[1] + '/' + m[0]; }
   };
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button[data-v]'), function (b) { if (I[b.dataset.v]) b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[b.dataset.v] + '</svg>'); });
   var sec = {};
-  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 05-12-2026</div>');
+  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 06-12-2026</div>');
   Object.keys(sec).forEach(function (v) { var b = document.querySelector('#tabs button[data-v="' + v + '"]'); if (b) b.insertAdjacentHTML('beforebegin', '<div class="navh">' + sec[v] + '</div>'); });
 })();
 /* न जतन केलेले काम: वरच्या माहे-चिपवर खूण + बंद करताना इशारा */
@@ -5570,7 +5617,13 @@ window.addEventListener('pagehide', autoSaveNow);
 function quietSave() { return autoSaveNow(); }
 function unsaved() { return false; }
 setInterval(function () { $('monthTag').textContent = 'माहे ' + (S.month || '—'); }, 700);
-$('monthTag').addEventListener('click', function () { { show('files'); setTimeout(function () { var x = $('mpFiles'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50); } });
+$('monthTag').addEventListener('click', function () {
+  if (!S.records.length) return;
+  var v = prompt('माहे बदलायचे असल्यास लिहा (उदा. 11/2026):', S.month || ''); if (v === null) return; v = v.trim();
+  if (!/^\d{1,2}\/20\d\d$/.test(v)) { toast('असे लिहा: 11/2026', true); return; }
+  S.month = ('0' + v.split('/')[0]).slice(-2) + '/' + v.split('/')[1]; $('monthIn').value = S.month; $('monthTag').textContent = 'माहे ' + S.month; S.pvDone = false; renderPsStatus(); autoSaveSoon();
+});
+$('gearBtn').addEventListener('click', function () { show('rules'); });
 window.addEventListener('beforeunload', function (e) { if (unsaved()) { e.preventDefault(); e.returnValue = ''; return ''; } });
 /* सुरुवातीला: शेवटचा जतन केलेला (app मधील) महिना आपोआप उघडतो */
 function autoOpenSaved() {

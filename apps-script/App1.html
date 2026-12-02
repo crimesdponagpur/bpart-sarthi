@@ -97,25 +97,21 @@ function renderSteps() {
   var cur = !d1 ? 1 : !d2 ? 2 : !d3 ? 3 : 0;
   [[1, d1], [2, d2], [3, d3]].forEach(function (x) { var b = $('stp' + x[0]); b.className = x[1] ? 'done' : (cur === x[0] ? 'cur' : ''); b.querySelector('i').textContent = x[1] ? '✓' : x[0]; });
   $('ln1').className = 'ln' + (d1 ? ' done' : ''); $('ln2').className = 'ln' + (d2 ? ' done' : '');
-  $('stpT1').textContent = n ? n + ' नोंदी' : 'निवडा';
-  $('stpT2').textContent = !n ? '—' : d2 ? 'सर्व ठीक' : (pend ? pend + ' तपासायच्या' : '') + (unc ? (pend ? ' · ' : '') + unc + ' अवर्गीकृत' : '');
-  $('stpT3').textContent = d3 ? 'तयार' : 'बनवा';
+  var curStep = { files: 1, queue: 2, review: 2, reports: 3, hbt: 3, preview: 3 }[S.cur] || 0;
+  [1, 2, 3].forEach(function (i) { $('stp' + i).classList.toggle('on', curStep === i); });
+  $('stpT1').textContent = n ? n + ' नोंदी' : 'फाईल्स टाका';
+  $('stpT2').textContent = !n ? 'चुका तपासा' : d2 ? 'सर्व ठीक ✓' : (pend ? pend + ' चुका बाकी' : '') + (unc ? (pend ? ' · ' : '') + unc + ' अवर्गीकृत' : '');
+  $('stpT3').textContent = d3 ? 'Word तयार ✓' : 'Word बनवा';
   var q = $('qN'); q.textContent = pend; q.classList.toggle('hide', !pend);
 }
 
 /* ---------- files ---------- */
 function detectPs(n) { n = n.toLowerCase(); if (/bela|बेला/.test(n)) return 'bela'; if (/midc|एमआयडीसी/.test(n)) return 'midc'; if (/bori|buti|बोरी/.test(n)) return 'bori'; return ''; }
 function addLocalFiles(list) {
-  Array.prototype.forEach.call(list, function (f) {
-    if (!/\.docx$/i.test(f.name)) { toast(f.name + ': फक्त .docx फाईल चालते', true); return; }
-    var rd = new FileReader();
-    rd.onload = function () {
-      var b64 = String(rd.result).split(',')[1];
-      S.files = S.files.filter(function (x) { return x.name !== f.name; });
-      S.files.push({ name: f.name, b64: b64, ps: detectPs(f.name) });
-      renderFiles();
-    };
-    rd.readAsDataURL(f);
+  var arr = Array.prototype.slice.call(list);
+  Promise.all(arr.map(readDocx)).then(function (xs) {
+    xs.forEach(function (x) { if (!x) return; var ps = detectPs(x.name); S.files = S.files.filter(function (y) { return y.name !== x.name && !(ps && y.ps === ps); }); S.files.push({ name: x.name, b64: x.b64, ps: ps }); });
+    renderFiles(); maybeAutoProcess(arr.length);
   });
 }
 $('fileIn').addEventListener('change', function (e) { addLocalFiles(e.target.files); e.target.value = ''; });
@@ -127,6 +123,7 @@ function renderFiles() {
   setTimeout(function () { if (typeof renderMonthPick === 'function') renderMonthPick(); }, 0);
   setTimeout(function () { if (typeof syncRestart === 'function') syncRestart(); }, 0);
   $('flist').innerHTML = S.files.map(function (f, i) {
+    if (f.ps) return '';
     return '<div class="fitem"><span class="badge">' + (f.driveId ? 'Drive' : 'फाईल') + '</span><div class="nm" title="' + esc(f.name) + '">' + esc(f.name) + '</div>' +
       '<select data-i="' + i + '" class="psSel"><option value="">PS आपोआप</option>' + Object.keys(PSU).map(function (k) { return '<option value="' + k + '"' + (f.ps === k ? ' selected' : '') + '>' + PSU[k] + '</option>'; }).join('') + '</select>' +
       '<button class="btn sm ghost danger" data-rm="' + i + '">✕</button></div>';
@@ -134,7 +131,7 @@ function renderFiles() {
   $('procBtn').disabled = !S.files.length;
   renderPsStatus();
 }
-$('flist').addEventListener('change', function (e) { if (e.target.classList.contains('psSel')) { S.files[+e.target.dataset.i].ps = e.target.value; renderPsStatus(); } });
+$('flist').addEventListener('change', function (e) { if (e.target.classList.contains('psSel')) { S.files[+e.target.dataset.i].ps = e.target.value; renderPsStatus(); maybeAutoProcess(1); } });
 $('flist').addEventListener('click', function (e) { var b = e.target.closest('[data-rm]'); if (b) { S.files.splice(+b.dataset.rm, 1); renderFiles(); } });
 $('folderBtn').addEventListener('click', function () {
   var v = $('folderIn').value.trim(); if (!v) return;
@@ -162,12 +159,12 @@ function canonCrime(raw) { try { return TEXT.normCrime(KD.convert(String(raw || 
 function sameCrime(a, b) { return canonCrime(a) === canonCrime(b); }
 function mergeRecords(newRecs, touched) {
   var oldBy = {}, seen = {}, out = S.records.slice(), ids = {}, st = {}, tot = { added: 0, changed: 0, same: 0, missing: 0 };
-  S.records.forEach(function (r) { (oldBy[recKey(r)] = oldBy[recKey(r)] || []).push(r); ids[r.id] = 1; });
+  var psHad = {}; S.records.forEach(function (r) { psHad[r.ps] = 1; (oldBy[recKey(r)] = oldBy[recKey(r)] || []).push(r); ids[r.id] = 1; });
   newRecs.forEach(function (n) {
     var arr = oldBy[recKey(n)], o = arr && arr.shift(), x = st[n.ps] = st[n.ps] || { added: 0, changed: 0, same: 0, missing: 0 };
     if (!o) {
       while (ids[n.id]) n.id += '+'; ids[n.id] = 1;
-      n.isNew = true; n.ok = false; n.hx0 = clone(n.hx); out.push(n); tot.added++; x.added++; return;
+      n.isNew = !!psHad[n.ps]; n.ok = false; n.hx0 = clone(n.hx); out.push(n); tot.added++; x.added++; return;
     }
     seen[o.id] = 1;
     var diff = RAW.filter(function (f) { return nz(o[f]) !== nz(n[f]) && !(f === 'crime' && sameCrime(o[f], n[f])); });
@@ -201,14 +198,18 @@ function renderLog() {
 }
 function updateMergeBox() { if (typeof syncRestart === 'function') syncRestart(); $('mergeBox').classList.toggle('hide', !S.records.length); $('procBtn').textContent = S.records.length && (document.querySelector('input[name=pmode]:checked') || {}).value !== 'fresh' ? 'अद्ययावत फाईल जोडा →' : 'वर्गीकरण करा →'; }
 document.addEventListener('change', function (e) { if (e.target.name === 'pmode') updateMergeBox(); });
-$('procBtn').addEventListener('click', function () {
-  if (!S.month && !($('monthIn').value || '').trim()) { toast('आधी वर "माहे" निवडा', true); var mp = $('mpFiles'); if (mp) mp.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-  var merge = S.records.length > 0 && ((document.querySelector('input[name=pmode]:checked') || {}).value !== 'fresh');
-  if (S.records.length && !merge && !confirm('आधीचे सर्व काम पुसले जाईल. सुरू करायचे?')) return;
-  busy(true, 'फाईल्स वाचत आहे व वर्गीकरण करत आहे…');
-  var payload = S.files.map(function (f) { return { name: f.name, b64: f.b64, driveId: f.driveId, ps: f.ps }; });
+var _procBusy = false;
+function todayMonth() { var d = new Date(); return ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
+$('procBtn').addEventListener('click', function () { startProcess(); });
+function startProcess() {
+  var fresh = S.files.filter(function (f) { return !f.done; });
+  if (_procBusy || !fresh.length) return;
+  if (fresh.some(function (f) { return !f.ps; })) { toast('एका फाईलचा PS ओळखला नाही – PS निवडा', true); return; }
+  _procBusy = true; var hadWork = S.records.length > 0;
+  busy(true, 'फाईल्स वाचत आहे व चुका शोधत आहे…');
+  var payload = fresh.map(function (f) { return { name: f.name, b64: f.b64, driveId: f.driveId, ps: f.ps }; });
   call('api_process', payload).then(function (r) {
-    busy(false);
+    busy(false); _procBusy = false;
     r.files.forEach(function (f) { var x = S.files.filter(function (y) { return y.name === f.name; })[0]; if (x) x.ps = f.ps; });
     var lastF = {}; r.files.forEach(function (f, i) { lastF[f.ps] = i; });
     var pos = 0, keepR = [], keepF = [];
@@ -217,7 +218,11 @@ $('procBtn').addEventListener('click', function () {
     r.records = keepR; r.files = keepF;
     S.skipped = []; r.files.forEach(function (f) { (f.skipped || []).forEach(function (x) { S.skipped.push({ ps: f.ps, file: f.name, table: x.table, row: x.row, text: x.text }); }); });
     r.records.forEach(function (x) { x.hx0 = clone(x.hx); });
-    if (r.month && S.month && r.month !== S.month && !confirm('PS फाईल माहे ' + r.month + ' ची दिसते, पण तुम्ही माहे ' + S.month + ' निवडला आहे.\n\nतरीही माहे ' + S.month + ' मध्ये घ्यायची?\n(नाही दाबले तर वर योग्य महिना निवडा)')) return;
+    var merge = hadWork;
+    if (hadWork && r.month && S.month && r.month !== S.month) {
+      if (!confirm('ही फाईल माहे ' + r.month + ' ची आहे, पण चालू काम माहे ' + S.month + ' चे आहे.\n\nनवीन महिना (' + r.month + ') सुरू करायचा?\nचालू काम पुसले जाईल – Word आधी download केला आहे ना?')) { S.files = S.files.filter(function (f) { return f.done; }); renderFiles(); renderPsStatus(); return; }
+      merge = false; S.month = ''; S.files = S.files.filter(function (f) { return !f.done; });
+    }
     if (merge) {
       var touched = {}; r.files.forEach(function (f) { touched[f.ps] = 1; });
       var m = mergeRecords(r.records, touched), txt = mergeText(m);
@@ -225,21 +230,20 @@ $('procBtn').addEventListener('click', function () {
       S.batch = CHECKS.batch(S.records); S.batchOk = false; S.gen = false; S.pvDone = false;
       toast('अद्ययावत झाले: ' + m.tot.added + ' नवीन, ' + m.tot.changed + ' बदललेल्या, ' + m.tot.same + ' तशाच');
     } else {
-      S.records = r.records; S.pvDone = false; S.gen = false; S.batchOk = false; S.lastMerge = null;
+      S.records = r.records; S.pvDone = false; S.gen = false; S.batchOk = false; S.lastMerge = null; S.qIds = []; S.qTotal = 0; S.qPos = 0; S.open = {}; S.edOpen = {}; S.ruleOpen = {}; S.collapsed = {}; S.rvHead = '';
       S.log = [{ t: Date.now(), txt: 'नवीन सुरुवात: ' + r.records.length + ' नोंदी (' + r.files.map(function (f) { return PSU[f.ps] + ' ' + f.count; }).join(', ') + ')' }];
       S.batch = CHECKS.batch(S.records);
       toast(r.records.length + ' नोंदी वाचल्या (' + r.files.map(function (f) { return PSU[f.ps] + ' ' + f.count; }).join(', ') + ')');
     }
     if (r.monthFromData) toast('फाईलच्या वरच्या ओळीत माहे ' + r.hdrMonth + ' लिहिले आहे, पण तारखा ' + r.month + ' च्या आहेत – ' + r.month + ' धरले');
-    S.month = S.month || $('monthIn').value.trim() || r.month;
-    var afn = autoFix(S.records); if (afn) setTimeout(function () { toast('🤖 app ने ' + afn + ' दुरुस्त्या आपोआप केल्या – तपासणीत पाहा'); }, 2600);
-    $('monthIn').value = S.month;
-    $('monthTag').textContent = 'माहे ' + (S.month || '—');
-    renderFiles(); updateMergeBox(); renderLog();
-    saveDraft();
+    S.month = S.month || r.month || todayMonth();
+    S.files.forEach(function (f) { f.done = true; });
+    var afn = autoFix(S.records); if (afn) setTimeout(function () { toast('🤖 app ने ' + afn + ' दुरुस्त्या आपोआप केल्या'); }, 2600);
+    $('monthIn').value = S.month; $('monthTag').textContent = 'माहे ' + S.month;
+    renderFiles(); updateMergeBox(); renderLog(); saveDraft();
     show('queue');
-  }).catch(fail);
-});
+  }).catch(function (e) { _procBusy = false; fail(e); });
+}
 $('monthIn').addEventListener('change', function () { S.month = this.value.trim(); $('monthTag').textContent = 'माहे ' + (S.month || '—'); S.pvDone = false; renderSteps(); });
 
 /* ---------- review ---------- */

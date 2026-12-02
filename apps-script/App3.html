@@ -147,9 +147,9 @@ function renderQueue() {
   var ids = S.qIds.filter(function (id) { var r = rec(id); return r && !r.ok; });
   var total = Math.max(S.qTotal, ids.length), doneN = total - ids.length, pct = total ? Math.round(doneN * 100 / total) : 100;
   var unc = S.records.filter(function (r) { return !r.head; }).length;
-  var h = '<h2>तपासणी रांग</h2><div class="small muted">' + n + ' नोंदींपैकी ' + total + ' नोंदींकडे तुमचे लक्ष हवे. बाकीच्या ' + (n - total) + ' नोंदी बिनचूक वाटतात.</div><div class="qbar"><div style="width:' + pct + '%"></div></div><div class="small">' + doneN + ' / ' + total + ' तपासल्या</div>';
+  var h = (ids.length ? '<div class="bigcount"><b>' + ids.length + '</b> चुका बाकी</div><div class="qbar"><div style="width:' + pct + '%"></div></div><div class="small muted">' + n + ' नोंदींपैकी ' + total + ' नोंदींकडे लक्ष हवे; बाकीच्या बिनचूक वाटतात.</div>' : '');
   if (ids.length) h += '<div class="row" style="margin-top:8px"><button class="btn sm" id="qAllClean">त्रुटी नसलेल्या सर्व मंजूर करा</button></div>';
-  else h += '<div style="margin-top:10px"><b style="color:var(--ok)">✓ सर्व नोंदी तपासल्या.</b> ' + (unc ? '<span style="color:var(--bad)">पण ' + unc + ' अवर्गीकृत आहेत – "वर्गीकरण" टॅब पाहा.</span>' : '') + '<div class="row" style="margin-top:8px"><button class="btn pri" data-go="download">Word बनवा →</button><button class="btn" data-go="review">सर्व वर्गीकरण पाहा</button></div></div>';
+  else h += '<div class="alldone"><div class="ok">✓ सर्व तपासले</div>' + (unc ? '<p style="color:var(--bad)">पण ' + unc + ' नोंदींचा प्रकार (head) ठरलेला नाही – "सर्व गुन्हे" मध्ये निवडा.</p>' : '<p class="muted">आता Word बनवा.</p>') + '<div class="row" style="justify-content:center;margin-top:8px"><button class="btn pri xl" data-go="reports">Word बनवा →</button></div><div style="margin-top:10px"><button class="btn sm ghost" data-go="review">सर्व गुन्हे पाहा</button></div></div>';
   if (S.lastMerge) h = '<div class="banner" style="margin:0 0 10px;background:var(--brandSoft);color:var(--brand);border-color:var(--brand2)"><b>अद्ययावत फाईलनंतर (' + fmtDT(S.lastMerge.t) + '): ' + esc(S.lastMerge.txt) + '</b></div>' + h;
   var afr = S.records.filter(function (r) { return r.af && r.af.length; });
   if (afr.length) h += '<details class="small" style="margin-top:10px"><summary style="cursor:pointer">🤖 app ने ' + afr.reduce(function (t, r) { return t + r.af.length; }, 0) + ' दुरुस्त्या आपोआप केल्या (' + afr.length + ' गुन्हे) – पाहा / मूळ परत आणा</summary><div class="list" style="margin-top:6px">' +
@@ -192,20 +192,55 @@ document.addEventListener('click', function (e) { var g = e.target.closest('[dat
 /* ---------- PS file status + WhatsApp reminder ---------- */
 function renderPsStatus() {
   var html = '<div class="pss">' + Object.keys(PSU).map(function (k) {
-    var files = S.files.filter(function (f) { return f.ps === k; }), nrec = S.records.filter(function (r) { return r.ps === k; }).length;
-    var got = files.length > 0 || nrec > 0;
-    var pr = S.records.filter(function (r) { return r.ps === k; }), pp = pr.filter(needsLook).length, pu = pr.filter(function (r) { return !r.head; }).length;
+    var files = S.files.filter(function (f) { return f.ps === k; }), pr = S.records.filter(function (r) { return r.ps === k; }), nrec = pr.length;
+    var pp = pr.filter(needsLook).length, pu = pr.filter(function (r) { return !r.head; }).length, errN = nrec ? psErrors(k).length : 0;
     var ci = contInfo().filter(function (c) { return c.ps === k && !c.marg; })[0];
-    var cchip = ci ? (ci.miss.length ? '<span class="b" title="मागील महिन्याचा शेवटचा क्र. ' + ci.prev + '">क्र. ' + ci.from + '–' + ci.to + ' · ' + ci.miss.length + ' सुटले</span>' : ci.prev !== undefined ? '<span class="g" title="मागील महिन्याचा शेवटचा क्र. ' + ci.prev + '">क्र. ' + ci.from + '–' + ci.to + ' ✓ सलग</span>' : '<span title="मागील महिना जतन नाही">क्र. ' + ci.from + '–' + ci.to + '</span>') : '';
-    var stats = nrec ? '<div class="pst"><span>' + nrec + ' नोंदी</span>' + cchip + (pp ? '<span class="w">' + pp + ' तपासायच्या</span>' : '<span>✓ तपासले</span>') + (pu ? '<span class="b">' + pu + ' अवर्गीकृत</span>' : '') + '</div>' : '';
-    return '<div class="psc ' + (got ? 'got' : 'miss') + '"><h4><span class="badge ps" data-ps="' + k + '">' + PSU[k] + '</span> ' + (got ? '✓' : '⚠') + '</h4><div class="st">' + (got ? (nrec ? 'फाईल वाचली' : files.length + ' फाईल निवडली') : 'फाईल आलेली नाही') + '</div>' + stats +
-      (nrec && psErrors(k).length ? '<div class="row"><button class="btn sm" data-waerr="' + k + '">PS ला ' + psErrors(k).length + ' त्रुटी पाठवा</button></div>' : '') +
-      (got ? '' : '<input type="text" inputmode="numeric" placeholder="PS चा WhatsApp नंबर (एकदाच)" data-psnum="' + k + '" value="' + esc(lsGet('psnum_' + k) || '') + '" data-notype="1"><div class="row"><button class="btn sm" data-wa="' + k + '">WhatsApp वर आठवण पाठवा</button></div>') + '</div>';
+    var cchip = ci ? (ci.miss.length ? '<span class="b">क्र. ' + ci.from + '–' + ci.to + ' · ' + ci.miss.length + ' सुटले</span>' : ci.prev !== undefined ? '<span class="g">क्र. ' + ci.from + '–' + ci.to + ' ✓ सलग</span>' : '<span>क्र. ' + ci.from + '–' + ci.to + '</span>') : '';
+    var inp = '<input type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-slot="' + k + '" hidden>';
+    var body;
+    if (nrec) {
+      body = '<div class="st">✓ फाईल वाचली</div><div class="pst"><span>' + nrec + ' नोंदी</span>' + cchip + (pp ? '<span class="w">' + pp + ' तपासायच्या</span>' : '<span>✓ तपासले</span>') + (pu ? '<span class="b">' + pu + ' अवर्गीकृत</span>' : '') + '</div>' +
+        (errN ? '<button class="btn sm" data-waerr="' + k + '">PS ला ' + errN + ' चुका पाठवा</button>' : '') +
+        '<label class="btn sm ghost slotbtn" style="margin-top:auto">↻ दुरुस्त फाईल टाका' + inp + '</label>';
+    } else if (files.length) {
+      body = '<div class="st">📄 ' + esc(files[0].name.slice(0, 34)) + '</div><label class="btn sm ghost slotbtn">फाईल बदला' + inp + '</label>';
+    } else {
+      body = '<div class="st">फाईल अजून आलेली नाही</div><label class="btn pri slotbtn">📄 फाईल टाका' + inp + '</label>' +
+        '<details><summary>PS ला WhatsApp आठवण</summary><input type="text" inputmode="numeric" placeholder="PS चा WhatsApp नंबर (एकदाच)" data-psnum="' + k + '" value="' + esc(lsGet('psnum_' + k) || '') + '" data-notype="1" style="width:100%;margin-top:6px"><div class="row" style="margin-top:6px"><button class="btn sm" data-wa="' + k + '">आठवण पाठवा</button></div></details>';
+    }
+    return '<div class="psc slot ' + (nrec || files.length ? 'got' : 'miss') + '" data-slot-card="' + k + '"><h4><span class="badge ps" data-ps="' + k + '">' + PSU[k] + '</span></h4>' + body + '</div>';
   }).join('') + '</div>';
-  var unk = S.files.filter(function (f) { return !f.ps; }).length;
-  if (unk) html += '<div class="small muted" style="margin-top:8px">⚠ ' + unk + ' फाईलचा PS ओळखला नाही – यादीत PS निवडा.</div>';
   $('psFiles').innerHTML = html;
+  var mc = $('monthChip'); if (mc) { mc.textContent = S.month ? 'माहे ' + S.month : ''; mc.style.display = S.month ? '' : 'none'; }
 }
+// फाईल एका PS च्या खान्यात टाकली
+function readDocx(f) {
+  return new Promise(function (res) {
+    if (!/\.docx$/i.test(f.name)) { toast(f.name + ': फक्त .docx फाईल चालते', true); res(null); return; }
+    var rd = new FileReader(); rd.onload = function () { res({ name: f.name, b64: String(rd.result).split(',')[1] }); }; rd.onerror = function () { res(null); }; rd.readAsDataURL(f);
+  });
+}
+function addSlotFile(k, f) {
+  readDocx(f).then(function (x) {
+    if (!x) return;
+    S.files = S.files.filter(function (y) { return y.ps !== k && y.name !== x.name; }); S.files.push({ name: x.name, b64: x.b64, ps: k });
+    renderFiles(); maybeAutoProcess(1);
+  });
+}
+document.addEventListener('change', function (e) { var t = e.target; if (t && t.dataset && t.dataset.slot && t.files && t.files[0]) { addSlotFile(t.dataset.slot, t.files[0]); t.value = ''; } });
+['dragover', 'dragenter'].forEach(function (ev) { document.addEventListener(ev, function (e) { var c = e.target.closest && e.target.closest('[data-slot-card]'); if (c) { e.preventDefault(); c.classList.add('drag'); } }); });
+['dragleave', 'drop'].forEach(function (ev) { document.addEventListener(ev, function (e) { var c = e.target.closest && e.target.closest('[data-slot-card]'); if (c) { e.preventDefault(); c.classList.remove('drag'); if (ev === 'drop' && e.dataTransfer.files[0]) addSlotFile(c.dataset.slotCard, e.dataTransfer.files[0]); } }); });
+// फाईल्स आल्यावर आपोआप वाचा: तिन्ही PS आल्या / एकदम अनेक फाईल्स / आधीच काम सुरू असेल तर लगेच
+function maybeAutoProcess(batch) {
+  var h = $('autoHint'); if (!h) return;
+  if (!S.files.some(function (f) { return !f.done; })) { h.innerHTML = ''; return; }
+  if (S.files.some(function (f) { return !f.ps; })) { h.innerHTML = '<span style="color:var(--warn)">⚠ एका फाईलचा PS ओळखला नाही – खालील यादीत PS निवडा.</span>'; return; }
+  var cov = {}; S.files.forEach(function (f) { cov[f.ps] = 1; });
+  if (S.records.length || Object.keys(cov).length === 3 || batch > 1) { h.innerHTML = ''; startProcess(); return; }
+  var miss = Object.keys(PSU).filter(function (k) { return !cov[k]; }).map(function (k) { return PSU[k]; }).join(', ');
+  h.innerHTML = 'आणखी <b>' + miss + '</b> ची फाईल टाका. <button class="btn sm" id="goNow">आत्ता आहेत त्या घेऊन पुढे जा →</button>';
+}
+document.addEventListener('click', function (e) { if (e.target.closest('#goNow')) { $('autoHint').innerHTML = ''; startProcess(); } });
 
 // PS ने दुरुस्त करायच्या गोष्टी (WhatsApp संदेशासाठी)
 function psErrors(k) {
@@ -229,7 +264,7 @@ document.addEventListener('click', function (e) {
 document.addEventListener('change', function (e) { var t = e.target; if (t.dataset && t.dataset.psnum) { lsSet('psnum_' + t.dataset.psnum, t.value.trim()); } });
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-wa]'); if (!b) return;
-  var k = b.dataset.wa, inp = b.closest('.psc').querySelector('input'), num = ((inp && inp.value) || lsGet('psnum_' + k) || '').replace(/\D/g, '');
+  var k = b.dataset.wa, inp = b.closest('.psc').querySelector('input[data-psnum]'), num = ((inp && inp.value) || lsGet('psnum_' + k) || '').replace(/\D/g, '');
   if (inp) lsSet('psnum_' + k, inp.value.trim());
   if (num.length === 10) num = '91' + num;
   var mo = S.month || ($('monthIn').value || '').trim();
@@ -562,7 +597,7 @@ function keyLabel(k) { var m = String(k).split('-'); return m[1] + '/' + m[0]; }
   };
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button[data-v]'), function (b) { if (I[b.dataset.v]) b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[b.dataset.v] + '</svg>'); });
   var sec = {};
-  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 05-12-2026</div>');
+  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 06-12-2026</div>');
   Object.keys(sec).forEach(function (v) { var b = document.querySelector('#tabs button[data-v="' + v + '"]'); if (b) b.insertAdjacentHTML('beforebegin', '<div class="navh">' + sec[v] + '</div>'); });
 })();
 /* न जतन केलेले काम: वरच्या माहे-चिपवर खूण + बंद करताना इशारा */
@@ -582,7 +617,13 @@ window.addEventListener('pagehide', autoSaveNow);
 function quietSave() { return autoSaveNow(); }
 function unsaved() { return false; }
 setInterval(function () { $('monthTag').textContent = 'माहे ' + (S.month || '—'); }, 700);
-$('monthTag').addEventListener('click', function () { { show('files'); setTimeout(function () { var x = $('mpFiles'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50); } });
+$('monthTag').addEventListener('click', function () {
+  if (!S.records.length) return;
+  var v = prompt('माहे बदलायचे असल्यास लिहा (उदा. 11/2026):', S.month || ''); if (v === null) return; v = v.trim();
+  if (!/^\d{1,2}\/20\d\d$/.test(v)) { toast('असे लिहा: 11/2026', true); return; }
+  S.month = ('0' + v.split('/')[0]).slice(-2) + '/' + v.split('/')[1]; $('monthIn').value = S.month; $('monthTag').textContent = 'माहे ' + S.month; S.pvDone = false; renderPsStatus(); autoSaveSoon();
+});
+$('gearBtn').addEventListener('click', function () { show('rules'); });
 window.addEventListener('beforeunload', function (e) { if (unsaved()) { e.preventDefault(); e.returnValue = ''; return ''; } });
 /* सुरुवातीला: शेवटचा जतन केलेला (app मधील) महिना आपोआप उघडतो */
 function autoOpenSaved() {
