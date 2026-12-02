@@ -358,6 +358,10 @@ body.simple .adv{display:none!important}
 .mpick{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.mpick .mp-l{display:flex;flex-direction:column;gap:2px}.mpick .mp-l b{font-size:16px}
 .mpick .mp-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mpick select{font-size:15px;padding:6px 10px;min-width:110px}
 .mpcard.need{border:2px solid var(--brand2);box-shadow:0 0 0 4px var(--brandSoft)}
+.subtabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.subtabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--muted)}
+.subtabs button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}.subtabs .n{margin-left:4px}
+details.tplcard>summary{cursor:pointer;list-style:none}details.tplcard>summary::-webkit-details-marker{display:none}details.tplcard[open]>summary{margin-bottom:8px}
+.afbox{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);font-size:13px}.afbox .btn{margin-left:6px}
 .why{font-size:12.5px;color:var(--muted);margin:3px 0 0;line-height:1.5}.why b{color:var(--ink);font-weight:600}.why .q{display:inline-block;background:var(--brandSoft);color:var(--brand);border-radius:6px;padding:0 6px;margin-right:4px;font-weight:700}
 .psc .pst span.g{color:var(--ok);border-color:var(--ok)}
 .tplg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
@@ -384,7 +388,7 @@ body.simple .adv{display:none!important}
 @media (max-width:700px){
   nav.tabs{display:none}
   body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
-  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px -12px rgba(0,0,0,.35)}
+  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px -12px rgba(0,0,0,.35)}
   .bnav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--muted);padding:4px 0;position:relative;border-radius:10px}
   .bnav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .bnav button.on{color:var(--brand2)}
@@ -453,11 +457,6 @@ body.simple .adv{display:none!important}
 </svg></div>
   <div><h1>बी-पार्ट सारथी</h1><small>नागपूर उपविभाग</small></div>
   <div class="sp"></div>
-  <select id="tmode" class="adv" title="टायपिंग पद्धत (सर्व रकान्यांसाठी)">
-    <option value="off">टायपिंग: साधे</option>
-    <option value="roman">रोमन → मराठी</option>
-    <option value="kruti">Kruti Dev → मराठी</option>
-  </select>
   <button class="topsearch" id="kOpen" title="शोधा (Ctrl+K)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>शोधा</span><kbd>Ctrl K</kbd></button>
   <div class="month" id="monthTag">माहे —</div>
 </div>
@@ -467,61 +466,15 @@ body.simple .adv{display:none!important}
   <button data-s="reports" id="stp3"><i>3</i><span>अहवाल<small id="stpT3">बनवा</small></span></button>
 </div>
 <nav class="tabs" id="tabs">
-  <button data-v="home" class="on">मुख्य</button>
-  <button data-v="files">फाईल्स</button>
-  <button data-v="queue">तपासणी रांग <span class="n hide" id="qN"></span></button>
-  <button data-v="review">वर्गीकरण <span class="n hide" id="uncN"></span></button>
+  <button data-v="files" class="on">फाईल्स</button>
+  <button data-v="queue">तपासणी <span class="n hide" id="qN"></span><span class="n hide" id="uncN"></span></button>
   <button data-v="reports">अहवाल</button>
-  <button data-v="archive">संग्रह</button>
-  <button data-v="rules">नियम व सेटिंग</button>
-  <button data-v="dash" class="adv">डॅशबोर्ड</button>
-  <button data-v="typing" class="adv">टायपिंग</button>
+  <button data-v="rules">सेटिंग</button>
 </nav>
 <main>
-  <!-- HOME -->
-  <section id="v-home">
-    <div class="hero hc">
-      <div class="hc-top">
-        <div style="min-width:0"><div class="hc-hello" id="heroHello">नमस्कार</div><h2 id="heroT">नमस्कार!</h2><p id="heroP"></p></div>
-        <div class="row" style="gap:8px"><button class="btn" id="heroBtn">सुरू करा →</button><button class="btn restartBtn hide" data-restart="1" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.45)">↻ नव्याने सुरू करा</button></div>
-      </div>
-      <div class="hpath" id="hpath"></div>
-    </div>
-    <div class="card mpcard" id="mpHome"><div class="mpick"><div class="mp-l"><b>कोणत्या महिन्याचे काम?</b><span class="small muted mp-st"></span></div><div class="mp-r"><select class="mpM"></select><select class="mpY"></select><button class="btn pri sm mpGo">हा महिना उघडा →</button></div></div></div>
-    <div id="draftBox"></div>
-    <div id="skipBox"></div>
-    <div id="arcHome" class="adv"></div>
-    <div id="bkBanner"></div>
-    <div class="tiles" id="tiles"></div>
-    <div class="card"><h2>PS कडून फाईल्स <span class="small muted" style="font-weight:400" id="psHomeSub"></span></h2><div id="psHome"></div></div>
-    <div class="card"><h2>वर्ष <span id="ystripY"></span> <span class="small muted" style="font-weight:400">– जतन केलेले महिने</span></h2><div class="ystrip" id="ystrip"></div></div>
-    <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (6)</span></h2>
-      <div class="row" style="gap:18px">
-        <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
-        <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DASHBOARD -->
-  <section id="v-dash" class="hide">
-    <div class="row" style="margin-bottom:14px;align-items:flex-end">
-      <div style="flex:1;min-width:200px"><h2 style="margin:0;font-size:22px;font-weight:700">डॅशबोर्ड</h2><div class="small muted" id="dSub">—</div></div>
-      <label class="small muted">महिना<br><select id="dMonth"></select></label>
-      <label class="small muted">तुलना<br><select id="dCmp"><option value="prev">मागील महिना</option><option value="yoy">मागील वर्षी हाच महिना</option><option value="avg">मागील 6 महिन्यांची सरासरी</option></select></label>
-      <label class="small muted">PS<br><select id="dPs"><option value="">सर्व PS</option><option value="bela">बेला</option><option value="bori">बोरी</option><option value="midc">एमआयडीसी</option></select></label>
-    </div>
-    <div id="dBody"></div>
-    <div class="card" style="margin-top:14px">
-      <h2>इतिहास जोडा</h2>
-      <p class="muted small" style="margin-top:0">जुने <b>विभाग B Part</b> (head-wise, .docx – कितीही महिने एकदम) निवडा. app प्रत्येक महिन्याचे head-wise आकडे काढून ठेवेल – मग डॅशबोर्डवर वर्षभराचा कल व तुलना दिसेल. फक्त आकडे साठवले जातात, नावे/हकिगत नाही.</p>
-      <div class="row"><label class="btn pri" style="cursor:pointer">विभाग B Part निवडा<input type="file" id="histIn" accept=".docx" multiple hidden></label><span class="small muted" id="histInfo"></span></div>
-    </div>
-  </section>
-
   <!-- ARCHIVE -->
   <section id="v-archive" class="hide">
+    <div class="subtabs"><button data-go="rules">सेटिंग</button><button data-go="archive" class="on">जतन केलेले महिने व शोध</button></div>
     <div class="card">
       <h2>या महिन्याचे जतन</h2>
       <p class="muted small" style="margin-top:0">तुम्ही "जतन करा" दाबाल तेव्हाच साठवले जाते. या फोन/Mac च्या app मध्ये साठते (इंटरनेटवर कुठेही जात नाही). ब्राउझरचा data पुसला किंवा app काढली तर हा साठा जातो, म्हणून खाली "संग्रह फाईल" ने एक प्रत Files / iCloud / WhatsApp मध्ये ठेवा.</p>
@@ -551,6 +504,7 @@ body.simple .adv{display:none!important}
 
   <!-- QUEUE -->
   <section id="v-queue" class="hide">
+    <div class="subtabs"><button data-go="queue" class="on">चुका तपासा <span class="n hide" id="stQq"></span></button><button data-go="review">सर्व गुन्हे (head नुसार)</button></div>
     <div class="card" id="qHead"></div>
     <div id="qBatch"></div>
     <div id="qFocus"></div>
@@ -558,16 +512,10 @@ body.simple .adv{display:none!important}
   </section>
 
   <!-- FILES -->
-  <section id="v-files" class="hide">
+  <section id="v-files">
     <div class="card mpcard" id="mpFiles"><div class="mpick"><div class="mp-l"><b>कोणत्या महिन्याचे काम?</b><span class="small muted mp-st"></span></div><div class="mp-r"><select class="mpM"></select><select class="mpY"></select><button class="btn pri sm mpGo">हा महिना उघडा →</button></div></div></div>
     <div class="card"><h2>कोणत्या PS ची फाईल आली?</h2><div id="psFiles"></div></div>
-    <div class="card"><h2>PS साठी प्रमाणित नमुना (Word)</h2>
-      <p class="small muted" style="margin-top:0">हा नमुना PS ला द्या. त्यातच B Part भरला तर app 100% अचूक वाचेल – रकाने, तक्ते व शीर्षक आधीच ठरलेले (Kruti Dev) आहेत.</p>
-      <div class="row"><label class="small">माहे <input type="text" id="tplMonth" placeholder="11/2026" style="width:100px" data-notype="1"></label></div>
-      <div class="tplg"><button class="btn" data-tpl="bela">⬇ बेला नमुना</button><button class="btn" data-tpl="bori">⬇ बोरी नमुना</button><button class="btn" data-tpl="midc">⬇ एमआयडीसी नमुना</button></div>
-      <div id="tplOut" style="margin-top:8px"></div>
-      <details style="margin-top:6px"><summary class="small" style="cursor:pointer">नमुन्यात PS ला दिलेल्या सूचना</summary><ol class="tplhelp" id="tplHelp"></ol></details>
-    </div>
+    <div id="skipBox"></div>
     <div class="card">
       <h2>PS चे B Part निवडा <button class="btn sm restartBtn hide" data-restart="1" style="margin-left:auto">↻ नव्याने सुरू करा</button></h2>
       <p class="muted small" style="margin-top:0">बेला, बोरी, एमआयडीसी यांच्या .docx फाईल्स (Kruti Dev) निवडा. पोलीस स्टेशन आपोआप ओळखले जाते; चुकले तर यादीत बदला.</p>
@@ -591,19 +539,24 @@ body.simple .adv{display:none!important}
         <label class="small" style="display:block;margin:4px 0"><input type="radio" name="pmode" value="fresh"> सगळे नव्याने सुरू करा (आधीचे काम पुसले जाईल)</label>
       </div>
       <div class="row" style="margin-top:14px">
-        <label class="small">माहे <input type="text" id="monthIn" placeholder="09/2026" style="width:110px" data-notype="1"></label>
+        <label class="small" style="display:none">माहे <input type="text" id="monthIn" placeholder="09/2026" style="width:110px" data-notype="1"></label>
         <div style="flex:1"></div>
         <button class="btn pri" id="procBtn" disabled>वर्गीकरण करा →</button>
       </div>
     </div>
+    <details class="card tplcard"><summary><b>PS साठी प्रमाणित नमुना (Word)</b> <span class="small muted">– PS ला द्यायचा</span></summary>
+      <p class="small muted" style="margin-top:0">हा नमुना PS ला द्या. त्यातच B Part भरला तर app 100% अचूक वाचेल – रकाने, तक्ते व शीर्षक आधीच ठरलेले (Kruti Dev) आहेत.</p>
+      <div class="row"><label class="small">माहे <input type="text" id="tplMonth" placeholder="11/2026" style="width:100px" data-notype="1"></label></div>
+      <div class="tplg"><button class="btn" data-tpl="bela">⬇ बेला नमुना</button><button class="btn" data-tpl="bori">⬇ बोरी नमुना</button><button class="btn" data-tpl="midc">⬇ एमआयडीसी नमुना</button></div>
+      <div id="tplOut" style="margin-top:8px"></div>
+      <details style="margin-top:6px"><summary class="small" style="cursor:pointer">नमुन्यात PS ला दिलेल्या सूचना</summary><ol class="tplhelp" id="tplHelp"></ol></details>
+    </details>
     <div class="card hide" id="logCard"><h2>अद्ययावत इतिहास</h2><div id="logList" class="list"></div></div>
-    <div class="card small muted">
-      <b style="color:var(--text)">कसे काम करते:</b> app प्रत्येक गुन्ह्याचे कलम वाचून head ठरवते. तुम्ही head बदलल्यास "नियम जतन करा" दाबा – पुढच्या महिन्यापासून तसाच गुन्हा आपोआप त्या head मध्ये जाईल. माहिती राहिलेली असल्यास ⚠ दिसते.
-    </div>
   </section>
 
   <!-- REVIEW -->
   <section id="v-review" class="hide">
+    <div class="subtabs"><button data-go="queue">चुका तपासा <span class="n hide" id="stQr"></span></button><button data-go="review" class="on">सर्व गुन्हे (head नुसार)</button></div>
     <div class="stats" id="stats"></div>
     <div class="filters">
       <button class="chipbtn on" data-f="all">सर्व</button>
@@ -712,44 +665,15 @@ body.simple .adv{display:none!important}
     </div>
   </section>
 
-  <!-- TYPING -->
-  <section id="v-typing" class="hide">
-    <div class="card">
-      <h2>Kruti Dev → Unicode (लगेच)</h2>
-      <p class="muted small" style="margin-top:0">डावीकडे Kruti Dev कीबोर्डने टाइप करा, उजवीकडे मराठी Unicode दिसेल.</p>
-      <div class="tbox">
-        <textarea id="kIn" rows="5" placeholder="Kruti Dev मध्ये टाइप करा…" data-notype="1" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
-        <div class="out" id="kOut"></div>
-      </div>
-      <div class="row" style="margin-top:8px"><button class="btn sm" data-copy="kOut">Unicode कॉपी</button><button class="btn sm" id="kClear">पुसा</button></div>
-    </div>
-    <div class="card">
-      <h2>इंग्रजी अक्षरांतून मराठी (Roman → मराठी)</h2>
-      <p class="muted small" style="margin-top:0">उदा. <b>kutra</b> → कुत्रा · <b>mala</b> → मला · <b>maraaThee</b> → मराठी.</p>
-      <div class="tbox">
-        <textarea id="rIn" rows="5" placeholder="इथे इंग्रजीत टाइप करा…" data-notype="1" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
-        <div class="out" id="rOut"></div>
-      </div>
-      <div class="row" style="margin-top:8px"><button class="btn sm" data-copy="rOut">मराठी कॉपी</button><button class="btn sm" id="rClear">पुसा</button></div>
-      <details style="margin-top:12px" class="small">
-        <summary style="cursor:pointer">टायपिंगचे नियम</summary>
-        <div class="muted" style="margin-top:6px;line-height:1.8">
-          <b>स्वर:</b> a (शेवटी = ा), aa = ा, i = ि, ee/ii = ी, u = ु, oo/uu = ू, e = े, ai = ै, o = ो, au = ौ<br>
-          <b>व्यंजन:</b> k क · kh ख · g ग · gh घ · ch च · chh छ · j ज · jh झ · T ट · Th ठ · D ड · Dh ढ · N ण · t त · th थ · d द · dh ध · n न · p प · ph फ · b ब · bh भ · m म · y य · r र · l ल · L ळ · v व · sh श · Sh ष · s स · h ह · ksh क्ष · dny ज्ञ<br>
-          <b>चिन्हे:</b> M = ं (अनुस्वार) · H = ः<br>
-          दोन व्यंजने सलग लिहिली तर जोडाक्षर होते: <b>tra</b> = त्रा, <b>kutra</b> = कुत्रा. मधल्या "a" ने अक्षर वेगळे राहते: <b>kamal</b> = कमल.<br>
-          वरच्या पट्टीतील "टायपिंग" निवडीने हेच सर्व रकान्यांत (शोध, नाव, HBT इ.) चालते – शब्द संपल्यावर Space दाबताच मराठी होतो.
-        </div>
-      </details>
-    </div>
-  </section>
-
   <!-- RULES -->
   <section id="v-rules" class="hide">
+    <div class="subtabs"><button data-go="rules" class="on">सेटिंग</button><button data-go="archive">जतन केलेले महिने व शोध</button></div>
     <div class="card">
-      <h2>App पद्धत <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-12-2026 (6)</span></h2>
-      <div class="seg" id="segMode"><button data-mode="simple">साधी (फक्त B Part)</button><button data-mode="full">सर्व साधने</button></div>
-      <p class="muted small" style="margin-bottom:0">साधी पद्धत: मुख्य काम (फाईल्स → तपासणी → अहवाल) एवढेच. "सर्व साधने" निवडल्यास डॅशबोर्ड व टायपिंग ही अतिरिक्त साधने दिसतात.</p>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 02-12-2026</span></h2>
+      <div class="row" style="gap:18px">
+        <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
+        <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
+      </div>
     </div>
     <div class="card">
       <h2>अंतिम विभाग B Part वरून शिका</h2>
@@ -786,11 +710,10 @@ body.simple .adv{display:none!important}
 </main>
 <div class="kpal" id="kpal"><div class="kbox"><input type="text" id="kq" placeholder="गुन्हा क्र., नाव, कलम, गाव… (उदा. 344, 303, बेला)" data-notype="1" autocomplete="off"><div class="klist" id="klist"></div><div class="small muted khint">↑↓ निवडा · Enter उघडा · Esc बंद</div></div></div>
 <nav class="bnav" id="bnav">
-  <button data-b="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>मुख्य</span></button>
   <button data-b="files"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 18v-6"/><path d="M9 15l3-3 3 3"/></svg><span>फाईल्स</span></button>
   <button data-b="queue"><svg viewBox="0 0 24 24"><path d="M9 6h12"/><path d="M9 12h12"/><path d="M9 18h12"/><path d="M3 6l1.5 1.5L7 5"/><path d="M3 12l1.5 1.5L7 11"/><path d="M3 18l1.5 1.5L7 17"/></svg><span>तपासणी</span><i class="bn-n hide" id="bnQ"></i></button>
   <button data-b="reports"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg><span>अहवाल</span></button>
-  <button data-b="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>अधिक</span></button>
+  <button data-b="rules"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>सेटिंग</span></button>
 </nav>
 <div class="bsheet" id="bsheet"><div class="bs-box"><div class="bs-grip"></div>
   <button data-restart="1" class="restartBtn hide" style="color:var(--bad)">↻ नव्याने सुरू करा (PS फाईल्स पुन्हा टाका)</button>
@@ -3954,7 +3877,7 @@ function detOf(cu, au, pu) {
 
 </script>
 <script>
-var S = { heads: [], rules: [], fixes: [], files: [], records: [], month: '', filter: 'all', ps: '', q: '', collapsed: {}, open: {}, ruleOpen: {}, pvDone: false, cur: 'home', qIds: [], qTotal: 0, gen: false, batch: { gaps: [], dups: {}, dupList: [] }, batchOk: false, log: [], edOpen: {}, lastMerge: null };
+var S = { heads: [], rules: [], fixes: [], files: [], records: [], month: '', filter: 'all', ps: '', q: '', collapsed: {}, open: {}, ruleOpen: {}, pvDone: false, cur: 'files', qIds: [], qTotal: 0, gen: false, batch: { gaps: [], dups: {}, dupList: [] }, batchOk: false, log: [], edOpen: {}, lastMerge: null };
 /* local storage with in-memory fallback (private mode / sandboxed frames) */
 var MEM = {};
 function lsGet(k) { try { var v = localStorage.getItem(k); return v === null ? (MEM[k] == null ? null : MEM[k]) : v; } catch (e) { return MEM[k] == null ? null : MEM[k]; } }
@@ -3991,18 +3914,20 @@ function copyText(t) {
 function warnsOf(r) { try { return TEXT.validate(r); } catch (e) { return []; } }
 
 /* ---------- tabs ---------- */
-var VIEWS = ['home', 'dash', 'files', 'queue', 'review', 'hbt', 'preview', 'archive', 'reports', 'typing', 'rules'];
+var VIEWS = ['files', 'queue', 'review', 'hbt', 'preview', 'archive', 'reports', 'rules'];
+var NAVOF = { review: 'queue', archive: 'rules', hbt: 'reports', preview: 'reports' };
 function show(v) {
   if (v === 'download') v = 'reports';
+  if (v === 'home' || v === 'dash' || v === 'typing' || VIEWS.indexOf(v) < 0) v = 'files';
   S.cur = v;
   VIEWS.forEach(function (x) { $('v-' + x).classList.toggle('hide', x !== v); });
-  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.dataset.v === v); });
-  if (v === 'home') renderHome(); if (v === 'dash') renderDash(); if (v === 'files') { renderPsStatus(); updateMergeBox(); renderLog(); } if (v === 'queue') { buildQueue(); renderQueue(); }
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.dataset.v === (NAVOF[v] || v)); });
+  if (v === 'files') { renderHome(); updateMergeBox(); renderLog(); } if (v === 'queue') { buildQueue(); renderQueue(); }
   if (v === 'archive') renderArchive(); if (v === 'review') renderReview(); if (v === 'hbt') renderHbt(); if (v === 'preview') renderPreview(); if (v === 'reports') { renderDownload(); renderReports(); renderYear(); } if (v === 'rules') renderRules();
   renderSteps(); syncBnav(); syncRestart();
   window.scrollTo(0, 0);
 }
-document.addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (g && !g.closest('#v-home')) show(g.dataset.go); });
+document.addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
 $('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.dataset.v); });
 $('steps').addEventListener('click', function (e) { var b = e.target.closest('button[data-s]'); if (b) show(b.dataset.s); });
 function refreshView() { if (S.cur === 'queue') renderQueue(); else renderReview(); renderSteps(); }
@@ -4186,6 +4111,7 @@ $('procBtn').addEventListener('click', function () {
     }
     if (r.monthFromData) toast('फाईलच्या वरच्या ओळीत माहे ' + r.hdrMonth + ' लिहिले आहे, पण तारखा ' + r.month + ' च्या आहेत – ' + r.month + ' धरले');
     S.month = S.month || $('monthIn').value.trim() || r.month;
+    var afn = autoFix(S.records); if (afn) setTimeout(function () { toast('🤖 app ने ' + afn + ' दुरुस्त्या आपोआप केल्या – तपासणीत पाहा'); }, 2600);
     $('monthIn').value = S.month;
     $('monthTag').textContent = 'माहे ' + (S.month || '—');
     renderFiles(); updateMergeBox(); renderLog();
@@ -4257,7 +4183,7 @@ function itemHtml(r, opt) {
   var first = r.u.crime.split('\n').filter(function (x) { return x.trim(); }).slice(0, 3).join('\n');
   var ws = warnsOf(r).filter(function (w) { return w !== 'head ठरलेला नाही'; });
   var h = '<div class="item" id="it-' + esc(r.id) + '"><div class="l1"><span class="badge ps" data-ps="' + esc(r.ps) + '">' + PSU[r.ps] + '</span><b>' + esc(r.no) + '</b><span class="badge">' + tbl + '</span>' + badge + edB + '</div>' +
-    '<div class="crime">' + esc(first).replace(/(कलम\s*)([^\n]*)/, function (m0, a, b) { return a + b.replace(/(\d{1,3}(?:\([^)]{1,5}\))*)/g, '<span class="mark-sec">$1</span>'); }) + '</div>' + whyHtml(r) + '<div class="place">' + esc(r.u.place.replace(/\n/g, ' ')) + '</div>' +
+    '<div class="crime">' + esc(first).replace(/(कलम\s*)([^\n]*)/, function (m0, a, b) { return a + b.replace(/(\d{1,3}(?:\([^)]{1,5}\))*)/g, '<span class="mark-sec">$1</span>'); }) + '</div>' + whyHtml(r) + (opt && opt.noWarn ? '' : afHtml(r)) + '<div class="place">' + esc(r.u.place.replace(/\n/g, ' ')) + '</div>' +
     (ws.length && !(opt && opt.noWarn) ? '<div class="warns">' + ws.map(function (w) { return '<div>⚠ ' + esc(w) + '</div>'; }).join('') + '</div>' : '') +
     '<div class="ctl"><select data-head="' + esc(r.id) + '">' + headOptions(r.head) + '</select><button class="btn sm" data-det="' + esc(r.id) + '">तपशील</button>' +
     (r.manual ? '<button class="btn sm" data-rule="' + esc(r.id) + '">नियम बनवा</button>' : '') + '</div>';
@@ -4392,15 +4318,61 @@ function onReviewClick(e) {
   var qs = e.target.closest('[data-qskip]'); if (qs) { var i = S.qIds.indexOf(qs.dataset.qskip); if (i >= 0) { S.qIds.splice(i, 1); S.qIds.push(qs.dataset.qskip); } renderQueue(); return; }
   var qh = e.target.closest('[data-qhead]'); if (qh) { var rq = rec(qh.dataset.qhead); rq.head = qh.dataset.h; rq.manual = true; rq.rule = 'manual'; rq.subEdited = false; S.pvDone = false; refreshView(); toast('head बदलला ✓'); return; }
 }
+
+// एका रकान्याची दुरुस्ती (हाताने, सूचनेने किंवा आपोआप) – सर्व एकाच मार्गाने
+function setField(rd, k, v, quiet) {
+  var prevV = rd.u ? rd.u[k] : '';
+  rd.u = rd.u || {}; rd.ed = rd.ed || {}; rd.u0 = rd.u0 || {};
+  if (!(k in rd.u0)) rd.u0[k] = rd.u[k];
+  var back = v === rd.u0[k];
+  if (back) { delete rd.ed[k]; delete rd.u0[k]; } else rd.ed[k] = v;
+  rd.u[k] = v; S.pvDone = false; S.arcDirty = true;
+  var hb = rd.head;
+  if (k === 'crime') {
+    if (!quiet) learnEdit(prevV, v);
+    if (!('crime0' in rd)) rd.crime0 = rd.crime;
+    rd.crime = back ? rd.crime0 : TEXT.u2k(v); if (back) delete rd.crime0;
+    reclassifyOne(rd);
+  }
+  return rd.head !== hb;
+}
+function actForHead(h) {
+  h = h || '';
+  return /एनडीपीएस/.test(h) ? 'एनडीपीएस ॲक्ट' : /दारूबंदी/.test(h) ? 'मदाका' : /जुगार/.test(h) ? 'मजुका' : /मोटार वाहन/.test(h) ? 'मोवाका' : /आर्म/.test(h) ? 'आर्म ॲक्ट' : /पोलीस अधिनियम/.test(h) ? 'मपोका' : /बीएनएस/.test(h) ? 'बीएनएस' : '';
+}
+// फाईल वाचताच खात्रीच्या दुरुस्त्या आपोआप (प्रत्येकीवर खूण + "मूळ परत")
+function autoFix(recs) {
+  var n = 0, m = lsJSON('bps_edlearn', {});
+  recs.forEach(function (r) {
+    if (r.afDone || r.table === 'M') return; r.afDone = true; r.af = r.af || [];
+    var add = function (nv, why) { var was = (r.u && r.u.crime) || ''; if (!nv || nv === was) return; r.af.push({ k: 'crime', was: was, now: nv, why: why }); setField(r, 'crime', nv, true); n++; };
+    issuesOf(r).forEach(function (i) { if (i.k === 'mpoka65' && i.qfix) add(((r.u && r.u.crime) || '').replace(i.qfix.from, i.qfix.to), 'कलम 65 दारूबंदीचे – "मपोका" ऐवजी "मदाका"'); });
+    if (issuesOf(r).some(function (i) { return i.k === 'noact'; })) { var a = actForHead(r.head); if (a) add(((r.u && r.u.crime) || '').replace(/\s*$/, '') + ' ' + a, 'कायद्याचे नाव नव्हते – head वरून "' + a + '" जोडले'); }
+    Object.keys(m).forEach(function (key) {
+      if (m[key] < 2) return; var p = key.split('→'), w = ((r.u && r.u.crime) || '').split(/(\s+)/);
+      if (w.indexOf(p[0]) < 0) return;
+      add(w.map(function (x) { return x === p[0] ? p[1] : x; }).join(''), '"' + p[0] + '" → "' + p[1] + '" (तुम्ही आधी ' + m[key] + ' वेळा असे दुरुस्त केले)');
+    });
+  });
+  if (n) S.batch = CHECKS.batch(S.records);
+  return n;
+}
+function afHtml(r) {
+  if (!r.af || !r.af.length) return '';
+  return r.af.map(function (a, i) { return '<div class="afbox">🤖 <b>आपोआप दुरुस्त:</b> ' + esc(a.why) + '<button class="btn sm ghost" data-afundo="' + esc(r.id) + '" data-i="' + i + '">मूळ परत</button></div>'; }).join('');
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-afundo]'); if (!b) return;
+  var r = rec(b.dataset.afundo), a = r && r.af && r.af[+b.dataset.i]; if (!a) return;
+  setField(r, a.k, a.was, true); r.af.splice(+b.dataset.i, 1); r.ok = false;
+  if (S.qIds.indexOf(r.id) < 0 && needsLook(r)) { S.qIds.push(r.id); S.qTotal++; }
+  S.batch = CHECKS.batch(S.records); toast('मूळ मजकूर परत आणला'); refreshView(); renderSteps();
+});
 function onReviewChange(e) {
   var ed = e.target.closest('textarea[data-ed]');
   if (ed) {
-    var rd = rec(ed.dataset.ed), k = ed.dataset.k, v = ed.value, prevV = rd.u ? rd.u[k] : '';
-    rd.u = rd.u || {}; rd.ed = rd.ed || {}; rd.u0 = rd.u0 || {};
-    if (!(k in rd.u0)) rd.u0[k] = rd.u[k];
-    if (v === rd.u0[k]) { delete rd.ed[k]; delete rd.u0[k]; } else rd.ed[k] = v;
-    rd.u[k] = v; S.pvDone = false;
-    if (k === 'crime') { learnEdit(prevV, v); if (!('crime0' in rd)) rd.crime0 = rd.crime; rd.crime = v === rd.u0.crime ? rd.crime0 : TEXT.u2k(v); if (v === rd.u0.crime) delete rd.crime0; var hb = rd.head; reclassifyOne(rd); S.batch = CHECKS.batch(S.records); toast(rd.head !== hb ? 'दुरुस्ती जतन ✓ – head: ' + (rd.head || 'ठरला नाही') : 'दुरुस्ती जतन ✓'); }
+    var rd = rec(ed.dataset.ed), k = ed.dataset.k, hc = setField(rd, k, ed.value);
+    if (k === 'crime') { S.batch = CHECKS.batch(S.records); toast(hc ? 'दुरुस्ती जतन ✓ – head: ' + (rd.head || 'ठरला नाही') : 'दुरुस्ती जतन ✓'); }
     else toast('दुरुस्ती जतन ✓');
     if (ed.closest('.qcard')) { renderQueue(); renderSteps(); } else if (k === 'crime') { rerenderItem(rd.id); renderSteps(); }
     return;
@@ -4685,13 +4657,14 @@ document.addEventListener('click', function (e) {
   var box = b.closest('.mpick'); pickMonth(box.querySelector('.mpY').value + '-' + box.querySelector('.mpM').value);
 });
 /* ---------- फोनसाठी खालचा मेनू ---------- */
-var BN_MAP = { home: 'home', files: 'files', queue: 'queue', review: 'more', reports: 'reports', hbt: 'reports', preview: 'reports', archive: 'more', rules: 'more', dash: 'more', typing: 'more' };
+var BN_MAP = { files: 'files', queue: 'queue', review: 'queue', reports: 'reports', hbt: 'reports', preview: 'reports', archive: 'rules', rules: 'rules' };
 function syncBnav() {
-  var on = BN_MAP[S.cur] || 'home';
+  var pq = S.records.length ? pendingCount() : 0; ['stQq', 'stQr'].forEach(function (id) { var x = $(id); if (x) { x.textContent = pq; x.classList.toggle('hide', !pq); } });
+  var on = BN_MAP[S.cur] || 'files';
   Array.prototype.forEach.call(document.querySelectorAll('#bnav button'), function (b) { b.classList.toggle('on', b.dataset.b === on); });
   var q = $('bnQ'), n = S.records.length ? pendingCount() : 0; q.textContent = n; q.classList.toggle('hide', !n);
 }
-$('bnav').addEventListener('click', function (e) { var b = e.target.closest('[data-b]'); if (!b) return; if (b.dataset.b === 'more') { $('bsheet').classList.add('on'); return; } show(b.dataset.b); });
+$('bnav').addEventListener('click', function (e) { var b = e.target.closest('[data-b]'); if (b) show(b.dataset.b); });
 $('bsheet').addEventListener('click', function (e) { var b = e.target.closest('[data-b]'); $('bsheet').classList.remove('on'); if (b) show(b.dataset.b); });
 /* ---------- Ctrl+K शोध ---------- */
 var KP = { sel: 0, res: [] };
@@ -4806,7 +4779,7 @@ function gen(kindName, kruti) {
     busy(false);
     res.mime = res.mime || 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
     showFile($('res-' + kindName), res);
-    if (kindName === 'division') { S.gen = true; saveDraftSoon(); renderSteps(); }
+    if (kindName === 'division') { S.gen = true; S.arcDirty = true; saveDraftSoon(); renderSteps(); quietSave(); }
     toast('फाईल तयार ✓');
   }).catch(fail);
 }
@@ -4876,17 +4849,10 @@ $('psSend').addEventListener('click', function (e) {
 $('copyWarn').addEventListener('click', function () { copyText((S.warnRows || []).map(function (x) { return [x.ps, x.no, x.head, x.w].join('\t'); }).join('\n')); toast('कॉपी झाले'); });
 
 /* ---------- typing tool ---------- */
-$('kIn').addEventListener('input', function () { $('kOut').textContent = KD.convert(this.value); });
-$('rIn').addEventListener('input', function () { $('rOut').textContent = TEXT.roman(this.value); });
-$('kClear').addEventListener('click', function () { $('kIn').value = ''; $('kOut').textContent = ''; });
-$('rClear').addEventListener('click', function () { $('rIn').value = ''; $('rOut').textContent = ''; });
 document.addEventListener('click', function (e) { var b = e.target.closest('[data-copy]'); if (b) { copyText($(b.dataset.copy).textContent); toast('कॉपी झाले'); } });
 
 /* inline typing in every text field */
 var TMODE = 'off';
-try { TMODE = localStorage.getItem('tmode') || 'off'; } catch (e) {}
-$('tmode').value = TMODE;
-$('tmode').addEventListener('change', function () { TMODE = this.value; try { localStorage.setItem('tmode', TMODE); } catch (e) {} toast(TMODE === 'roman' ? 'रोमन → मराठी: शब्द लिहून Space दाबा' : TMODE === 'kruti' ? 'Kruti Dev टायपिंग चालू' : 'साधे टायपिंग'); });
 function setVal(el, val, caret) { el.value = val; try { el.setSelectionRange(caret, caret); } catch (e) {} }
 var _inConv = false;
 function refire(el) { _inConv = true; try { el.dispatchEvent(new Event('input', { bubbles: true })); } finally { _inConv = false; } }
@@ -5129,7 +5095,7 @@ function qCardHtml(r) {
   }).join('');
   var alt = alts.length ? '<div class="row" style="margin-top:6px"><span class="small muted">किंवा head:</span>' + alts.map(function (a) { return '<button class="btn sm" data-qhead="' + id + '" data-h="' + esc(a) + '">' + esc(a) + '</button>'; }).join('') + '</div>' : '';
   return '<div class="qcard' + (is.some(function (i) { return i.lv === 'hi'; }) ? ' hi' : '') + (is.length ? '' : ' clean') + '" id="q-' + id + '">' +
-    '<div class="item" style="padding-bottom:0"><div class="chips">' + chipsHtml(r) + '</div>' + diffHtml(r) + (fx ? '<div class="qfix">' + fx + '</div>' : '') + alt + quickFixHtml(r, is) + '</div>' +
+    '<div class="item" style="padding-bottom:0"><div class="chips">' + chipsHtml(r) + '</div>' + afHtml(r) + diffHtml(r) + (fx ? '<div class="qfix">' + fx + '</div>' : '') + alt + quickFixHtml(r, is) + '</div>' +
     itemHtml(r, { noWarn: true }) +
     '<div class="qact"><button class="btn pri sm" data-qok="' + id + '">✓ ठीक आहे</button><button class="btn sm" data-qskip="' + id + '">नंतर पाहतो</button>' + (r.missing ? '<button class="btn sm danger" data-qremove="' + id + '">यादीतून काढा</button>' : '') + '</div></div>';
 }
@@ -5159,6 +5125,9 @@ function renderQueue() {
   if (ids.length) h += '<div class="row" style="margin-top:8px"><button class="btn sm" id="qAllClean">त्रुटी नसलेल्या सर्व मंजूर करा</button></div>';
   else h += '<div style="margin-top:10px"><b style="color:var(--ok)">✓ सर्व नोंदी तपासल्या.</b> ' + (unc ? '<span style="color:var(--bad)">पण ' + unc + ' अवर्गीकृत आहेत – "वर्गीकरण" टॅब पाहा.</span>' : '') + '<div class="row" style="margin-top:8px"><button class="btn pri" data-go="download">Word बनवा →</button><button class="btn" data-go="review">सर्व वर्गीकरण पाहा</button></div></div>';
   if (S.lastMerge) h = '<div class="banner" style="margin:0 0 10px;background:var(--brandSoft);color:var(--brand);border-color:var(--brand2)"><b>अद्ययावत फाईलनंतर (' + fmtDT(S.lastMerge.t) + '): ' + esc(S.lastMerge.txt) + '</b></div>' + h;
+  var afr = S.records.filter(function (r) { return r.af && r.af.length; });
+  if (afr.length) h += '<details class="small" style="margin-top:10px"><summary style="cursor:pointer">🤖 app ने ' + afr.reduce(function (t, r) { return t + r.af.length; }, 0) + ' दुरुस्त्या आपोआप केल्या (' + afr.length + ' गुन्हे) – पाहा / मूळ परत आणा</summary><div class="list" style="margin-top:6px">' +
+    afr.map(function (r) { return r.af.map(function (a, i) { return '<div class="li"><span class="badge ps" data-ps="' + r.ps + '">' + PSU[r.ps] + '</span><b>' + esc(r.no) + '</b><div class="tx small">' + esc(a.why) + '<br><span class="muted">आता: ' + esc(a.now) + '</span></div><button class="btn sm ghost" data-afundo="' + esc(r.id) + '" data-i="' + i + '">मूळ परत</button></div>'; }).join(''); }).join('') + '</div></details>';
   $('qHead').innerHTML = h;
   var b = S.batch || {}, bl = [];
   (b.gaps || []).forEach(function (g) {
@@ -5209,7 +5178,7 @@ function renderPsStatus() {
   }).join('') + '</div>';
   var unk = S.files.filter(function (f) { return !f.ps; }).length;
   if (unk) html += '<div class="small muted" style="margin-top:8px">⚠ ' + unk + ' फाईलचा PS ओळखला नाही – यादीत PS निवडा.</div>';
-  $('psHome').innerHTML = html; $('psFiles').innerHTML = html;
+  $('psFiles').innerHTML = html;
 }
 
 // PS ने दुरुस्त करायच्या गोष्टी (WhatsApp संदेशासाठी)
@@ -5244,55 +5213,14 @@ document.addEventListener('click', function (e) {
 
 /* ---------- home ---------- */
 function renderHome() {
-  var n = S.records.length, pend = n ? pendingCount() : 0, unc = S.records.filter(function (r) { return !r.head; }).length, okN = S.records.filter(function (r) { return r.ok; }).length;
-  var mo = S.month ? 'माहे ' + S.month : '';
-  var T, P, B, G;
-  if (!n) { T = 'नमस्कार! नवीन महिना सुरू करूया'; P = 'तिन्ही PS ची B Part फाईल निवडा – बाकी काम app करेल.'; B = 'फाईल्स निवडा →'; G = 'files'; }
-  else if (pend || unc) { T = pend + ' नोंदी तपासायच्या'; P = mo + ' · एकूण ' + n + ' नोंदी' + (unc ? ' · ' + unc + ' अवर्गीकृत' : ''); B = 'तपासणी रांग सुरू करा →'; G = pend ? 'queue' : 'review'; }
-  else if (!S.gen) { T = 'सर्व तपासले ✓'; P = mo + ' · ' + n + ' नोंदी तयार आहेत'; B = 'B Part Word बनवा →'; G = 'reports'; }
-  else if (S.arcDirty) { T = 'Word तयार ✓ – महिना जतन करा'; P = mo + ' · जतन केले की पुढच्या महिन्यात तुलना व शोध करता येईल'; B = 'महिना जतन करा →'; G = 'archive'; }
-  else { T = 'Word तयार ✓ · जतन झाले'; P = mo + ' · आता अहवाल पाहा'; B = 'अहवाल पाहा →'; G = 'reports'; }
-  $('heroT').textContent = T; $('heroP').textContent = P; $('heroBtn').textContent = B; $('heroBtn').dataset.go = G;
-  var hr = new Date().getHours(); $('heroHello').textContent = (hr < 12 ? 'सुप्रभात' : hr < 17 ? 'नमस्कार' : 'शुभ संध्याकाळ') + ' · नागपूर उपविभाग' + (S.month ? ' · माहे ' + S.month : '');
-  var psGot = Object.keys(PSU).filter(function (k) { return S.records.some(function (r) { return r.ps === k; }); }).length;
-  var saved = n && !S.arcDirty;
-  var st = [
-    { v: 'files', t: 'फाईल्स', s: n ? psGot + '/3 PS · ' + n + ' नोंदी' : 'तिन्ही PS च्या फाईल्स निवडा', done: psGot === 3, on: !n },
-    { v: pend ? 'queue' : 'review', t: 'तपासणी', s: !n ? '—' : (pend || unc) ? (pend ? pend + ' तपासायच्या' : '') + (unc ? (pend ? ' · ' : '') + unc + ' अवर्गीकृत' : '') : 'सर्व तपासले ✓', done: n && !pend && !unc, on: n && (pend || unc) },
-    { v: 'reports', t: 'अहवाल', s: S.gen ? 'B Part Word तयार ✓' : 'B Part Word बनवा', done: !!S.gen, on: n && !pend && !unc && !S.gen },
-    { v: 'archive', t: 'जतन', s: !n ? '—' : saved ? 'महिना जतन ✓' : 'महिना जतन करा', done: saved, on: S.gen && !saved }
-  ];
-  $('hpath').innerHTML = st.map(function (x, i) { return '<button class="hstep' + (x.done ? ' done' : x.on ? ' cur' : '') + '" data-go="' + x.v + '"><div class="hn"><i>' + (x.done ? '✓' : i + 1) + '</i>' + x.t + '</div><div class="hs">' + esc(x.s) + '</div></button>'; }).join('');
-  $('psHomeSub').textContent = n ? psGot + ' / 3 PS कडून' : '';
-  renderYStrip(); syncRestart(); renderMonthPick();
-  $('tiles').innerHTML = '';
-  var d = n ? null : loadDraft();
-  $('draftBox').innerHTML = (d && d.records && d.records.length) ? '<div class="card" style="border-color:var(--brand2)"><h2>अर्धवट काम सापडले</h2><p class="small muted" style="margin-top:0">' + (d.month ? 'माहे ' + esc(d.month) + ' · ' : '') + d.records.length + ' नोंदी · जतन: ' + new Date(d.t).toLocaleDateString('en-GB') + ' ' + new Date(d.t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '</p><div class="row"><button class="btn pri" data-draft="load">सुरू ठेवा</button><button class="btn" data-draft="del">काढून टाका</button></div></div>' : '';
-  var days = bkDays();
-  $('bkBanner').innerHTML = ((S.rules.length || S.fixes.length) && (days === null || days >= 30)) ? '<div class="banner"><b>' + (days === null ? 'शिकवलेल्या नियमांचा बॅकअप अजून घेतला नाही.' : 'शेवटचा बॅकअप ' + days + ' दिवसांपूर्वी घेतला.') + '</b><button class="btn sm" data-bk="1">आता बॅकअप घ्या</button></div>' : '';
+  renderPsStatus(); renderMonthPick(); syncRestart();
   Array.prototype.forEach.call(document.querySelectorAll('#segFs button'), function (b) { b.classList.toggle('on', b.dataset.fs === (lsGet('bps_fs') || '1')); });
   Array.prototype.forEach.call(document.querySelectorAll('#segTh button'), function (b) { b.classList.toggle('on', b.dataset.th === (lsGet('bps_th') || 'auto')); });
-  renderPsStatus(); homeArc();
   var sk = S.records.length ? (S.skipped || []) : [];
   $('skipBox').innerHTML = sk.length ? '<div class="card" style="border-color:var(--bad);background:var(--badSoft)"><h2 style="color:var(--bad)">⚠ ' + sk.length + ' ओळी app ला वाचता आल्या नाहीत</h2><p class="small" style="margin-top:0">PS फाईलमधील खालील ओळींत गुन्हा क्रमांक / कलम ओळखता आले नाही. त्या B Part मध्ये आलेल्या नाहीत – PS कडून दुरुस्त फाईल घ्या किंवा तपासा.</p><div class="list">' +
     sk.map(function (x) { return '<div class="li"><span class="badge ps">' + (PSU[x.ps] || x.ps) + '</span><div class="tx small">तक्ता ' + x.table + ', ओळ ' + x.row + ': ' + esc(x.text || '(रिकामा गुन्हा क्र. रकाना)') + '</div></div>'; }).join('') + '</div></div>' : '';
 }
-$('heroBtn').addEventListener('click', function () { show(this.dataset.go || 'files'); });
-$('hpath').addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) { e.stopPropagation(); show(b.dataset.go); } });
-function renderYStrip() {
-  var y = (monthKey(S.month) || '').slice(0, 4) || String(new Date().getFullYear()), now = new Date(), nowK = now.getFullYear() * 100 + now.getMonth() + 1;
-  $('ystripY').textContent = y;
-  ARC.all().catch(function () { return []; }).then(function (list) {
-    var have = {}; (list || []).forEach(function (m) { if (m.records || m.drive) have[m.key] = m; });
-    var ck = monthKey(S.month);
-    $('ystrip').innerHTML = MONTHS_MR.map(function (m, i) {
-      var k = y + '-' + ('0' + (i + 1)).slice(-2), cls = have[k] ? 'ok' : k === ck ? 'cur' : (+y * 100 + i + 1 > nowK ? 'fut' : '');
-      return '<div class="ym ' + cls + '" data-k="' + k + '" style="cursor:' + (cls === 'fut' ? 'default' : 'pointer') + '" title="' + (have[k] ? 'जतन केलेला – उघडा' : 'हा महिना निवडा') + '"><b>' + ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टें', 'ऑक्टो', 'नोव्हें', 'डिसें'][i] + '</b>' + (have[k] ? '✓ ' + (have[k].n || '') : k === ck ? 'चालू' : '—') + '</div>';
-    }).join('');
-  });
-}
-$('ystrip').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b && !b.classList.contains('fut')) pickMonth(b.dataset.k); });
-$('v-home').addEventListener('click', function (e) {
+document.addEventListener('click', function (e) {
   var d = e.target.closest('[data-draft]');
   if (d && d.dataset.draft === 'del') { lsDel('bps_draft'); try { localStorage.removeItem('bps_draft'); } catch (x) {} renderHome(); }
   if (d && d.dataset.draft === 'load') {
@@ -5307,13 +5235,7 @@ $('v-home').addEventListener('click', function (e) {
 });
 
 /* ---------- look: text size + theme ---------- */
-function applyMode() {
-  var full = lsGet('bps_mode') === 'full';
-  document.body.classList.toggle('simple', !full);
-  Array.prototype.forEach.call(document.querySelectorAll('#segMode button'), function (b) { b.classList.toggle('on', b.dataset.mode === (full ? 'full' : 'simple')); });
-  if (!full && ['dash', 'typing'].indexOf(S.cur) >= 0) show('home');
-}
-$('segMode').addEventListener('click', function (e) { var b = e.target.closest('[data-mode]'); if (!b) return; lsSet('bps_mode', b.dataset.mode); applyMode(); toast(b.dataset.mode === 'full' ? 'सर्व साधने दाखवली' : 'साधी पद्धत'); });
+function applyMode() { document.body.classList.add('simple'); }
 function applyLook() {
   var th = lsGet('bps_th') || 'auto', fs = lsGet('bps_fs') || '1';
   if (th === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th);
@@ -5565,16 +5487,6 @@ function importArchive(p) {
 }
 $('arcExp').addEventListener('click', exportArchive);
 $('arcIn').addEventListener('change', function (e) { var f = e.target.files[0]; e.target.value = ''; if (!f) return; var rd = new FileReader(); rd.onload = function () { var p = null; try { p = JSON.parse(String(rd.result)); } catch (x) {} if (p && p.kind === 'archive') importArchive(p); else toast('ही संग्रह फाईल नाही', true); }; rd.readAsText(f); });
-function homeArc() {
-  var box = $('arcHome'); if (!box) return;
-  ARC.all().then(function (list) {
-    list.sort(function (a, b) { return a.key < b.key ? 1 : -1; });
-    var days = lsGet('bps_lastarc') ? Math.floor((Date.now() - new Date(lsGet('bps_lastarc')).getTime()) / 86400000) : null;
-    var warn = list.length && !DRV.on() && (days === null || days >= 30) ? '<div class="banner" style="margin:10px 0 0"><b>' + (days === null ? 'संग्रहाची फाईल प्रत अजून घेतली नाही.' : 'संग्रहाची शेवटची फाईल प्रत ' + days + ' दिवसांपूर्वी घेतली.') + ' (किंवा Drive जोडा)</b><button class="btn sm" data-go="archive">संग्रह टॅब</button></div>' : '';
-    box.innerHTML = '<div class="card"><h2>जतन केलेले महिने <span class="count">' + list.length + '</span></h2>' + (list.length ? '<div class="row">' + list.slice(0, 12).map(function (m) { return '<button class="chipbtn" data-arcopen="' + esc(m.key) + '">' + (m.cold ? '☁ ' : '') + esc(m.month) + ' · ' + m.n + '</button>'; }).join('') + '</div>' : '<div class="muted small">अजून कोणताही महिना जतन केलेला नाही. Word बनवल्यानंतर "संग्रह" टॅबमध्ये जतन करा.</div>') + warn + '<div class="row" style="margin-top:8px"><button class="btn sm" data-go="archive">संग्रह / शोध →</button></div></div>';
-  }).catch(function () { box.innerHTML = ''; });
-}
-$('arcHome').addEventListener('click', function (e) { var o = e.target.closest('[data-arcopen]'); if (o) openMonth(o.dataset.arcopen); });
 
 /* ---------- splash ---------- */
 if (window.BPS_PWA) document.body.classList.add('pwa');
@@ -5604,207 +5516,8 @@ function monthSum(recs) {
   });
   return { heads: heads, nos: nos };
 }
-function rowsSum(rows) {
-  var heads = {}, nos = {};
-  rows.forEach(function (r) {
-    if (r.no && r.y && PSU[r.ps]) { var nk = r.ps + '|' + (r.marg ? 'M' : ''); (nos[nk] = nos[nk] || []).push(r.y + '|' + r.no); } var o = heads[r.head] = heads[r.head] || { bela: 0, bori: 0, midc: 0, x: 0, d: 0, u: 0 }; o[PSU[r.ps] ? r.ps : 'x']++; if (r.det === 1 || /दारू|जुगार|एनडीपीएस|आर्म|पोलीस अधिनियम|कलम 285|मर्ग/.test(r.head)) o.d++; else if (r.det === 0) o.u++; });
-  return { heads: heads, nos: nos };
-}
-var DCAT = [
-  ['शरीराविरुद्ध', /खून|सदोष|खुनाचा|आत्महत्येस|दुखापत|अॅसिड|बंदिस्त|लोकसेवकावर|गर्भपात|मुलांना|दंगल|मारामारी|सभा|धमकी|अश्लिल|वैर|धर्माशी|राज्याविरुद्ध|संघटित/],
-  ['महिला व बालके', /विनयभंग|बलात्कार|नम्रतेचा|पती|हुंडा|पळवून|तस्करी|वेश्या|पोक्सो|लैंगिक|कौटुंबिक|बालविवाह|अनैतिक|बाल न्याय|वेठबिगारी/],
-  ['मालमत्ता', /चोरी|घरफोडी|दरोडा|खंडणी|विश्वासघात|फसवणूक|अप्रामाणिक|बनावट|गैरप्रकार|अतिक्रमण|माहिती तंत्रज्ञान/],
-  ['अपघात', /^33[678]|निष्काळजी|सार्वजनिक मार्गावर|मोटार वाहन/],
-  ['प्रतिबंधक कारवाई', /दारू|जुगार|एनडीपीएस|आर्म|पोलीस अधिनियम|कलम 285|जिवनावश्यक|प्राण्यांना|प्राणी संरक्षण|विद्युत|पर्यावरण|खाणी|अन्न|सिगारेट|लॉटरी|स्फोटक/],
-  ['मर्ग', /^मर्ग/],
-  ['इतर', /./]
-];
-var SERIOUS = /खून|सदोष|खुनाचा|बलात्कार|दरोडा|जबरी|अॅसिड|हुंडाबळी|पळवून|घरफोडी/;
-function catOf(h) { for (var i = 0; i < DCAT.length; i++) if (DCAT[i][1].test(h)) return DCAT[i][0]; return 'इतर'; }
-function hval(o, ps) { return o ? (ps ? o[ps] || 0 : (o.bela || 0) + (o.bori || 0) + (o.midc || 0) + (o.x || 0)) : 0; }
-function sumBy(sum, ps, f) { var t = 0; if (!sum) return 0; for (var h in sum.heads) if (!f || f(h)) t += hval(sum.heads[h], ps); return t; }
 function lsJSON(k, d) { try { return JSON.parse(lsGet(k) || 'null') || d; } catch (e) { return d; } }
 function keyLabel(k) { var m = String(k).split('-'); return m[1] + '/' + m[0]; }
-function prevKey(k, back) { var m = String(k).split('-'), y = +m[0], mo = +m[1] - (back || 1); while (mo < 1) { mo += 12; y--; } return y + '-' + ('0' + mo).slice(-2); }
-var DM = {};   // key -> sum
-function loadDashData() {
-  DM = {};
-  var hist = lsJSON('bps_hist', {});
-  Object.keys(hist).forEach(function (k) { DM[k] = { sum: hist[k].sum, src: 'इतिहास' }; });
-  return ARC.all().catch(function () { return []; }).then(function (list) {
-    (list || []).forEach(function (m) { var sm = m.records ? monthSum(m.records) : m.sum; if (sm) DM[m.key] = { sum: sm, src: 'जतन' }; });
-    var ck = monthKey(S.month);
-    if (S.records.length && ck) DM[ck] = { sum: monthSum(S.records), src: 'चालू' };
-  });
-}
-function cmpSum(key, mode) {
-  if (mode === 'yoy') { var y = prevKey(key, 12); return DM[y] ? { sum: DM[y].sum, label: 'माहे ' + keyLabel(y) } : null; }
-  if (mode === 'avg') {
-    var ks = []; for (var i = 1; i <= 6; i++) { var k = prevKey(key, i); if (DM[k]) ks.push(k); }
-    if (!ks.length) return null;
-    var heads = {};
-    ks.forEach(function (k) { var hs = DM[k].sum.heads; for (var h in hs) { var o = heads[h] = heads[h] || { bela: 0, bori: 0, midc: 0, x: 0, d: 0, u: 0 }; for (var f in o) o[f] += (hs[h][f] || 0) / ks.length; } });
-    return { sum: { heads: heads }, label: ks.length + ' महिन्यांची सरासरी', avg: true };
-  }
-  var p = prevKey(key, 1); return DM[p] ? { sum: DM[p].sum, label: 'माहे ' + keyLabel(p) } : null;
-}
-function fmtN(v) { return Math.round(v * 10) / 10 % 1 ? (Math.round(v * 10) / 10).toFixed(1) : String(Math.round(v)); }
-function deltaHtml(cur, prev, goodDown) {
-  if (prev == null) return '<span class="muted">तुलनेसाठी माहिती नाही</span>';
-  var d = cur - prev; if (Math.abs(d) < 0.05) return 'बदल नाही';
-  var pc = prev ? Math.round(100 * d / prev) : null, up = d > 0;
-  var cls = (goodDown === false) ? (up ? 'dn' : 'up') : (up ? 'up' : 'dn');
-  return '<span class="' + cls + '">' + (up ? '▲ ' : '▼ ') + fmtN(Math.abs(d)) + (pc !== null && isFinite(pc) ? ' (' + Math.abs(pc) + '%)' : '') + '</span>';
-}
-function renderDash() {
-  loadDashData().then(function () {
-    var keys = Object.keys(DM).sort().reverse(), sel = $('dMonth'), cur = sel.value;
-    sel.innerHTML = keys.map(function (k) { return '<option value="' + k + '">' + keyLabel(k) + ' · ' + DM[k].src + '</option>'; }).join('');
-    if (cur && DM[cur]) sel.value = cur;
-    if (!keys.length) { $('dSub').textContent = 'अजून माहिती नाही'; $('dBody').innerHTML = '<div class="card empty">आधी PS फाईल्स प्रक्रिया करा, किंवा खाली "इतिहास जोडा" मधून जुने विभाग B Part निवडा.</div>'; return; }
-    drawDash();
-  });
-}
-function drawDash() {
-  var key = $('dMonth').value, ps = $('dPs').value, mode = $('dCmp').value;
-  var curS = DM[key].sum, C = cmpSum(key, mode), P = C ? C.sum : null;
-  var noM = function (h) { return !/^मर्ग/.test(h); };
-  $('dSub').textContent = 'माहे ' + keyLabel(key) + (ps ? ' · ' + PSU[ps] : ' · नागपूर उपविभाग') + (C ? ' · तुलना: ' + C.label : '');
-  var tot = sumBy(curS, ps, noM), ptot = P ? sumBy(P, ps, noM) : null;
-  var ser = sumBy(curS, ps, function (h) { return SERIOUS.test(h); }), pser = P ? sumBy(P, ps, function (h) { return SERIOUS.test(h); }) : null;
-  var marg = sumBy(curS, ps, function (h) { return !noM(h); }), pmarg = P ? sumBy(P, ps, function (h) { return !noM(h); }) : null;
-  var dd = 0, du = 0; for (var h in curS.heads) if (noM(h) && catOf(h) !== 'प्रतिबंधक कारवाई' && (!ps || hval(curS.heads[h], ps))) { var o = curS.heads[h]; var share = ps ? hval(o, ps) / (hval(o) || 1) : 1; dd += o.d * share; du += o.u * share; }
-  var detP = dd + du ? Math.round(100 * dd / (dd + du)) : null;
-  var html = '<div class="kpis">' +
-    '<div class="kpi"><div class="lb">एकूण गुन्हे</div><div class="v">' + tot + '</div><div class="d">' + deltaHtml(tot, ptot) + '</div></div>' +
-    '<div class="kpi"><div class="lb">गंभीर गुन्हे</div><div class="v">' + ser + '</div><div class="d">' + deltaHtml(ser, pser) + '</div></div>' +
-    '<div class="kpi"><div class="lb">उघड प्रमाण <span class="small">(प्रतिबंधक वगळून)</span></div><div class="v">' + (detP === null ? '—' : detP + '%') + '</div><div class="d">' + (detP === null ? 'उघड/अउघड नोंद नाही' : Math.round(dd) + ' उघड · ' + Math.round(du) + ' अउघड') + '</div></div>' +
-    '<div class="kpi"><div class="lb">मर्ग</div><div class="v">' + marg + '</div><div class="d">' + deltaHtml(marg, pmarg) + '</div></div></div>';
-  html += '<div class="dgrid">';
-  html += '<div class="card c7"><h2>Head नुसार गुन्हे</h2><div class="dsub">पट्टी = या महिन्यातील संख्या' + (C ? ' · उभी रेघ = ' + esc(C.label) : '') + '</div><div class="hbars" id="dHeads"></div>' +
-    '<details style="margin-top:10px"><summary class="small" style="cursor:pointer">सर्व heads तक्ता</summary><div style="overflow:auto;margin-top:6px"><table class="tblv" id="dTbl"></table></div></details></div>';
-  html += '<div class="card c5"><h2>हुशार निरीक्षणे</h2><div class="ins" id="dIns"></div></div>';
-  html += '<div class="card c7"><h2>12 महिन्यांचा कल</h2><div class="dsub">एकूण गुन्हे (मर्ग वगळून)' + (ps ? ' · ' + PSU[ps] : '') + '</div><div class="trend" id="dTrend"></div></div>';
-  html += '<div class="card c5"><h2>प्रकारानुसार</h2><div class="cats" id="dCats"></div></div>';
-  html += '<div class="card c12"><h2>PS नुसार – प्रकारवार</h2><div class="legend"><span><i style="background:var(--s1)"></i>बेला</span><span><i style="background:var(--s2)"></i>बोरी</span><span><i style="background:var(--s3)"></i>एमआयडीसी</span></div><div class="hbars" id="dPsc"></div></div>';
-  html += '</div>';
-  $('dBody').innerHTML = html;
-  // head bars
-  var hs = Object.keys(curS.heads).filter(function (h) { return hval(curS.heads[h], ps) > 0; }).sort(function (a, b) { return hval(curS.heads[b], ps) - hval(curS.heads[a], ps); });
-  var all = hs.slice(); if (P) Object.keys(P.heads).forEach(function (h) { if (all.indexOf(h) < 0 && hval(P.heads[h], ps) > 0) all.push(h); });
-  var top = hs.slice(0, 14), mx = 1;
-  top.forEach(function (h) { mx = Math.max(mx, hval(curS.heads[h], ps), P ? hval(P.heads[h], ps) : 0); });
-  $('dHeads').innerHTML = top.map(function (h) {
-    var v = hval(curS.heads[h], ps), pv = P ? hval(P.heads[h], ps) : null, o = curS.heads[h];
-    var tip = '<b>' + esc(h) + '</b>' + v + ' गुन्हे' + (pv != null ? ' · ' + esc(C.label) + ': ' + fmtN(pv) : '') + (ps ? '' : '<br>बेला ' + o.bela + ' · बोरी ' + o.bori + ' · एमआयडीसी ' + o.midc);
-    return '<div class="hbar" data-tip="' + esc(tip) + '"><span class="nm">' + esc(h) + '</span><span class="tr"><span class="fl" style="width:' + (100 * v / mx) + '%"></span>' + (pv != null ? '<span class="pm" style="left:' + Math.min(99.5, 100 * pv / mx) + '%"></span>' : '') + '</span><span class="vl">' + v + '</span></div>';
-  }).join('') + (hs.length > top.length ? '<div class="small muted">+ आणखी ' + (hs.length - top.length) + ' heads (तक्त्यात)</div>' : '');
-  $('dTbl').innerHTML = '<tr><th>Head</th><th>चालू</th>' + (P ? '<th>' + esc(C.label) + '</th><th>फरक</th>' : '') + '</tr>' + all.map(function (h) {
-    var v = hval(curS.heads[h], ps), pv = P ? hval(P.heads[h], ps) : 0; return '<tr><td>' + esc(h) + '</td><td>' + v + '</td>' + (P ? '<td>' + fmtN(pv) + '</td><td>' + (v - pv > 0 ? '+' : '') + fmtN(v - pv) + '</td>' : '') + '</tr>';
-  }).join('');
-  // categories
-  $('dCats').innerHTML = DCAT.map(function (c) {
-    var f = function (h) { return catOf(h) === c[0]; }, v = sumBy(curS, ps, f), pv = P ? sumBy(P, ps, f) : null;
-    if (!v && !pv) return '';
-    return '<div class="cat"><b>' + v + '</b><span>' + c[0] + '</span><div class="d">' + deltaHtml(v, pv) + '</div></div>';
-  }).join('');
-  // PS × category stacked
-  var cmx = 1, rows = DCAT.map(function (c) { var f = function (h) { return catOf(h) === c[0]; }; var r = { c: c[0], v: ['bela', 'bori', 'midc'].map(function (p) { return sumBy(curS, p, f); }) }; cmx = Math.max(cmx, r.v[0] + r.v[1] + r.v[2]); return r; }).filter(function (r) { return r.v[0] + r.v[1] + r.v[2]; });
-  $('dPsc').innerHTML = rows.map(function (r) {
-    var t = r.v[0] + r.v[1] + r.v[2];
-    return '<div class="hbar" data-tip="' + esc('<b>' + r.c + '</b>बेला ' + r.v[0] + ' · बोरी ' + r.v[1] + ' · एमआयडीसी ' + r.v[2]) + '"><span class="nm">' + r.c + '</span><span class="tr"><span class="stk" style="width:' + (100 * t / cmx) + '%">' +
-      r.v.map(function (x, i) { return x ? '<span style="flex:' + x + ';background:var(--s' + (i + 1) + ')"></span>' : ''; }).join('') + '</span></span><span class="vl">' + t + '</span></div>';
-  }).join('');
-  drawTrend(key, ps);
-  $('dIns').innerHTML = insights(curS, P, C, ps, key, detP, dd, du).map(function (x) { return '<div><i class="' + (x[0] || '') + '">' + x[1] + '</i><span>' + x[2] + '</span></div>'; }).join('') || '<div><i>i</i><span>तुलनेसाठी आणखी महिने जोडा – मग इथे वाढ/घट दिसेल.</span></div>';
-}
-function insights(curS, P, C, ps, key, detP, dd, du) {
-  var out = [], noM = function (h) { return !/^मर्ग/.test(h); };
-  var tot = sumBy(curS, ps, noM);
-  if (P) {
-    var pt = sumBy(P, ps, noM), d = tot - pt;
-    if (Math.abs(d) >= 1) out.push([d > 0 ? 'up' : 'dn', d > 0 ? '▲' : '▼', 'एकूण गुन्हे ' + esc(C.label) + 'पेक्षा <b>' + fmtN(Math.abs(d)) + '</b> ने ' + (d > 0 ? 'वाढले' : 'घटले') + (pt ? ' (' + Math.abs(Math.round(100 * d / pt)) + '%)' : '') + '.']);
-    var ch = []; var hs = {}; Object.keys(curS.heads).concat(Object.keys(P.heads)).forEach(function (h) { hs[h] = 1; });
-    Object.keys(hs).forEach(function (h) { if (!noM(h)) return; ch.push([h, hval(curS.heads[h], ps) - hval(P.heads[h], ps), hval(curS.heads[h], ps)]); });
-    ch.sort(function (a, b) { return b[1] - a[1]; });
-    ch.filter(function (x) { return x[1] >= 2; }).slice(0, 3).forEach(function (x) { out.push(['up', '▲', '<b>' + esc(x[0]) + '</b>: ' + x[2] + ' गुन्हे (+' + fmtN(x[1]) + ')']); });
-    ch.slice().reverse().filter(function (x) { return x[1] <= -2; }).slice(0, 2).forEach(function (x) { out.push(['dn', '▼', '<b>' + esc(x[0]) + '</b>: ' + x[2] + ' गुन्हे (' + fmtN(x[1]) + ')']); });
-  }
-  var ser = Object.keys(curS.heads).filter(function (h) { return SERIOUS.test(h) && !/घरफोडी/.test(h) && hval(curS.heads[h], ps); });
-  if (ser.length) out.push(['up', '!', 'गंभीर: ' + ser.map(function (h) { return esc(h.replace(/ कलम.*$/, '')) + ' ' + hval(curS.heads[h], ps); }).join(', ')]);
-  var prop = 0, propU = 0; for (var h in curS.heads) if (/चोरी|घरफोडी|दरोडा/.test(h)) { var o = curS.heads[h], sh = ps ? hval(o, ps) / (hval(o) || 1) : 1; prop += hval(o, ps); propU += o.u * sh; }
-  if (prop && propU >= 1) out.push(['', '₹', 'मालमत्तेचे ' + prop + ' गुन्हे – त्यापैकी <b>' + Math.round(propU) + '</b> अउघड.']);
-  if (!ps) {
-    var pc = ['bela', 'bori', 'midc'].map(function (p) { return [p, sumBy(curS, p, noM)]; }).sort(function (a, b) { return b[1] - a[1]; });
-    if (pc[0][1]) out.push(['', 'PS', 'सर्वाधिक गुन्हे: <b>' + PSU[pc[0][0]] + '</b> (' + pc[0][1] + ') · ' + PSU[pc[1][0]] + ' ' + pc[1][1] + ' · ' + PSU[pc[2][0]] + ' ' + pc[2][1]]);
-  }
-  // compared with own 6-month average: unusual heads
-  var ks = []; for (var i = 1; i <= 6; i++) { var k = prevKey(key, i); if (DM[k]) ks.push(k); }
-  if (ks.length >= 3) {
-    Object.keys(curS.heads).forEach(function (h) {
-      if (!noM(h)) return; var v = hval(curS.heads[h], ps), av = ks.reduce(function (t, k) { return t + hval(DM[k].sum.heads[h], ps); }, 0) / ks.length;
-      if (v >= 3 && v >= 1.6 * av + 1) out.push(['up', '↗', '<b>' + esc(h) + '</b> नेहमीपेक्षा जास्त: ' + v + ' (सरासरी ' + fmtN(av) + ')']);
-    });
-  }
-  return out.slice(0, 9);
-}
-function drawTrend(key, ps) {
-  var ks = []; for (var i = 11; i >= 0; i--) ks.push(prevKey(key, i));
-  var pts = ks.map(function (k) { return DM[k] ? sumBy(DM[k].sum, ps, function (h) { return !/^मर्ग/.test(h); }) : null; });
-  var have = pts.filter(function (v) { return v != null; });
-  if (have.length < 2) { $('dTrend').innerHTML = '<div class="empty small">कल दाखवण्यासाठी किमान 2 महिने हवेत – "इतिहास जोडा" वापरा.</div>'; return; }
-  var W = 640, H = 220, L = 34, R = 10, T = 12, B = 26, mx = Math.max.apply(null, have), mn = 0;
-  var step = Math.pow(10, Math.floor(Math.log10(mx || 1))), top = Math.ceil(mx / step) * step; if (top / step > 5) step *= 2; top = Math.ceil(mx / step) * step || 1;
-  var x = function (i) { return L + (W - L - R) * i / 11; }, y = function (v) { return T + (H - T - B) * (1 - (v - mn) / (top - mn)); };
-  var g = '';
-  for (var t = 0; t <= top; t += step) g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="var(--grid)" stroke-width="1"/><text x="' + (L - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + t + '</text>';
-  ks.forEach(function (k, i) { if (i % 2 === 0 || i === 11) g += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + keyLabel(k).replace('/20', '/') + '</text>'; });
-  var d = '', seg = false;
-  pts.forEach(function (v, i) { if (v == null) { seg = false; return; } d += (seg ? 'L' : 'M') + x(i) + ' ' + y(v) + ' '; seg = true; });
-  var dots = '', hits = '';
-  pts.forEach(function (v, i) {
-    if (v == null) return;
-    var last = i === 11;
-    dots += '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="' + (last ? 5 : 4) + '" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>';
-    if (last) dots += '<text x="' + x(i) + '" y="' + (y(v) - 10) + '" text-anchor="middle" style="fill:var(--text);font-weight:700;font-size:12px">' + v + '</text>';
-    hits += '<rect x="' + (x(i) - 24) + '" y="' + T + '" width="48" height="' + (H - T - B) + '" fill="transparent" data-tip="' + esc('<b>माहे ' + keyLabel(ks[i]) + '</b>' + v + ' गुन्हे') + '"/>';
-  });
-  $('dTrend').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="12 महिन्यांचा कल">' + g + '<path d="' + d + '" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' + dots + hits + '</svg>';
-}
-['dMonth', 'dCmp', 'dPs'].forEach(function (id) { $(id).addEventListener('change', drawDash); });
-// tooltip for any [data-tip]
-(function () {
-  var tip = document.createElement('div'); tip.className = 'vtip'; document.body.appendChild(tip);
-  document.addEventListener('mousemove', function (e) {
-    var t = e.target.closest && e.target.closest('[data-tip]');
-    if (!t) { tip.style.display = 'none'; return; }
-    tip.innerHTML = t.getAttribute('data-tip'); tip.style.display = 'block';
-    var x = e.clientX + 14, y = e.clientY + 14, w = tip.offsetWidth, h = tip.offsetHeight;
-    if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14;
-    tip.style.left = x + 'px'; tip.style.top = y + 'px';
-  });
-  document.addEventListener('click', function (e) { if (!(e.target.closest && e.target.closest('[data-tip]'))) tip.style.display = 'none'; });
-  document.addEventListener('touchstart', function (e) {
-    var t = e.target.closest && e.target.closest('[data-tip]'); if (!t) { tip.style.display = 'none'; return; }
-    var r = t.getBoundingClientRect(); tip.innerHTML = t.getAttribute('data-tip'); tip.style.display = 'block';
-    tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, r.left)) + 'px'; tip.style.top = Math.max(8, r.top - tip.offsetHeight - 8) + 'px';
-  }, { passive: true });
-})();
-$('histIn').addEventListener('change', function () {
-  var fl = Array.prototype.slice.call(this.files); this.value = '';
-  if (!fl.length) return;
-  busy(true, fl.length + ' फाईल्स वाचत आहे…');
-  Promise.all(fl.map(function (f) { return new Promise(function (res) { var rd = new FileReader(); rd.onload = function () { res({ name: f.name, b64: String(rd.result).split(',')[1] }); }; rd.readAsDataURL(f); }); }))
-    .then(function (files) { return call('api_histImport', files); })
-    .then(function (list) {
-      busy(false);
-      var hist = lsJSON('bps_hist', {}), msg = [];
-      list.forEach(function (m) { hist[m.key] = { month: m.month, sum: rowsSum(m.rows), at: Date.now() }; msg.push(keyLabel(m.key) + ' (' + m.rows.length + ')'); });
-      lsSet('bps_hist', JSON.stringify(hist));
-      $('histInfo').textContent = 'जोडले: ' + msg.join(', ');
-      toast(list.length + ' महिने इतिहासात जोडले ✓'); renderDash();
-    }).catch(fail);
-});
 /* nav icons + sections */
 (function () {
   var I = {
@@ -5822,8 +5535,8 @@ $('histIn').addEventListener('change', function () {
     rules: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
   };
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button[data-v]'), function (b) { if (I[b.dataset.v]) b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[b.dataset.v] + '</svg>'); });
-  var sec = { home: 'काम', reports: 'निकाल', archive: 'साधने' };
-  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 01-12-2026 (6)</div>');
+  var sec = {};
+  document.getElementById('tabs').insertAdjacentHTML('beforeend', '<div class="navh" style="margin-top:auto;text-transform:none;letter-spacing:0;font-weight:500">आवृत्ती: 02-12-2026</div>');
   Object.keys(sec).forEach(function (v) { var b = document.querySelector('#tabs button[data-v="' + v + '"]'); if (b) b.insertAdjacentHTML('beforebegin', '<div class="navh">' + sec[v] + '</div>'); });
 })();
 /* न जतन केलेले काम: वरच्या माहे-चिपवर खूण + बंद करताना इशारा */
@@ -5833,7 +5546,7 @@ setInterval(function () {
   t.textContent = u ? base + ' ● न जतन – जतन करा' : base;
   t.style.cursor = u ? 'pointer' : ''; t.style.color = u ? '#ffc067' : ''; t.style.fontWeight = u ? '700' : '';
 }, 700);
-$('monthTag').addEventListener('click', function () { if (unsaved()) saveMonth(); else { show('home'); setTimeout(function () { var x = $('mpHome'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50); } });
+$('monthTag').addEventListener('click', function () { if (unsaved()) saveMonth(); else { show('files'); setTimeout(function () { var x = $('mpFiles'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50); } });
 window.addEventListener('beforeunload', function (e) { if (unsaved()) { e.preventDefault(); e.returnValue = ''; return ''; } });
 /* सुरुवातीला: शेवटचा जतन केलेला (app मधील) महिना आपोआप उघडतो */
 function autoOpenSaved() {
