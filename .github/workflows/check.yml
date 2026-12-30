@@ -1,0 +1,39 @@
+name: बी-पार्ट तपासणी
+# प्रत्येक बदलावर: head, अहवाल, न वाचलेल्या ओळी आणि JavaScript. चूक असल्यास लाल ✗ दिसते.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: तपासणी
+        run: node tools/check.js
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [m, d]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: screen चाचणी (नमुना माहिती)
+        env:
+          PW_CHANNEL: chrome
+        run: node tests/ui.js ${{ matrix.kind }}

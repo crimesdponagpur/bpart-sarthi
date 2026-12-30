@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#14294d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="बी-पार्ट सारथी">
+<meta name="application-name" content="बी-पार्ट सारथी">
+<title>बी-पार्ट सारथी</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+<?!= include('Styles'); ?>
+</style>
+</head>
+<body>
+<div id="splash"><div class="anim"><svg class="lg-splash" width="150" height="150" viewBox="0 0 140 140" aria-label="बी-पार्ट सारथी">
+  <defs><linearGradient id="bg-lg-splash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f43"/><stop offset="1" stop-color="#e8590c"/></linearGradient></defs>
+  <rect width="140" height="140" rx="32" fill="#14294d"/>
+  <text class="lg-b" x="70" y="98" text-anchor="middle" font-size="84" font-weight="700" fill="url(#bg-lg-splash)" font-family="'Noto Sans Devanagari',sans-serif">ब</text>
+  <rect class="lg-line" x="30" y="106" width="80" height="6" rx="3" fill="#fff" opacity=".9"/>
+  <g class="lg-dotw"><circle class="lg-dot" cx="104" cy="34" r="8" fill="#2bb673"/></g>
+</svg></div><div class="nm">बी-पार्ट सारथी<small>नागपूर उपविभाग</small></div></div>
+<div class="top">
+  <div class="logo" id="hdrLogo" title="बी-पार्ट सारथी"><svg class="lg-hdr" width="34" height="34" viewBox="0 0 140 140" aria-label="बी-पार्ट सारथी">
+  <defs><linearGradient id="bg-lg-hdr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f43"/><stop offset="1" stop-color="#e8590c"/></linearGradient></defs>
+  <rect width="140" height="140" rx="32" fill="#14294d"/>
+  <text class="lg-b" x="70" y="98" text-anchor="middle" font-size="84" font-weight="700" fill="url(#bg-lg-hdr)" font-family="'Noto Sans Devanagari',sans-serif">ब</text>
+  <rect class="lg-line" x="30" y="106" width="80" height="6" rx="3" fill="#fff" opacity=".9"/>
+  <g class="lg-dotw"><circle class="lg-dot" cx="104" cy="34" r="8" fill="#2bb673"/></g>
+</svg></div>
+  <div><h1>बी-पार्ट सारथी</h1><small>नागपूर उपविभाग</small></div>
+  <div class="sp"></div>
+  <button class="topsearch" id="kOpen" title="शोधा (Ctrl+K)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>शोधा</span><kbd>Ctrl K</kbd></button>
+  <div class="month" id="monthTag" title="माहे बदलण्यासाठी क्लिक करा">माहे —</div>
+  <button class="gear" id="gearBtn" title="सेटिंग">⚙</button>
+</div>
+<div class="steps" id="steps">
+  <button data-s="files" id="stp1"><i>1</i><span>फाईल्स<small id="stpT1">फाईल्स टाका</small></span></button><span class="ln" id="ln1"></span>
+  <button data-s="queue" id="stp2"><i>2</i><span>तपासणी<small id="stpT2">चुका तपासा</small></span></button><span class="ln" id="ln2"></span>
+  <button data-s="reports" id="stp3"><i>3</i><span>अहवाल<small id="stpT3">बनवा</small></span></button>
+</div>
+<nav class="tabs" id="tabs">
+  <button data-v="files" class="on">फाईल्स</button>
+  <button data-v="queue">तपासणी <span class="n hide" id="qN"></span><span class="n hide" id="uncN"></span></button>
+  <button data-v="reports">अहवाल</button>
+  <button data-v="rules">सेटिंग</button>
+</nav>
+<main>
+  <!-- ARCHIVE -->
+  <section id="v-archive" class="hide" style="display:none!important">
+    
+    <div class="card">
+      <h2>या महिन्याचे जतन</h2>
+      <p class="muted small" style="margin-top:0">तुम्ही "जतन करा" दाबाल तेव्हाच साठवले जाते. या फोन/Mac च्या app मध्ये साठते (इंटरनेटवर कुठेही जात नाही). ब्राउझरचा data पुसला किंवा app काढली तर हा साठा जातो, म्हणून खाली "संग्रह फाईल" ने एक प्रत Files / iCloud / WhatsApp मध्ये ठेवा.</p>
+      <div id="arcNow"></div>
+    </div>
+    <div class="card">
+      <h2>जतन केलेले महिने <span class="count" id="arcN">0</span></h2>
+      <div class="list" id="arcList"></div>
+      <div class="row" style="margin-top:12px"><button class="btn pri" id="arcExp">संग्रह फाईल जतन / शेअर</button><label class="btn" style="cursor:pointer">फाईलमधून परत आणा<input type="file" id="arcIn" accept=".json,application/json" hidden></label></div>
+      <div class="dl-res" id="arcRes"></div>
+    </div>
+    <div class="card">
+      <h2>Google Drive जोडणी <span class="small" id="drvState" style="font-weight:400"></span></h2>
+      <p class="muted small" style="margin-top:0">जोडले की: चालू महिना app मध्ये राहतो आणि <b>जुने सर्व महिने आपोआप तुमच्या Drive मध्ये</b> ("बी-पार्ट सारथी संग्रह" फोल्डर, महिन्याची एक फाईल) जातात. दुसऱ्या फोन/Mac वर हीच लिंक व चावी टाकली की सर्व महिने दिसतात.</p>
+      <div class="grid2">
+        <div style="grid-column:1/-1"><label>Drive सेवेची लिंक (https://script.google.com/…/exec)</label><input type="text" id="drvUrl" data-notype="1" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+        <div style="grid-column:1/-1"><label>गुप्त चावी</label><input type="text" id="drvKey" data-notype="1" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn pri" id="drvSave">जोडणी तपासा व जतन करा</button><span id="drvBtns"><button class="btn" id="drvSyncAll">आताचे सर्व महिने Drive मध्ये पाठवा</button> <button class="btn danger" id="drvOff">तोडा</button></span></div>
+    </div>
+    <div class="card">
+      <h2>शोध (सर्व जतन केलेल्या महिन्यांत)</h2>
+      <input type="text" id="arcQ" placeholder="उदा. आरोपीचे नाव, गाव, 357, 303 …" style="width:100%">
+      <div id="arcHits" style="margin-top:10px" class="list"></div>
+    </div>
+  </section>
+
+  <!-- QUEUE -->
+  <section id="v-queue" class="hide">
+    <div class="subtabs"><button data-go="queue" class="on">चुका तपासा <span class="n hide" id="stQq"></span></button><button data-go="review">सर्व गुन्हे (head नुसार)</button></div>
+    <div class="card" id="qHead"></div>
+    <div id="qBatch"></div>
+    <div id="qFocus"></div>
+    <div id="qList"></div>
+  </section>
+
+  <!-- FILES -->
+  <section id="v-files">
+    <div class="card">
+      <div class="row" style="align-items:center;gap:10px"><h2 style="margin:0">PS ची B Part फाईल टाका</h2><span id="monthChip" class="badge" style="display:none"></span><span style="flex:1"></span><button class="btn sm restartBtn hide" data-restart="1">↻ नवीन महिना सुरू करा</button></div>
+      <p class="muted small" style="margin:4px 0 12px">प्रत्येक PS च्या खान्यात त्याची .docx फाईल टाका. तिन्ही आल्या की app आपोआप वाचून चुका शोधते. महिना फाईलमधूनच ओळखला जातो.</p>
+      <div id="psFiles"></div>
+      <label class="drop mini" id="drop"><input type="file" id="fileIn" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden><div>📂 तिन्ही फाईल्स एकदम निवडायच्या असतील तर इथे टॅप करा / ओढा</div></label>
+      <div id="autoHint" class="small" style="margin-top:8px"></div>
+      <div class="flist" id="flist"></div>
+    </div>
+    <div id="skipBox"></div>
+    <details class="card tplcard"><summary><b>PS साठी प्रमाणित नमुना (Word)</b> <span class="small muted">– PS ला द्यायचा</span></summary>
+      <p class="small muted" style="margin-top:0">हा नमुना PS ला द्या. त्यातच B Part भरला तर app 100% अचूक वाचेल – रकाने, तक्ते व शीर्षक आधीच ठरलेले (Kruti Dev) आहेत.</p>
+      <div class="row"><label class="small">माहे <input type="text" id="tplMonth" placeholder="11/2026" style="width:100px" data-notype="1"></label></div>
+      <div class="tplg"><button class="btn" data-tpl="bela">⬇ बेला नमुना</button><button class="btn" data-tpl="bori">⬇ बोरी नमुना</button><button class="btn" data-tpl="midc">⬇ एमआयडीसी नमुना</button></div>
+      <div id="tplOut" style="margin-top:8px"></div>
+      <details style="margin-top:6px"><summary class="small" style="cursor:pointer">नमुन्यात PS ला दिलेल्या सूचना</summary><ol class="tplhelp" id="tplHelp"></ol></details>
+    <div id="legacyFiles" style="display:none">
+      <div id="mergeBox" class="hide"><input type="radio" name="pmode" value="merge" checked><input type="radio" name="pmode" value="fresh"></div>
+      <input type="text" id="monthIn" data-notype="1"><button id="procBtn" disabled>वर्गीकरण करा →</button>
+      <div class="gdrive"><input type="text" id="folderIn"><button id="folderBtn">x</button><div id="folderList"></div></div>
+      <div class="card hide" id="logCard"><div id="logList"></div></div>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section id="v-review" class="hide">
+    <div class="subtabs"><button data-go="queue">चुका तपासा <span class="n hide" id="stQr"></span></button><button data-go="review" class="on">सर्व गुन्हे (head नुसार)</button></div>
+    <div class="stats" id="stats"></div>
+    <div class="filters">
+      <button class="chipbtn on" data-f="all">सर्व</button>
+      <button class="chipbtn" data-f="unc">अवर्गीकृत</button>
+      <button class="chipbtn" data-f="warn" id="warnChip">⚠ त्रुटी</button>
+      <button class="chipbtn" data-f="man">बदललेले</button>
+      <select id="psF"><option value="">सर्व PS</option><option value="bela">बेला</option><option value="bori">बोरी</option><option value="midc">एमआयडीसी</option></select>
+      <input type="text" id="qF" placeholder="शोधा: गुन्हा क्र. / कलम / नाव" style="flex:1;min-width:180px" data-notype="1">
+      <button class="btn sm" id="collapseAll">सर्व मिटवा</button>
+    </div>
+    <div class="rv-grid"><aside class="rv-nav" id="rvNav"></aside><div id="groups"></div></div>
+  </section>
+
+  <!-- HBT -->
+  <section id="v-hbt" class="hide">
+    <div class="row" style="margin-bottom:8px"><button class="btn sm ghost" data-go="reports">← अहवाल</button></div>
+    <div class="card small muted" style="margin-bottom:12px">घरफोडी, चोरी, दुखापत गुन्ह्यांचे तपशील इथे भरा/तपासा. चोरीस गेलेला माल रकान्यात नसल्यास हकिगतीतून आपोआप घेतला जातो. हे तपशील HBT यादीत आणि विभाग B Part च्या चोरी/घरफोडी तक्त्यातही वापरले जातात.</div>
+    <div id="hbtBody"></div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section id="v-preview" class="hide">
+    <div class="card">
+      <div class="row">
+        <button class="btn sm ghost" data-go="reports">← अहवाल</button>
+        <b>विभाग B Part – head नुसार</b>
+        <div style="flex:1"></div>
+        <select id="pvFull"><option value="0">हकिगत: संक्षिप्त</option><option value="1">हकिगत: पूर्ण</option></select>
+        <button class="btn sm" id="pvRefresh">पुन्हा तयार करा</button>
+        <button class="btn sm" onclick="window.print()">प्रिंट</button>
+      </div>
+      <div class="muted small" style="margin-top:6px">Word फाईलमध्ये प्रत्येक head वेगळ्या पानावर येईल.</div>
+    </div>
+    <div id="pvBody"></div>
+  </section>
+
+  <!-- REPORTS (अहवाल) -->
+  <section id="v-reports" class="hide">
+    <div class="card bigdl">
+      <div class="small muted" id="divSum">—</div>
+      <h2>विभाग B Part <span class="small muted" style="font-weight:400">(head नुसार)</span></h2>
+      <p class="muted small" style="margin:0 0 14px">तिन्ही PS चे गुन्हे head-wise, प्रत्येक head नवीन पानावर.</p>
+      <button class="btn pri xl" data-gen="division:0">⬇ Word डाउनलोड करा</button>
+      <div class="row"><button class="btn sm" data-gen="division:1">Kruti Dev Word</button><button class="btn sm ghost" data-go="preview">पूर्वावलोकन →</button></div>
+      <div class="dl-res" id="res-division"></div>
+      <p class="small muted" style="margin:14px 0 0">Word download झाल्यावर नवीन महिन्यासाठी फाईल्स पानावर <b>"↻ नवीन महिना सुरू करा"</b> दाबा.</p>
+    </div>
+    <details class="moreBox"><summary>आणखी अहवाल व पर्याय (HBT यादी, इतर अहवाल, कागद)</summary>
+      <div class="row ropts" style="margin-bottom:12px">
+        <b>हकिगत:</b>
+        <select id="dlFull"><option value="0">संक्षिप्त (साचेबद्ध वाक्ये काढून, माहिती तीच)</option><option value="1">पूर्ण (जशी PS ने दिली तशी)</option></select>
+        <b style="margin-left:8px">कागद:</b>
+        <select id="dlPaper"><option value="a4">A4 (आडवा)</option><option value="legal">Legal (आडवा)</option></select>
+      </div>
+      <div class="card rcard">
+        <div class="ricon" style="background:var(--accentSoft);color:var(--accent)">H</div>
+        <h2>HBT, THEFT, HURT यादी</h2>
+        <p class="muted small" style="margin-top:0" id="hbtSum"></p>
+        <div class="row">
+          <button class="btn pri" data-gen="hbt:0">Unicode Word</button>
+          <button class="btn" data-gen="hbt:1">Kruti Dev Word</button>
+          <button class="btn ghost" data-go="hbt">तपशील भरा / तपासा →</button>
+        </div>
+        <div class="dl-res" id="res-hbt"></div>
+      </div>
+    <div class="card rcard" id="yearCard" style="display:none">
+      <div class="ricon" style="background:var(--okSoft);color:var(--ok)">व</div>
+      <h2>वार्षिक (एकत्रित) B Part <span class="small muted" style="font-weight:400">जानेवारीपासून</span></h2>
+      <p class="muted small" style="margin-top:0">app मधील सर्व महिने एकत्र: पहिल्या पानावर head × महिना सारांश, मग प्रत्येक head (PS नुसार – बेला, बोरी, एमआयडीसी). Excel मध्ये सारांश व प्रत्येक head चा वेगळा tab.</p>
+      <div class="row" style="margin-left:52px">
+        <label class="small muted">वर्ष <select id="yrYear"></select></label>
+        <label class="small muted">महिन्यापर्यंत <select id="yrUpto"></select></label>
+      </div>
+      <div id="yrMonths" class="small" style="margin:10px 0 0 52px"></div>
+      <div class="row" style="margin:10px 0 0 52px">
+        <button class="btn pri" data-yr="docx:0">Word (Unicode)</button>
+        <button class="btn" data-yr="docx:1">Word (Kruti Dev)</button>
+        <button class="btn pri" data-yr="xlsx" style="background:linear-gradient(180deg,#1f8a55,#147a4a);border-color:#147a4a">Excel</button>
+        <label class="btn ghost" style="cursor:pointer">जुने महिने जोडा (अंतिम विभाग B Part)<input type="file" id="yrImport" accept=".docx" multiple hidden></label>
+      </div>
+      <div class="dl-res" id="res-year" style="margin-left:52px"></div>
+    </div>
+    <p class="muted small"><span class="gdrive">फाईल्स Drive मध्ये "B-Part App Output" फोल्डरमध्येही जतन होतात. </span>Unicode: Mangal फॉन्ट · Kruti Dev: Kruti Dev 010 (इंग्रजी अक्षरे/क्रमांक Times New Roman).</p>
+    <div class="card">
+      <h2>इतर मासिक अहवाल</h2>
+      <p class="muted small" style="margin-top:0">वर्गीकरण झाल्यावर प्रत्येक अहवाल "पहा" ने app मध्ये दिसतो, आणि Word / PDF (Unicode) मध्ये download होतो. आकडे चुकीचे वाटल्यास वर्गीकरण टॅबमध्ये त्या गुन्ह्याच्या "तपशील" मध्ये उघड / प्रकार बदला.</p>
+      <div class="list" id="ahList"></div>
+      <div class="dl-res" id="res-ahwal"></div>
+    </div>
+    <div class="card">
+      <h2>त्रुटी यादी व PS ला दुरुस्तीसाठी पाठवा <span class="count" id="warnCount">0</span></h2>
+      <div id="warnList" class="list"></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm" id="copyWarn">यादी कॉपी</button></div>
+      <div class="small muted" style="margin-top:12px">PS ला दुरुस्तीसाठी पाठवा (WhatsApp / शेअर):</div>
+      <div class="row" style="margin-top:6px" id="psSend"></div>
+    </div>
+    </details>
+    <div class="card hide" id="ahPrevCard">
+      <div class="row"><b id="ahPrevTitle"></b><div style="flex:1"></div><button class="btn sm" id="ahPrint">प्रिंट / PDF</button><button class="btn sm" id="ahClose">बंद</button></div>
+      <div id="ahPrev" class="ahprev" style="margin-top:10px;overflow:auto"></div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="v-rules" class="hide">
+    
+    <div class="card">
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 06-12-2026</span></h2>
+      <div class="row" style="gap:18px">
+        <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
+        <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>शिकलेले नियम <span class="count" id="ruleN">0</span></h2>
+      <p class="muted small" style="margin-top:0">तुम्ही जतन केलेले नियम मूळ नियमांपेक्षा आधी लागू होतात.</p>
+      <div class="list" id="ruleList"></div>
+    </div>
+    <details class="card" id="moreSet"><summary style="cursor:pointer;font-weight:700">आणखी साधने (क्वचित लागणारी)</summary><div style="margin-top:10px">
+    <div class="card">
+      <h2>अंतिम विभाग B Part वरून शिका</h2>
+      <p class="muted small" style="margin-top:0">तुम्ही हाताने तपासून पाठवलेली <b>अंतिम विभाग B Part</b> (.docx, एक किंवा अनेक महिने) निवडा. app प्रत्येक गुन्ह्याचा तुमचा head आणि app चा head जुळवून पाहील. जिथे फरक आहे ते खाली दिसेल – निवडलेल्यांसाठी नियम शिकला जाईल आणि पुढच्या महिन्यापासून तसाच head लागेल. चालू महिन्याच्या नोंदी उघड्या असतील तर त्यांनाही तो head लागतो.</p>
+      <div class="row"><label class="btn pri" style="cursor:pointer">अंतिम विभाग B Part निवडा<input type="file" id="finalIn" accept=".docx" multiple hidden></label><span class="small muted" id="finalInfo"></span></div>
+      <div id="finalBox" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>Head क्रम</h2>
+      <p class="muted small" style="margin-top:0">विभाग फाईलमध्ये heads याच क्रमाने येतील. <b>head वर बोट दाबून धरा (long press)</b> आणि वर/खाली ओढा. नवीन head खाली जोडता येतो.</p>
+      <div class="row" style="margin-bottom:8px"><input type="text" id="newHead" placeholder="नवीन head नाव" style="flex:1;min-width:200px"><button class="btn" id="addHead">जोडा</button></div>
+      <div class="list" id="headList"></div>
+    </div>
+    <div class="card">
+      <h2>शब्द दुरुस्ती (Unicode)</h2>
+      <p class="muted small" style="margin-top:0">रूपांतरात एखादा शब्द चुकीचा येत असल्यास इथे दुरुस्ती जोडा, उदा. "सदोश" → "सदोष".</p>
+      <div class="row" style="margin-bottom:8px"><input type="text" id="fxFrom" placeholder="चुकीचा" style="flex:1;min-width:120px"><input type="text" id="fxTo" placeholder="बरोबर" style="flex:1;min-width:120px"><button class="btn" id="addFx">जोडा</button></div>
+      <div class="list" id="fxList"></div>
+    </div>
+    <div class="card">
+      <h2>बॅकअप <span class="small muted" id="bkInfo" style="font-weight:400"></span></h2>
+      <p class="muted small" style="margin-top:0">शिकवलेले नियम, head क्रम आणि शब्द दुरुस्त्या एका फाईलमध्ये जतन होतात. iPhone वर "शेअर" मधून Files / iCloud / WhatsApp मध्ये ठेवा. फोन बदलला किंवा नवीन Mac वापरला तर ही फाईल परत आणा.</p>
+      <div class="row"><button class="btn pri" id="bkFile">बॅकअप फाईल जतन / शेअर</button><label class="btn" style="cursor:pointer">फाईलमधून परत आणा<input type="file" id="bkIn" accept=".json,application/json" hidden></label></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm" id="expBtn">मजकूर कॉपी</button><button class="btn sm" id="impBtn">मजकूर पेस्ट करून परत आणा</button></div>
+      <div class="dl-res" id="bkRes"></div>
+      <textarea id="bkTxt" class="hide" style="margin-top:8px;min-height:120px" data-notype="1"></textarea>
+    </div>
+      </div></details>
+  </section>
+</main>
+<div class="kpal" id="kpal"><div class="kbox"><input type="text" id="kq" placeholder="गुन्हा क्र., नाव, कलम, गाव… (उदा. 344, 303, बेला)" data-notype="1" autocomplete="off"><div class="klist" id="klist"></div><div class="small muted khint">↑↓ निवडा · Enter उघडा · Esc बंद</div></div></div>
+<nav class="bnav" id="bnav">
+  <button data-b="files"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 18v-6"/><path d="M9 15l3-3 3 3"/></svg><span>फाईल्स</span></button>
+  <button data-b="queue"><svg viewBox="0 0 24 24"><path d="M9 6h12"/><path d="M9 12h12"/><path d="M9 18h12"/><path d="M3 6l1.5 1.5L7 5"/><path d="M3 12l1.5 1.5L7 11"/><path d="M3 18l1.5 1.5L7 17"/></svg><span>तपासणी</span><i class="bn-n hide" id="bnQ"></i></button>
+  <button data-b="reports"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg><span>अहवाल</span></button>
+  <button data-b="rules"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>सेटिंग</span></button>
+</nav>
+<div class="bsheet" id="bsheet"><div class="bs-box"><div class="bs-grip"></div>
+  <button data-restart="1" class="restartBtn hide" style="color:var(--bad)">↻ नव्याने सुरू करा (PS फाईल्स पुन्हा टाका)</button>
+  <button data-b="review">वर्गीकरण (head नुसार)</button><button data-b="archive">संग्रह (जतन केलेले महिने)</button><button data-b="rules">नियम व सेटिंग</button><button data-b="dash" class="adv">डॅशबोर्ड</button><button data-b="typing" class="adv">टायपिंग</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<div class="overlay" id="ov"><div class="box"><div class="spin"></div><div id="ovTx">काम सुरू आहे…</div></div></div>
+
+<script>
+<?!= include('Engine1'); ?>
+</script>
+<script>
+<?!= include('Engine2'); ?>
+</script>
+<script>
+<?!= include('Engine3'); ?>
+</script>
+<script>
+<?!= include('Engine4'); ?>
+</script>
+<script>
+<?!= include('Engine5'); ?>
+</script>
+<script>
+<?!= include('App1'); ?>
+<?!= include('App2'); ?>
+<?!= include('App3'); ?>
+</script>
+<script>
+/* जोडणी तपासणी: एखादी फाईल अपुरी paste झाली असेल तर ती इथे दिसते */
+(function () {
+  var want = ['Engine1','Engine2','Engine3','Engine4','Engine5','App1','App2','App3'], got = window.__BPS_PARTS || [], miss = want.filter(function (x) { return got.indexOf(x) < 0; });
+  var probe = document.createElement('div'); probe.className = '__bps_styles_ok'; document.body.appendChild(probe);
+  if (getComputedStyle(probe).display !== 'none') miss.unshift('Styles');
+  if (miss.length) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:9999;background:#b42318;color:#fff;padding:14px 18px;font:16px/1.5 sans-serif';
+    d.innerHTML = '<b>App च्या काही फाईल्स अपुऱ्या आहेत:</b> ' + miss.join(', ') + '<br>Apps Script मध्ये या फाईल्स उघडा, त्यातील सर्व मजकूर काढून पुन्हा संपूर्ण paste करा (प्रत्येक फाईलच्या शेवटी "END OF ..." ही ओळ असली पाहिजे), Save करा आणि Deploy → Manage deployments → New version करा.';
+    document.body.appendChild(d);
+    var sp = document.getElementById('splash'); if (sp) sp.style.display = 'none';
+  }
+})();
+</script>
+</body>
+</html>

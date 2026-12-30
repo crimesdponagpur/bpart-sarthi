@@ -1,0 +1,79 @@
+#!/usr/bin/env node
+/* B Part screen चाचणी: खरे ॲप, नमुना माहिती (खरी नाही), फोन (m) आणि संगणक (d). GitHub वर प्रत्येक बदलावर आपोआप.
+   हाताने: npm i --no-save playwright-core && PW_CHANNEL=chrome node tests/ui.js m */
+'use strict';
+const { chromium } = require('playwright-core'), http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..'), desk = process.argv[2] === 'd'; let bad = 0; const ok = (c, t) => { if (!c) bad++; console.log((c ? '✓ ' : '✗ ') + (desk ? 'संगणक: ' : 'फोन: ') + t); };
+const web = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') u = '/index.html'; try { const f = path.join(ROOT, path.normalize(u)), b = fs.readFileSync(f); r.writeHead(200, { 'content-type': { '.js': 'text/javascript', '.html': 'text/html; charset=utf-8' }[path.extname(f)] || 'application/octet-stream' }); r.end(b); } catch (e) { r.writeHead(404); r.end(); } });
+// 2025: ऑक्टो, नोव्हें; 2026: ऑग ते नोव्हें. बोरी क्र. 17 मुद्दाम सोडलेला, बेला क्र. 5 मुद्दाम दोनदा
+async function seed() {
+  const HA = S.heads.map(x => x.name || x), HH = ['चोरी', 'दुखापत', 'निष्काळजी', 'फसवणूक', 'घरफोडी', 'विनयभंग', '279|125', 'दंगा'].map(z => HA.find(h => new RegExp(z).test(h)) || HA[3]), K = ['303(2)', '115(2), 352', '106(1), 281', '318(4)', '331(4), 305', '74, 75', '281, 125(अ)', '189(2), 191(2)'], P2 = n => ('0' + n).slice(-2);
+  for (const [y, ms] of [['2025', [10, 11]], ['2026', [8, 9, 10, 11]]]) {
+    const at = { bela: 1, bori: 1, midc: 1 };
+    for (const mo of ms) {
+      const rs = []; Object.keys(at).forEach((ps, i) => {
+        for (let k = 0; k < 9 + ((mo * 7 + i * 5 + +y) % 9); k++) { if (y === '2026' && ps === 'bori' && at[ps] === 17) at[ps]++; const no = at[ps]++, h = (k * 3 + i + mo) % 8, d = P2((k * 2) % 28 + 1) + '/' + P2(mo) + '/' + y; rs.push({ id: y + ps + mo + '_' + k, ps, table: '1', head: HH[h], no: String(no), u: { sr: String(k + 1), crime: no + '/' + y + ' कलम ' + K[h] + ' बीएनएस', place: 'नमुना चौक', occ: d + ' चे 10.30 वा.', filed: d + ' चे 14.20 वा.', party: 'नमुना फिर्यादी वय 35 वर्षे', arrest: k % 2 ? 'नाही' : 'अटक 1', stolen: 'निरंक', recovered: 'निरंक', invest: 'नमुना अधिकारी', details: 'नमुना हकिकत.' } }); }
+        rs.push({ id: 'M' + y + ps + mo, ps, table: 'M', head: 'मर्ग', no: String(mo), u: { sr: '1', crime: mo + '/' + y + ' कलम 194 बीएनएसएस', place: 'नमुना', occ: '05/' + P2(mo) + '/' + y, filed: '05/' + P2(mo) + '/' + y, party: 'नमुना', deceased: 'नमुना वय 40', cause: 'आजारपण' } });
+      });
+      if (y === '2026' && mo === 11) rs.push(Object.assign({}, rs[2], { id: 'dup', no: '5', u: Object.assign({}, rs[2].u, { crime: '5/2026 कलम 303(2) बीएनएस' }) }));
+      await ARC.put({ key: y + '-' + P2(mo), month: P2(mo) + '/' + y, savedAt: Date.now(), files: [], records: rs });
+    }
+  }
+  await CLOG.idle();
+}
+(async () => {
+  await new Promise(k => web.listen(0, k)); const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
+  const c = await b.newContext(Object.assign({ serviceWorkers: 'block' }, desk ? { viewport: { width: 1366, height: 800 } } : { viewport: { width: 400, height: 860 }, isMobile: true, hasTouch: true }, process.env.SHOT ? { deviceScaleFactor: 2, colorScheme: process.env.DARK ? 'dark' : 'light' } : {})); await c.route(u => u.hostname !== 'localhost', r => r.abort());
+  const q = await c.newPage(), errs = [], T = x => q.waitForTimeout(x || 400); q.on('pageerror', e => errs.push(e.message)); q.on('dialog', d => d.accept());
+  const ready = () => q.waitForFunction(() => typeof S !== 'undefined' && S.heads && S.heads.length); await q.goto('http://localhost:' + web.address().port + '/'); await ready(); await q.evaluate(seed); await q.reload(); await ready(); await T(2000);
+  const log = () => q.evaluate(async () => { await CLOG.idle(); return (await CLOG.all()).map(x => ({ n: x.n, op: x.op, nm: x.nm, back: x.back, un: x.un, c: x.c })); });
+  for (const v of ['home', 'files', 'queue', 'review', 'ncrb', 'yearly', 'atro', 'marg', 'acci', 'reports', 'women', 'more', 'rules', 'fix', 'cmp', 'log']) { await q.evaluate(v => show(v), v); await T(450); const w = await q.evaluate(v => [document.documentElement.scrollWidth, innerWidth, document.getElementById('v-' + v).textContent.trim().length], v); ok(w[0] <= w[1] + 1 && w[2] > 20, v + ' पान'); }
+  await q.evaluate(() => autoSaveNow()); await T(300); ok((await log()).every(x => x.op === 'n'), 'काहीही न बदलता बदलांची नोंद होत नाही');
+  // मुख्यपान
+  await q.evaluate(() => show('home')); await T(900); const raw = await q.evaluate(async () => (await ARC.all()).filter(m => m.key.slice(0, 4) === '2026').reduce((a, m) => a + m.records.filter(r => r.table !== 'M').length, 0)); ok(await q.evaluate(() => HOME.t.a) === raw, 'सन 2026 एकूण गुन्हे ' + raw + ' (मर्ग सोडून)'); ok(await q.evaluate(() => /आज काय करायचं/.test($('hmP').textContent)), 'आज काय करायचं');
+  // स्क्रोल करताना मजकूर हलू नये (फोनच्या वरच्या कडेची जागा धरून)
+  if (!desk) await (await c.newCDPSession(q)).send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 47, bottom: 34 } }).catch(() => {});
+  for (const v of ['home', 'yearly', 'marg']) {
+    await q.evaluate(v => show(v), v); await T(1200); const j = await q.evaluate(async v => {
+      const e = [...document.querySelectorAll('#v-' + v + ' .card, #v-' + v + ' .rc')].filter(x => x.offsetParent && x.getBoundingClientRect().top > 300).pop(); if (!e) return ['काहीच नाही']; const o = [], fr = () => new Promise(requestAnimationFrame); let p = e.getBoundingClientRect().top + scrollY; const m = Math.min(260, document.documentElement.scrollHeight - innerHeight);
+      for (const y of [...Array(53).keys()].map(i => i * 5).concat([...Array(53).keys()].map(i => 260 - i * 5))) { if (y > m) continue; scrollTo(0, y); await fr(); await fr(); const n = e.getBoundingClientRect().top + scrollY; if (Math.abs(n - p) > 1) o.push(y + ':' + Math.round(n - p)); p = n; } return o;
+    }, v); ok(!j.length, v + ' स्क्रोल करताना हलत नाही ' + j.slice(0, 4).join(' '));
+  }
+  await q.evaluate(() => { show('home'); scrollTo(0, 500); show('yearly'); }); await T(900); ok(await q.evaluate(() => scrollY) === 0, 'नवीन पान वरून उघडते');
+  // चुका
+  await q.evaluate(() => FIX.open('')); await T(700); const f = await q.evaluate(() => $('fxB').textContent); ok(/गुन्हा क्र\. 17 B Part मध्ये नाहीत/.test(f), 'सुटलेला क्रमांक सापडतो'); ok(/हाच क्रमांक 2 नोंदींना/.test(f), 'दुहेरी क्रमांक सापडतो');
+  await q.click('#fxB [data-fxw=bori]'); await T(200); ok(await q.evaluate(() => /पो\.स्टे\. बोरी|पो\.स्टे\. /.test($('fxT').value) && /17/.test($('fxT').value)), 'WhatsApp संदेश');
+  await q.click('#fxB [data-fxo]'); await T(500); ok(await q.evaluate(() => $('edp').classList.contains('on')), 'यादीतून गुन्हा उघडतो'); await q.goBack(); await T(600); ok(await q.evaluate(() => !$('edp').classList.contains('on') && S.cur === 'fix'), 'back ने गुन्हा बंद, यादी तशीच');
+  // तुलना
+  await q.evaluate(() => show('cmp')); await T(700); const m = await q.evaluate(async () => { const n = async k => (await ARC.get(k)).records.filter(r => r.table !== 'M').length; return { t: document.querySelector('.cpk .card').textContent, a: await n('2026-11'), b: await n('2026-10'), c: await n('2025-11') }; }); ok(m.t.includes(String(m.a)) && m.t.includes('ऑक्टोबर ' + m.b) && m.t.includes('2025 ' + m.c), 'तुलना: ' + m.a + ' / ' + m.b + ' / ' + m.c);
+  // MCR शी तपासणी: महिना आणि वर्ष. मुद्दाम फरक: बोरी क्र. 3 MCR मध्ये नाही, बेला क्र. 900 फक्त MCR मध्ये, एका गुन्ह्याचा हेड वेगळा, एकाचा महिना वेगळा
+  await q.evaluate(async () => {
+    const X = {}, all = (await ARC.all()).filter(m => m.key.slice(0, 4) === '2026');
+    const E = (f, h, s) => ({ st: 'P', f, s, why: '', io: '', cs: '', det: 'N', ac: 0, h, h1: '', h2: '', h3: '', ar: '', nt: '', po: '' });
+    const T = Object.keys(MCRX.HM.IPC).map(k => ['IPC ' + k + (MCRX.heads('IPC ' + k + ' X', '', 0, '').includes('चोरी') ? ' Theft' : ' Other'), k]), of = H => { for (const [h] of T) if (MCRX.heads(h, '', 0, '').includes(H)) return h; return ''; };
+    all.forEach(m => m.records.forEach(r => { if (r.table === 'M' || r.id === 'dup') return; const d = r.u.filed.match(/(\d\d)\/(\d\d)\/(\d{4})/); X[r.ps + '|26|' + r.no] = E(d[3] + '-' + d[2] + '-' + d[1], of(r.head), r.u.crime.replace(/^\S+ कलम /, '')); }));
+    const nov = all.find(m => m.key === '2026-11').records.filter(r => r.table !== 'M' && r.id !== 'dup'), k = (ps, i) => ps + '|26|' + nov.filter(r => r.ps === ps)[i].no;
+    delete X[k('bori', 1)]; X['bela|26|900'] = E('2026-11-20', of('चोरी'), '303(2)'); X[k('midc', 0)].h = X[k('midc', 0)].h === of('चोरी') ? of(nov.find(r => r.head !== 'चोरी' && of(r.head)).head) : of('चोरी'); X[k('bela', 2)].f = '2026-10-30';
+    localStorage.setItem('bps_nip', JSON.stringify({ e: {}, m: { MCR: { n: 'x', at: 1 } }, x: MCRX.pack(X, Date.now(), 0, 0) }));
+  });
+  await q.reload(); await ready(); await T(1500); await q.evaluate(() => show('mcr')); await T(1200);
+  const mc = await q.evaluate(() => {
+    const bad = [], inv = (n, z) => Object.keys(z.h).forEach(H => { const b = z.w.filter(w => w.bh === H).length, m = z.w.filter(w => w.mh === H).length; if (z.h[H][0] - z.h[H][1] !== b - m) bad.push(n + ' ' + H); });
+    const y = NIP.cmpW('', '2026'), S0 = [0, 0]; inv('वर्ष', y); ['08', '09', '10', '11'].forEach(m => { const z = NIP.cmpW('2026-' + m), P = [0, 0]; inv(m, z); ['bela', 'bori', 'midc'].forEach(p => { const e = NIP.cmpW('2026-' + m, '', p); inv(m + p, e); P[0] += e.tot[0]; P[1] += e.tot[1]; }); if (P + '' !== z.tot + '') bad.push(m + ' पो.स्टे. बेरीज'); S0[0] += z.tot[0]; S0[1] += z.tot[1]; }); if (S0 + '' !== y.tot + '') bad.push('महिन्यांची बेरीज');
+    const z = NIP.cmpW('2026-11'), c = t => z.w.filter(w => w.t === t).length; return { bad, c: ['bp', 'mc', 'mv', 'du', 'hd'].map(c) + '', w: document.documentElement.scrollWidth <= innerWidth + 1 };
+  });
+  ok(!mc.bad.length, 'MCR तपासणी: प्रत्येक फरकाचे कारण आहे, महिने आणि पो.स्टे. ची बेरीज जुळते ' + mc.bad.join(', ')); ok(mc.c === '1,1,1,1,1', 'MCR तपासणी: मुद्दाम केलेले पाचही फरक सापडतात ' + mc.c); ok(mc.w, 'MCR तपासणी रुंदीत बसते');
+  await q.click('#mcrCmp [data-mcm=""]'); await T(200); await q.click('#mcrCmp [data-mcg="2026-10"]'); await T(200); ok(await q.evaluate(() => $('mcSel').value === '2026-10'), 'वर्षातून महिना उघडतो');
+  await q.click('#mcrCmp [data-mch]'); await q.click('#mcrCmp .mcx:not([hidden]) [data-mco]'); await T(600); ok(await q.evaluate(() => $('edp').classList.contains('on')), 'हेडमधील फरकातून गुन्हा उघडतो'); await q.goBack(); await T(600);
+  if (process.env.SHOT) { for (const [n, k] of [['mo', '2026-11'], ['yr', '']]) { await q.evaluate(k => { NIP.cmpW(k, '2026'); document.activeElement.blur(); scrollTo(0, 0); }, k); if (k) await q.evaluate(() => document.querySelector('#mcrCmp [data-mch]').click()); await T(300); await q.screenshot({ path: process.env.SHOT + (desk ? 'd_' : 'm_') + n + '.png', fullPage: true }); } }
+  // बदल, नोंद, परत
+  const get = () => q.evaluate(async () => { const r = Object.assign({}, (await ARC.get('2026-09')).records[3]); delete r.edAt; return JSON.stringify(Object.keys(r).sort().map(k => [k, r[k]])); });
+  await q.evaluate(async () => { const m = await EDIT.month('2026-09'); await EDIT.store(m, m.records); }); const r0 = await get();
+  await q.evaluate(async () => { const m = await EDIT.month('2026-09'), r = m.records[3]; r.u.place = 'नवीन ठिकाण'; r.head = 'चोरी' === r.head ? S.heads[5].name || S.heads[5] : 'चोरी'; await EDIT.store(m, m.records); }); let l = await log(), e = l[l.length - 1]; ok(e.op === 'e' && e.nm.includes('घटनास्थळ') && e.nm.includes('हेड'), 'बदल नोंदला');
+  await q.evaluate(() => show('log')); await T(500); await q.click('#clB [data-clu]'); await T(1000); ok(await get() === r0, 'परत फिरवल्यावर तंतोतंत आधीसारखा'); l = await log(); ok(l.some(x => x.un) && l[l.length - 1].back === 1, 'परत फिरवल्याचीही नोंद');
+  await q.evaluate(async () => { for (const t of ['एक', 'दोन']) { const m = await EDIT.month('2026-09'); m.records[5].u.place = t; await EDIT.store(m, m.records); } }); l = await log(); ok(await q.evaluate(n => CLOG.undo(n).then(() => false, x => /पुन्हा बदल/.test(x.message)), l[l.length - 2].n), 'नंतरच्या बदलावर जुने लिहित नाही');
+  const n0 = await q.evaluate(async () => { const m = await EDIT.month('2026-08'), n = m.records.length; m.records.splice(2, 1); await EDIT.store(m, m.records); return n; }); l = await log(); await q.evaluate(n => CLOG.undo(n), l[l.length - 1].n); ok(await q.evaluate(async () => (await ARC.get('2026-08')).records.length) === n0, 'काढलेली नोंद परत येते');
+  // अडचण नोंदलेली असतानाही सेटिंग उघडते
+  await q.evaluate(() => { errLog(new Error('test')); show('rules'); }); await T(300); ok(await q.evaluate(() => /test/.test($('errTx').textContent)), 'सेटिंगमध्ये शेवटची अडचण दिसते');
+  ok(!errs.length, 'पानात चूक नाही ' + errs.slice(0, 3).join(' | ')); await b.close(); web.close(); console.log(bad ? '\n✗ ' + bad + ' चाचण्या चुकल्या' : '\n✓ सर्व screen चाचण्या बरोबर'); process.exit(bad ? 1 : 0);
+})().catch(e => { console.error('✗ ' + (e.stack || e).slice(0, 800)); process.exit(1); });
