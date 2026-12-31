@@ -37,3 +37,8 @@ jobs:
         env:
           PW_CHANNEL: chrome
         run: node tests/ui.js ${{ matrix.kind }}
+      - name: जतन चाचणी (फाईल टाकणे, नवीन नोंद, दुरुस्ती, बॅकअप)
+        if: always()
+        env:
+          PW_CHANNEL: chrome
+        run: node tests/save.js ${{ matrix.kind }}
