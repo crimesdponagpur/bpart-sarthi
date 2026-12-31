@@ -1280,7 +1280,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <button class="zst" style="border:0" data-go="log"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/><path d="M12 8v4.500l3 1.800"/></svg></span><span class="x"><b>बदलांची नोंद</b><small>केव्हा काय बदलले ते पाहा, चुकलेला बदल परत फिरवा</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 31-12-2026.3</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 31-12-2026.4</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -4113,7 +4113,7 @@ var CHECKS = (function () {
     var fd = pdate(u.filed), od = pdate(u.occ);
     if (fd && ctx.month) {
       var mm = String(ctx.month).match(/(\d{1,2})\s*[\/\-]\s*(\d{4})/);
-      if (mm && (fd.m !== +mm[1] || fd.y !== +mm[2])) out.push({ lv: 'mid', k: 'month', t: 'दाखल तारीख ' + fd.d + '/' + fd.m + '/' + fd.y + ' या महिन्याची नाही' });
+      if (mm && (fd.m !== +mm[1] || fd.y !== +mm[2])) out.push({ lv: 'mid', k: 'month', t: 'दाखल तारीख ' + ((TEXT.digits(u.filed).match(/\d{1,2}\s*[\/.\-]\s*\d{1,2}\s*[\/.\-]\s*\d{5,}/) || [''])[0].replace(/\s/g, '') || fd.d + '/' + fd.m + '/' + fd.y) + ' या महिन्याची नाही' });      // "09/11/21026" तसेच दाखवा
     }
     if (fd && od && od.k > fd.k) out.push({ lv: 'mid', k: 'order', t: 'घटनेची तारीख दाखल तारखेनंतरची आहे' });
     // duplicate
@@ -6436,6 +6436,8 @@ var PSM = (function () {
   function auto(r) {
     var o = [], a = r.u0 && r.u0.crime, b = r.u && r.u.crime;
     if (r.ed && r.ed.crime !== undefined && a && sec(a).replace(/\s/g, '') !== sec(b).replace(/\s/g, '')) o.push('फाईलमध्ये "' + sec(a) + '" लिहिले आहे, "' + sec(b) + '" हवे');
+    var y3 = TEXT.digits(r.crime ? KD.convert(String(r.crime)) : '').match(/^\D{0,30}\d+\s*\/\s*(\d{3})(?!\d)/), y4 = String(b || '').match(/^\d[\d,+]*\/(\d{4})/);      // "1044/226"
+    if (y3 && y4 && y3[1] !== y4[1]) o.push('फाईलमध्ये वर्ष "' + y3[1] + '" लिहिले आहे, ' + y4[1] + ' हवे');
     if (r.no0) o.push('फाईलमध्ये क्र. ' + r.no0 + ' लिहिला आहे, ' + r.no + ' हवा');
     issuesOf(r).forEach(function (i) { if (OWN[i.k] || o.indexOf(i.t) >= 0) return; o.push(i.k === 'miss' ? 'दुरुस्त फाईलमध्ये ही नोंद नाही; काढली का ते कळवा' : i.t); });
     return o;
