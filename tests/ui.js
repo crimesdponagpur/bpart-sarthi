@@ -40,6 +40,8 @@ async function seed() {
   }); await T(500);
   await q.click('[data-pmo=bela]'); await T(200); const pt = () => q.evaluate(() => document.querySelector('.pmt').value), p1 = await pt();
   ok(/बेला/.test(p1) && /क्र\. 703 /.test(p1) && /"कलम 285 मोवाका" लिहिले आहे/.test(p1) && /702\/2026[^\n]*\n   - घटनास्थळ नाही/.test(p1) && !/801|704\/2026/.test(p1), 'WhatsApp: चुका, सुटलेला क्रमांक, फक्त त्याच पो.स्टे. चे');
+  await q.evaluate(() => { show('files'); PSM.open('bela'); }); await T(500); ok(await q.evaluate(() => { const h = document.querySelector('.pmc h2').getBoundingClientRect(), e = document.elementFromPoint(h.left + 20, h.top + h.height / 2); return h.top >= 0 && !!e.closest('.pmc'); }), 'WhatsApp: फाईल पानावरून उघडल्यावर शीर्षक दिसते');
+  await q.evaluate(() => show('review')); await T(300);
   await q.click('[data-pmx=w702]'); await T(200); ok(!/702\/2026/.test(await pt()), 'WhatsApp: खूण काढली की मुद्दा जातो');
   await q.evaluate(() => { document.querySelectorAll('#groups header[data-op="0"]').forEach(x => x.click()); document.querySelector('[data-pmone=w704]').click(); }); await q.fill('.pm1 textarea', 'आरोपीचे वय लिहा'); await q.click('[data-pmadd=w704]'); await T(200); ok(/704\/2026[^\n]*\n   - आरोपीचे वय लिहा/.test(await pt()), 'WhatsApp: स्वतः लिहिलेली चूक यादीत येते');
   await q.click('[data-pms=bela]'); await T(200); ok(await q.evaluate(() => /^https:\/\/wa\.me\/919000000000\?text=नमस्कार, पो\.स्टे\. बेला/.test(window._wa)), 'WhatsApp: बरोबर नंबर व संदेश');
