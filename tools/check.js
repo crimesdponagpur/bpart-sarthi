@@ -69,6 +69,7 @@ const file = (ps, name, a, m) => ({ name, ps, b64: docx(['पोलीस स्
   ['month', 'count', 'text', 'hbt', 'allHeads'].forEach(k => eq(g[k], G[k], k + ' बदलले'));
   if (old) return;
 
+  eq(['285 मोवाका', '285 मपोका', '285 भा.न्या.सं.', '142 मपोका', '185 मोवाका'].map(q => w.ENG.classify({ table: 'A', crimeText: w.TEXT.u2k('1/2026 कलम ' + q), extraText: '' }).head), ['कलम 285 बीएनएस', 'कलम 285 बीएनएस', 'कलम 285 बीएनएस', 'महाराष्ट्र पोलीस अधिनियम 1951', 'मोटार वाहन कायदा 1988'], 'कलम 285 कोणत्याही कायद्यासोबत लिहिले तरी बीएनएस');
   /* 4. न वाचलेली ओळ लपत नाही */
   const good = rows('bela', 1).slice(0, 3), row = (i, v) => { const x = good[0].slice(); x[1] = v; x[10] = 'लहान मजकूर'; x[0] = String(i); return x; };
   const sk = async (a, hd) => (await call('api_process', [{ name: 'बेला', ps: 'bela', b64: docx(['बेला माहे 11/2026'], [{ title: 'भाग 1', rows: (hd === false ? [] : [H]).concat(a) }]) }])).files[0];
