@@ -84,6 +84,11 @@ const file = (ps, name, a, m) => ({ name, ps, b64: docx(['पोलीस स्
   const rec = (ps, o) => Object.assign({ ps, head: 'चोरी', no: '1' }, o), all = ['bela', 'bori', 'midc'].map(p => rec(p)), pre = o => w.CHECKS.precheck(Object.assign({ recs: all, skipped: [], gaps: [], cont: [], dupList: [], look: 0 }, o)).map(x => x.k + ':' + x.lv);
   eq(pre({}), [], 'सर्व ठीक असेल तर विचारायचे नाही');
   eq(pre({ recs: all.slice(0, 1) }), ['ps:hi', 'ps:hi'], 'PS ची फाईल नाही');
+  const nums = a => w.CHECKS.batch(a.map((n, i) => ({ id: 'n' + i, ps: 'bori', table: 'A', no: String(n), crime: n + '/2026', u: { crime: n + '/2026', details: '' } }))), sq = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  eq(nums(sq.concat(12)).gaps.map(g => g.missing.join()), ['11'], 'सुटलेला क्रमांक');
+  eq(nums(sq.concat([99, 100, 101, 102])).odd.length, 0, 'खरी मोठी तूट: चुकीचा क्रमांक म्हणायचे नाही');
+  eq(w.TEXT.normCrime('1044/226 कलम 281 बीएनएस', 2026).split('\n')[0], '1044/2026 कलम 281 बीएनएस', 'वर्षाचा अंक सुटला');
+  eq(w.TEXT.normCrime('नमुनागाव\nअप.क्र.1076/2026 कलम 303(2)\nबीएनएस', 2026).split('\n')[0], '1076/2026 कलम 303(2) बीएनएस', 'पहिल्या ओळीत पो.स्टे. चे नाव');
   eq(pre({ skipped: [{ ps: 'bela', table: 1, row: 4 }, { ps: '', table: 1, row: 5 }], gaps: [{ ps: 'bori', missing: [4] }], look: 3 }), ['skip:hi', 'skip:hi', 'gap:mid', 'look:mid'], 'न वाचलेली ओळ, सुटलेले क्रमांक, चुका');
   eq(pre({ recs: all.concat([rec('bela', { head: '', missing: true })]) }), ['unc:hi', 'gone:mid'], 'head नाही / नवीन फाईलमध्ये नाही');
 
