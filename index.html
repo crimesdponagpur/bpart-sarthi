@@ -915,6 +915,11 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
 .cpt{width:100%;border-collapse:collapse;font-size:15.5px}.cpt th{font-size:14px;color:var(--muted);text-align:right;padding:8px 6px;font-weight:600}.cpt td{border-top:1px solid var(--line);padding:9px 6px;text-align:right;font-variant-numeric:tabular-nums}.cpt th:first-child,.cpt td:first-child{text-align:left;padding-left:0}.cpt td:first-child{font-weight:600}
 .clr{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:11px 0}.clr:first-of-type{border:0}.clr .x{flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere}.clr .x b{font-size:16.5px}.clr .x small{color:var(--muted);font-size:14px;margin-left:8px}.clr .x div{font-size:15px}.clr del{color:var(--muted)}
 @media (max-width:1023px){.cpg .o{font-size:0}.cpg span{font-size:12px}}
+/* पो.स्टे. रायटरला WhatsApp */
+.pmc{scroll-margin-top:calc(84px + env(safe-area-inset-top))}.pmb{display:grid;gap:14px;padding:4px 0 12px}.pmh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}.pmi{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:11px 2px;cursor:pointer;min-height:48px}.pmi input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#4534e6}.pmi span{min-width:0;overflow-wrap:anywhere;line-height:1.4}.pmi b{font-size:16px}.pmi small{display:block;font-size:14.5px;color:var(--bad)}
+.pmn{display:block;margin:2px 0 10px}.pmn span{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}.pmn input{width:100%;max-width:260px}.pmr textarea{margin-top:0}.pmr .fxc{margin-bottom:8px}
+.pm1{margin-top:10px;border:1px solid var(--line);background:var(--brandSoft);border-radius:14px;padding:12px 14px}.pm1 ul{margin:6px 0 8px;padding-left:20px;font-size:15px;color:var(--bad)}.pm1 textarea{width:100%;margin:4px 0 10px}
+@media (min-width:1024px){.pmb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.pmr textarea{min-height:310px}.pml{max-height:540px;overflow:auto;padding-right:8px}}
 /* v11: MCR शी तपासणी, महिना आणि वर्ष */
 .mcp{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}.mcp select{width:auto;min-width:170px;min-height:46px;font-weight:600}.mca{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-top:12px}
 .mct th{white-space:nowrap}.mok{color:var(--ok)}.mno{color:var(--warn)}.mck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.mck .card{margin:0;padding:12px 16px}.mck small{display:block;font-size:14px;color:var(--muted);line-height:1.35}.mck em{display:block;font-style:normal;font-size:34px;font-weight:800;line-height:1.1}
@@ -1003,6 +1008,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
     <div class="subtabs"><button data-go="queue" class="on">चुका तपासा <span class="n hide" id="stQq"></span></button><button data-go="review">सर्व गुन्हे</button><button data-go="ncrb">NCRB माहिती <span class="n hide" data-ncn></span></button></div>
     <div class="card" id="qHead"></div>
     <div id="qBatch"></div>
+    <div id="pmQ"></div>
     <div id="qFocus"></div>
     <div id="qList"></div>
   </section>
@@ -1053,6 +1059,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <input type="text" id="qF" placeholder="शोधा: गुन्हा क्र. / कलम / नाव" style="flex:1;min-width:180px">
       <button class="btn sm" id="collapseAll">हेड मिटवा</button>
     </div>
+    <div id="pmR"></div>
     <div class="rv-grid"><aside class="rv-nav" id="rvNav"></aside><div id="groups"></div></div>
   </section>
 
@@ -1273,7 +1280,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <button class="zst" style="border:0" data-go="log"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/><path d="M12 8v4.500l3 1.800"/></svg></span><span class="x"><b>बदलांची नोंद</b><small>केव्हा काय बदलले ते पाहा, चुकलेला बदल परत फिरवा</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 31-12-2026.1</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 31-12-2026.2</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -4871,7 +4878,7 @@ document.addEventListener('click', function (e) { var b = e.target.closest('[dat
 function fail(e) { busy(false); errLog(e); toast(errText(e), true); }
 function secLabel(s) { var p = String(s).split(':'); if (p.length < 2) return p[0]; var sub = p[1] === 'A' ? 'अ' : p[1] === 'B' ? 'ब' : p[1]; return p[0] + '(' + sub + ')'; }
 function copyText(t) {
-  try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t); return true; } } catch (e) {}
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).catch(function () {}); return true; } } catch (e) {}
   var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok;
 }
 function warnsOf(r) { try { return ckGet(CK.w, r, 0, 0, 0, function () { return TEXT.validate(r); }); } catch (e) { return []; } }
@@ -5092,7 +5099,7 @@ function mergeRecords(newRecs, touched) {
     if (!o.manual && !keepH) { o.head = n.head; o.rule = n.rule; o.auto = n.auto; }
     o.secs = n.secs; o.acts = n.acts;
     if (o.nc && diff.indexOf('party') >= 0 && (c0 === null || c0 !== cnt(o))) { delete o.nc.an; delete o.nc.vn; }   // आरोपी/पीडित यादी बदलली – संख्या पुन्हा मोजा
-    o.chg = chg; o.ok = false; delete o.missing; tot.changed++; x.changed++;
+    o.chg = chg; o.ok = false; delete o.missing; delete o.psn; tot.changed++; x.changed++;
   });
   S.records.forEach(function (r) {
     if (touched[r.ps] && !seen[r.id] && !r.isNew) { if (!r.missing) { r.missing = true; r.ok = false; } tot.missing++; st[r.ps] = st[r.ps] || { added: 0, changed: 0, same: 0, missing: 0 }; st[r.ps].missing++; }
@@ -5239,7 +5246,7 @@ function itemHtml(r, opt) {
     '<div class="crime">' + esc(first).replace(/(कलम\s*)([^\n]*)/, function (m0, a, b) { return a + b.replace(/(\d{1,3}(?:\([^)]{1,5}\))*)/g, '<span class="mark-sec">$1</span>'); }) + '</div>' + whyHtml(r) + (opt && opt.noWarn ? '' : afHtml(r)) + '<div class="place">' + esc(r.u.place.replace(/\n/g, ' ')) + '</div>' +
     (ws.length && !(opt && opt.noWarn) ? '<div class="warns">' + ws.map(function (w) { return '<div>⚠ ' + esc(w) + '</div>'; }).join('') + '</div>' : '') +
     '<div class="ctl"><select aria-label="हेड" data-head="' + esc(r.id) + '">' + headOptions(r.head) + '</select><button class="btn sm" data-det="' + esc(r.id) + '">तपशील</button>' +
-    (r.manual ? '<button class="btn sm" data-rule="' + esc(r.id) + '">नियम बनवा</button>' : '') + '</div>';
+    (r.manual ? '<button class="btn sm" data-rule="' + esc(r.id) + '">नियम बनवा</button>' : '') + PSM.btn(r) + '</div>' + PSM.oneHtml(r);
   h += '<div class="det' + (S.open[r.id] ? ' open' : '') + '"><dl>' +
     [['अप.क्र. व कलम', r.u.crime], ['घटनास्थळ', r.u.place], ['घटना ता.वेळ', r.u.occ], ['दाखल ता.वेळ', r.u.filed], [r.table === 'M' ? 'फिर्यादी' : 'फिर्यादी / आरोपी', r.u.party], r.table === 'M' ? ['मृतक', r.u.deceased] : ['अटक', r.u.arrest],
      ['चोरीस गेलेला माल', r.u.stolen], ['तपास अधिकारी', r.u.invest], [r.table === 'M' ? 'मरणाचे कारण' : 'हकिगत', r.table === 'M' ? r.u.cause : r.u.details]]
@@ -5313,7 +5320,7 @@ var RVN = 15; S.rvMax = {};
 // ही नोंद दिसेल इतका तिचा हेड उघडा ठेव
 function rvShow(r) { var h = r.head || UNC, l = S.records.filter(function (x) { return matches(x) && (x.head || UNC) === h; }), i = l.indexOf(r); S.collapsed[h] = false; if (i >= (S.rvMax[h] || RVN)) S.rvMax[h] = i + 1; }
 function renderReview() {
-  renderStats();
+  renderStats(); PSM.draw();
   if (!S.records.length) { $('groups').innerHTML = '<div class="card empty">आधी फाईल्स निवडून "वर्गीकरण करा" दाबा.</div>'; return; }
   var by = {}; S.records.forEach(function (r) { if (!matches(r)) return; var h = r.head || UNC; (by[h] = by[h] || []).push(r); });
   var order = [UNC].concat(headOrder());
@@ -6281,7 +6288,7 @@ function qApprove(id) {
 }
 function qOpenIds() { return S.qIds.filter(function (id) { var r = rec(id); return r && !r.ok; }); }
 function renderQueue() {
-  var n = S.records.length;
+  var n = S.records.length; PSM.draw();
   syncBnav(); if (n) buildLearn();
   if (!n) { $('qHead').innerHTML = '<div class="empty">आधी फाईल्स निवडून "वर्गीकरण करा" दाबा.<br><br><button class="btn pri" data-go="files">फाईल्स निवडा →</button></div>'; $('qBatch').innerHTML = ''; $('qList').innerHTML = ''; return; }
   var ids = S.qIds.filter(function (id) { var r = rec(id); return r && !r.ok; });
@@ -6333,14 +6340,14 @@ document.addEventListener('click', function (e) { var g = e.target.closest('[dat
 function renderPsStatus() {
   var html = '<div class="pss">' + Object.keys(PSU).map(function (k) {
     var files = S.files.filter(function (f) { return f.ps === k; }), pr = S.records.filter(function (r) { return r.ps === k; }), nrec = pr.length;
-    var pp = pr.filter(needsLook).length, pu = pr.filter(function (r) { return !r.head; }).length, errN = nrec ? psErrors(k).length : 0;
+    var pp = pr.filter(needsLook).length, pu = pr.filter(function (r) { return !r.head; }).length, errN = nrec ? PSM.count(k) : 0;
     var ci = contInfo().filter(function (c) { return c.ps === k && !c.marg; })[0];
     var cchip = ci ? (ci.miss.length ? '<span class="b">क्र. ' + ci.from + '–' + ci.to + ' · ' + ci.miss.length + ' सुटले</span>' : ci.prev !== undefined ? '<span class="g">क्र. ' + ci.from + '–' + ci.to + ' ✓ सलग</span>' : '<span>क्र. ' + ci.from + '–' + ci.to + '</span>') : '';
     var inp = '<input type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-slot="' + k + '" hidden>';
     var body;
     if (nrec) {
       body = '<div class="st">✓ फाईल वाचली</div><div class="pst"><span>' + nrec + ' नोंदी</span>' + cchip + (pp ? '<span class="w">' + pp + ' तपासायच्या</span>' : '<span>✓ तपासले</span>') + (pu ? '<span class="b">' + pu + ' अवर्गीकृत</span>' : '') + '</div>' +
-        (errN ? '<button class="btn sm" data-waerr="' + k + '">PS ला ' + errN + ' चुका पाठवा</button>' : '') +
+        (errN ? '<button class="btn sm" data-waerr="' + k + '">रायटरला ' + errN + ' दुरुस्त्या WhatsApp करा</button>' : '') +
         '<label class="btn sm ghost slotbtn" style="margin-top:auto">↻ दुरुस्त फाईल टाका' + inp + '</label>';
     } else if (files.length) {
       body = '<div class="st">📄 ' + esc(files[0].name.slice(0, 34)) + '</div><label class="btn sm ghost slotbtn">फाईल बदला' + inp + '</label>';
@@ -6382,25 +6389,91 @@ function maybeAutoProcess(batch) {
 }
 document.addEventListener('click', function (e) { if (e.target.closest('#goNow')) { $('autoHint').innerHTML = ''; startProcess(); } });
 
-// PS ने दुरुस्त करायच्या गोष्टी (WhatsApp संदेशासाठी)
-function psErrors(k) {
-  var out = [];
-  (S.skipped || []).filter(function (x) { return x.ps === k; }).forEach(function (x) { out.push('तक्ता ' + x.table + ', ओळ ' + x.row + ': ओळ वाचता आली नाही (गुन्हा क्र./कलम नीट लिहा)'); });
-  contInfo().filter(function (c) { return c.ps === k && c.miss.length; }).forEach(function (c) { out.push((c.marg ? 'मर्ग ' : 'गुन्हा ') + 'क्र. ' + (c.miss.length > 12 ? c.miss[0] + ' ते ' + c.miss[c.miss.length - 1] : c.miss.join(', ')) + ' B Part मध्ये नाहीत (मागील शेवटचा ' + c.prev + ')'); });
-  ((S.batch || {}).gaps || []).filter(function (g) { return g.ps === k; }).forEach(function (g) { out.push((g.marg ? 'मर्ग ' : 'गुन्हा ') + 'क्र. ' + g.missing.slice(0, 15).join(', ') + ' यादीत नाहीत'); });
-  ((S.batch || {}).dupList || []).filter(function (d) { return d.ps === k; }).forEach(function (d) { out.push(d.text); });
-  S.records.filter(function (r) { return r.ps === k; }).forEach(function (r) {
-    var w = issuesOf(r).filter(function (i) { return /नोंद नाही|दिसत नाही|या महिन्याची नाही|भविष्यातील|आधीच्या महिन्यात/.test(i.t) && i.k !== 'amb'; }).map(function (i) { return i.t; });
-    if (w.length) out.push('गुन्हा ' + r.no + ': ' + w.join(', '));
+/* ---------- तपासणीतून पो.स्टे. रायटरला WhatsApp: कोणत्या गुन्ह्यात काय चूक / कमतरता ----------
+   r.psn = तुम्ही स्वतः लिहिलेली चूक. हेड ठरवणे कार्यालयाचे काम, म्हणून ते संदेशात नाही. */
+var PSM = (function () {
+  var G = { ps: '', part: 0, off: {}, one: '' }, PER = 12, OWN = { head: 1, amb: 1, new: 1, chg: 1, dup: 1 };
+  function line1(t) { return String(t || '').split('\n')[0].replace(/\s+/g, ' ').trim(); }
+  function sec(t) { return line1(t).replace(/^[^\u0900-\u097F]*\d[\d\/\s,+]*/, '').trim() || line1(t); }
+  function ttl(r) { var c = line1(r.u && r.u.crime); if (!/^\d+[\d,+]*\/\d{4}/.test(c)) c = (r.no || '?') + (c ? ' ' + c : ''); return (r.table === 'M' ? 'मर्ग ' : 'गुन्हा ') + (c.length > 90 ? c.slice(0, 88) + '…' : c); }
+  // ॲपला एका नोंदीत सापडलेल्या, पो.स्टे. ने सुधारायच्या गोष्टी
+  function auto(r) {
+    var o = [], a = r.u0 && r.u0.crime, b = r.u && r.u.crime;
+    if (r.ed && r.ed.crime !== undefined && a && sec(a).replace(/\s/g, '') !== sec(b).replace(/\s/g, '')) o.push('फाईलमध्ये "' + sec(a) + '" लिहिले आहे, "' + sec(b) + '" हवे');
+    issuesOf(r).forEach(function (i) { if (OWN[i.k] || o.indexOf(i.t) >= 0) return; o.push(i.k === 'miss' ? 'दुरुस्त फाईलमध्ये ही नोंद नाही; काढली का ते कळवा' : i.t); });
+    return o;
+  }
+  function list(k) {
+    var out = [], add = function (id, t) { out.push({ id: k + ':' + id, t: t, e: [], on: !G.off[k + ':' + id] }); }, rng = function (a) { return a.length > 12 ? a[0] + ' ते ' + a[a.length - 1] + ' (' + a.length + ')' : a.join(', '); };
+    (S.skipped || []).filter(function (x) { return x.ps === k; }).forEach(function (x) { add('s' + x.table + '.' + x.row, 'तक्ता ' + x.table + ', ओळ ' + x.row + ': गुन्हा क्र. / कलम वाचता येत नाही, नीट लिहा'); });
+    contInfo().filter(function (c) { return c.ps === k && c.miss.length; }).forEach(function (c) { add('c' + c.marg, (c.marg ? 'मर्ग' : 'गुन्हा') + ' क्र. ' + rng(c.miss) + ' B Part मध्ये ' + (c.miss.length > 1 ? 'नाहीत' : 'नाही') + (c.prev ? ' (मागील महिन्याचा शेवटचा क्र. ' + c.prev + ')' : '')); });
+    ((S.batch || {}).gaps || []).filter(function (g) { return g.ps === k; }).forEach(function (g) { add('g' + g.marg, (g.marg ? 'मर्ग' : 'गुन्हा') + ' क्र. ' + rng(g.missing) + ' यादीत ' + (g.missing.length > 1 ? 'नाहीत' : 'नाही')); });
+    ((S.batch || {}).dupList || []).filter(function (d) { return d.ps === k; }).forEach(function (d) { add('d' + d.ids.join(), d.text); });
+    S.records.filter(function (r) { return r.ps === k; }).sort(function (a, b) { return (a.table === 'M') - (b.table === 'M') || (parseInt(a.no, 10) || 0) - (parseInt(b.no, 10) || 0); }).forEach(function (r) {
+      var e = r.ok ? [] : auto(r); if (r.psn) e = [r.psn].concat(e); if (e.length) out.push({ id: r.id, r: r, t: ttl(r), e: e, on: !G.off[r.id] });
+    });
+    return out;
+  }
+  function count(k) { return list(k).filter(function (x) { return x.on; }).length; }
+  function text(k, L, i) {
+    var n = Math.ceil(L.length / PER);
+    return 'नमस्कार, पो.स्टे. ' + PSU[k] + '\n' + (S.month ? 'माहे ' + S.month + ' च्या ' : '') + 'B Part मध्ये खालील दुरुस्त्या कराव्यात' + (n > 1 ? ' (भाग ' + (i + 1) + ' / ' + n + ')' : '') + ':\n\n' +
+      L.slice(i * PER, (i + 1) * PER).map(function (x, j) { return '*' + (i * PER + j + 1) + ') ' + x.t + '*' + x.e.map(function (y) { return '\n   - ' + y; }).join(''); }).join('\n') +
+      '\n\nदुरुस्ती करून .docx फाईल पुन्हा पाठवावी.\n– उपविभागीय पोलीस अधिकारी कार्यालय';
+  }
+  function send(k, t) {
+    var num = (lsGet('psnum_' + k) || '').replace(/\D/g, ''); if (num.length === 10) num = '91' + num;
+    copyText(t); window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(t), '_blank'); toast('संदेश कॉपी झाला');
+    var m = lsJSON('bps_pswa', {}); m[S.month + '|' + k] = Date.now(); lsSet('bps_pswa', JSON.stringify(m));
+  }
+  function numBox(k) { return '<label class="pmn"><span>' + PSU[k] + ' रायटरचा WhatsApp नंबर</span><input type="text" inputmode="numeric" data-psnum="' + k + '" data-notype="1" value="' + esc(lsGet('psnum_' + k) || '') + '" placeholder="10 अंकी, एकदाच"></label>'; }
+  function box(k) {
+    var A = list(k), L = A.filter(function (x) { return x.on; }), n = Math.ceil(L.length / PER); G.part = Math.max(0, Math.min(G.part, n - 1));
+    return '<div class="pmb"><div class="pml"><div class="pmh"><b>काय पाठवायचे ते निवडा</b><button class="btn sm ghost" data-pmall="' + (L.length === A.length ? 0 : 1) + '">' + (L.length === A.length ? 'सर्व काढा' : 'सर्व निवडा') + '</button></div>' +
+      A.map(function (x) { return '<label class="pmi"><input type="checkbox" data-pmx="' + esc(x.id) + '"' + (x.on ? ' checked' : '') + '><span><b>' + esc(x.t) + '</b>' + x.e.map(function (y) { return '<small>' + esc(y) + '</small>'; }).join('') + '</span></label>'; }).join('') + '</div>' +
+      '<div class="pmr fxm">' + (L.length ? (n > 1 ? '<div class="fxc">' + Array.apply(null, Array(n)).map(function (_, i) { return '<button data-pmp="' + i + '" class="' + (i === G.part ? 'on' : '') + '">भाग ' + (i + 1) + '</button>'; }).join('') + '</div>' : '') +
+        '<textarea class="pmt" data-notype="1" aria-label="संदेश">' + esc(text(k, L, G.part)) + '</textarea>' + numBox(k) + '<div class="row"><button class="btn pri" data-pms="' + k + '">WhatsApp उघडा</button><button class="btn" data-pmc="1">कॉपी करा</button></div><p class="small muted">पाठवण्याआधी मजकूर बदलता येतो. नंबर नसेल तर WhatsApp मध्ये नाव निवडा.</p>' : '<div class="empty">किमान एक मुद्दा निवडा</div>') + '</div></div>';
+  }
+  function html() {
+    var P = Object.keys(PSU).filter(function (k) { return S.records.some(function (r) { return r.ps === k; }); }); if (!P.length) return '';
+    var m = lsJSON('bps_pswa', {});
+    return '<div class="card pmc"><h2>पो.स्टे. रायटरला WhatsApp</h2>' + P.map(function (k) {
+      var A = list(k), t = m[S.month + '|' + k], op = G.ps === k && A.length;
+      return '<div class="fxp"><span class="x"><b>' + PSU[k] + '</b><small>' + (A.length ? A.length + (A.length === 1 ? ' दुरुस्ती कळवायची' : ' दुरुस्त्या कळवायच्या') : '✓ कळवण्यासारखे काही नाही') + (t ? ' · WhatsApp उघडले ' + fmtDT(t) : '') + '</small></span>' + (A.length ? '<button class="btn' + (op ? '' : ' pri') + '" data-pmo="' + k + '" aria-expanded="' + !!op + '">' + (op ? 'बंद करा' : 'संदेश तयार करा') + '</button>' : '') + '</div>' + (op ? box(k) : '');
+    }).join('') + '<p class="small muted" style="margin:8px 0 0">ॲपला न दिसलेली चूक असेल तर त्या गुन्ह्यावरील "पो.स्टे. ला कळवा" दाबून लिहा.</p></div>';
+  }
+  function draw() { ['pmQ', 'pmR'].forEach(function (q) { var el = $(q); if (el) el.innerHTML = q === (S.cur === 'queue' ? 'pmQ' : S.cur === 'review' ? 'pmR' : '') ? html() : ''; }); }
+  function open(k) { G.ps = k; G.part = 0; if (S.cur !== 'queue' && S.cur !== 'review') show('queue'); else draw(); var c = document.querySelector('.pmc'); if (c) c.scrollIntoView({ block: 'start' }); }
+  // एका गुन्ह्याची चौकट
+  function oneHtml(r) {
+    if (G.one !== r.id) return ''; var a = auto(r), id = esc(r.id);
+    return '<div class="pm1"><b>पो.स्टे. ' + PSU[r.ps] + ' ला कळवा</b>' + (a.length ? '<ul>' + a.map(function (y) { return '<li>' + esc(y) + '</li>'; }).join('') + '</ul>' : '') + '<label class="small muted" for="pmn-' + id + '">' + (a.length ? 'आणखी काही चूक असेल तर लिहा' : 'काय चूक / कमतरता आहे ते लिहा') + '</label><textarea id="pmn-' + id + '" rows="2" data-psn="' + id + '" placeholder="उदा. आरोपीचे पूर्ण नाव व वय लिहा">' + esc(r.psn || '') + '</textarea><div class="row"><button class="btn sm pri" data-pm1="' + id + '">फक्त हा गुन्हा WhatsApp करा</button><button class="btn sm" data-pmadd="' + id + '">यादीत ठेवा</button></div></div>';
+  }
+  function btn(r) { return '<button class="btn sm" data-pmone="' + esc(r.id) + '" aria-expanded="' + (G.one === r.id) + '">पो.स्टे. ला कळवा' + (r.psn ? ' ✓' : '') + '</button>'; }
+  function setNote(id, v) { var r = rec(id); if (!r) return; v = v.replace(/\s+/g, ' ').trim(); if ((r.psn || '') === v) return; if (v) { r.psn = v; delete G.off[id]; } else delete r.psn; S.arcDirty = true; saveDraftSoon(); }
+  function redo(id) { rerenderItem(id); draw(); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button'), d = b && b.dataset, r, t; if (!b) return;
+    if (d.waerr) open(d.waerr);
+    if (d.pmo) { G.ps = G.ps === d.pmo ? '' : d.pmo; G.part = 0; draw(); }
+    if (d.pmp) { G.part = +d.pmp; draw(); }
+    if (d.pmall) { list(G.ps).forEach(function (x) { if (d.pmall === '1') delete G.off[x.id]; else G.off[x.id] = 1; }); draw(); }
+    if (d.pmc) { copyText(document.querySelector('.pmt').value); toast('संदेश कॉपी झाला ✓'); }
+    if (d.pms) { send(d.pms, document.querySelector('.pmt').value); draw(); }
+    if (d.pmone) { t = G.one; G.one = t === d.pmone ? '' : d.pmone; if (t && t !== d.pmone) rerenderItem(t); rerenderItem(d.pmone); }
+    if (d.pm1 || d.pmadd) {
+      r = rec(d.pm1 || d.pmadd); if (!r) return; var ta = b.closest('.pm1').querySelector('textarea'); setNote(r.id, ta.value); t = auto(r); if (r.psn) t = [r.psn].concat(t);
+      if (!t.length) { toast('आधी काय चूक आहे ते लिहा', true); ta.focus(); return; }
+      if (d.pm1) send(r.ps, text(r.ps, [{ t: ttl(r), e: t }], 0)); else { G.one = ''; toast(PSU[r.ps] + ' च्या यादीत ठेवले ✓'); }
+      redo(r.id);
+    }
   });
-  return out;
-}
-document.addEventListener('click', function (e) {
-  var b = e.target.closest('[data-waerr]'); if (!b) return;
-  var k = b.dataset.waerr, list = psErrors(k), num = (lsGet('psnum_' + k) || '').replace(/\D/g, ''); if (num.length === 10) num = '91' + num;
-  var msg = 'नमस्कार, पो.स्टे. ' + PSU[k] + ' – ' + (S.month ? 'माहे ' + S.month + ' च्या ' : '') + 'B Part मध्ये खालील दुरुस्त्या कराव्यात:\n' + list.slice(0, 30).map(function (x, i) { return (i + 1) + ') ' + x; }).join('\n') + (list.length > 30 ? '\n… आणखी ' + (list.length - 30) : '') + '\nदुरुस्त .docx फाईल पुन्हा पाठवावी.\n– उपविभागीय पोलीस अधिकारी कार्यालय';
-  copyText(msg); window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank'); toast('संदेश कॉपी झाला');
-});
+  document.addEventListener('change', function (e) {
+    var t = e.target, d = t.dataset || {}; if (d.pmx) { if (t.checked) delete G.off[d.pmx]; else G.off[d.pmx] = 1; var y = document.querySelector('.pml').scrollTop; draw(); document.querySelector('.pml').scrollTop = y; var f = document.querySelector('[data-pmx="' + CSS.escape(d.pmx) + '"]'); if (f) f.focus({ preventScroll: true }); }
+    if (d.psn) { setNote(d.psn, t.value); draw(); }
+  });
+  return { draw: draw, open: open, list: list, count: count, text: text, oneHtml: oneHtml, btn: btn };
+})();
 document.addEventListener('change', function (e) { var t = e.target; if (t.dataset && t.dataset.psnum) { lsSet('psnum_' + t.dataset.psnum, t.value.trim()); SHEET.setChk(); } });
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-wa]'); if (!b) return;
