@@ -1280,7 +1280,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <button class="zst" style="border:0" data-go="log"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/><path d="M12 8v4.500l3 1.800"/></svg></span><span class="x"><b>बदलांची नोंद</b><small>केव्हा काय बदलले ते पाहा, चुकलेला बदल परत फिरवा</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 31-12-2026.2</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 31-12-2026.3</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -2002,7 +2002,7 @@ var TEXT = (function () {
     ['बीएनएस', new RegExp('भारतीय\\s*न्याय\\s*संहि?ी?ता(?:\\s*,?\\s*2023)?|भा' + D + 'न्या' + D + '(?:य' + D + ')?(?:सं(?:हि?ी?ता)?|स)(?:\\s*,?\\s*2023)?(?![ऀ-ॿ])|भान्यास|ब[ीि]' + D + 'एन' + D + '(?:एस|ए)(?:' + D + '2023)?(?![ऀ-ॿ])|\\bB\\.?\\s*N\\.?\\s*S\\b\\.?(?:\\s*2023)?', 'g')],
     ['भादवि', new RegExp('भा' + D + 'द' + D + 'वि?ी?(?![ऀ-ॿ])|भारतीय\\s*दंड\\s*विधान|\\bI\\.?\\s*P\\.?\\s*C\\b\\.?', 'g')],
     ['मोवाका', new RegExp('मो' + D + 'वा' + D + '(?:का(?:यदा)?|अधि(?:नियम)?)(?:' + D + '1988)?|मो[ेे]?वाका|मोटा?र\\s*वाहन\\s*(?:कायदा|अधिनियम|अधि\\.?|ॲक्ट|अॅक्ट)(?:\\s*,?\\s*1988)?|एमव्ही\\s*(?:ॲक्ट|अॅक्ट)|\\bM\\.?\\s*V\\.?\\s*Act\\b', 'g')],
-    ['मदाका', new RegExp('(?:महा|मुं?)' + D + 'दा' + D + 'का(?![ऀ-ॿ])|महा' + D + 'दा(?![ऀ-ॿ])|मुदाका|मदाका|म' + D + 'दा' + D + 'अधि(?:नियम)?|महा(?:राष्ट्र)?' + D + 'दार[ूु]\\s*बंदी\\s*(?:कायदा|अधिनि[यम]{1,2}[यम]?|अधि\\.?)?(?:\\s*,?\\s*1949)?|दार[ूु]बंदी\\s*(?:कायदा|अधिनियम)', 'g')],
+    ['मदाका', new RegExp('(?<![ऀ-ॿ])म[\\s.\\-]+दा[\\s.\\-]+का(?![ऀ-ॿ])|(?:महा|मुं?)' + D + 'दा' + D + 'का(?![ऀ-ॿ])|महा' + D + 'दा(?![ऀ-ॿ])|मुदाका|मदाका|म' + D + 'दा' + D + 'अधि(?:नियम)?|महा(?:राष्ट्र)?' + D + 'दार[ूु]\\s*बंदी\\s*(?:कायदा|अधिनि[यम]{1,2}[यम]?|अधि\\.?)?(?:\\s*,?\\s*1949)?|दार[ूु]बंदी\\s*(?:कायदा|अधिनियम)', 'g')],
     ['मजुका', new RegExp('मु?' + D + '[जत]' + D + 'ु?ं?' + D + 'का(?![ऀ-ॿ])|म' + D + 'जु' + D + 'का|मुजुका|मजंका|तजुका|महा(?:राष्ट्र)?' + D + 'जुगार' + D + '(?:प्रति?ि?(?:बंधक|बधंक|बंध)?' + D + ')?(?:कायदा|अधिनियम|अधि\\.?)(?:\\s*,?\\s*1887)?|जुगार\\s*कायदा', 'g')],
     ['मपोका', new RegExp('मु?' + D + 'पो' + D + '(?:का|अ(?:धि)?)(?![ऀ-ॿ])|मुपोका|मपोअ|(?:महा(?:राष्ट्र)?|मुंबई)' + D + 'पोलीस' + D + '(?:कायदा|अधिनी?ि?यम|अधि\\.?)(?:\\s*,?\\s*1951)?', 'g')],
     ['एनडीपीएस ॲक्ट', new RegExp('एन' + D + 'डी?ि?' + D + 'पी?ि?' + D + 'एस(?:' + D + '(?:ॲक्ट|अॅक्ट|अक्ट|कायदा))?(?:\\s*,?\\s*1985)?|एनडीएनएस\\s*(?:ॲक्ट|अॅक्ट)|एन' + D + 'डी(?![ऀ-ॿ])(?:\\s*(?:ॲक्ट|अॅक्ट|कायदा))?|\\bNDPS\\b(?:\\s*Act)?', 'gi')],
@@ -2071,6 +2071,8 @@ var TEXT = (function () {
     u = digits(u || '').replace(/ /g, ' ');
     var lines = u.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l; });
     if (!lines.length) return '';
+    // पहिल्या ओळीत फक्त पो.स्टे. चे नाव, क्रमांक दुसऱ्या ओळीत
+    if (lines.length > 1 && !/\d/.test(lines[0]) && !hasAct(lines[0]) && /^(?:अप[.\-\s]*क्र[.\-\s]*)?\d+\s*\/\s*\d{2,4}(?!\d)/.test(lines[1])) { lines.shift(); lines[0] = lines[0].replace(/^अप[.\-\s]*क्र[.\-\s]*/, ''); }
     // crime-number line continued on the next lines ("85 मदाका सह" / "कलम 110 मपोका")
     while (lines.length > 1 && (/(?:सह|कलम|,|सहकलम)\s*$/.test(lines[0]) || /^\D{0,30}\d+\s*\/\s*\d{2,4}\s*$/.test(lines[0]) || /^(?:सह\s*)?कलम(?![ऀ-ॿ])|^सहकलम|^\d{1,3}\s*[,(]/.test(lines[1]) || (!hasAct(lines[0]) && hasAct(lines[1]) && !/उघड|अपघात|चोरी|घरफोडी/.test(lines[1])))) {
       lines.splice(0, 2, lines[0] + ' ' + lines[1]);
@@ -2081,7 +2083,7 @@ var TEXT = (function () {
     first = first.replace(/^0+(\d)/, '$1');
     var m = first.match(/^(\d+(?:\s*[,+]\s*\d+)*)\s*\/\s*(\d{2,4})(?!\d)/);
     if (m) {
-      var yy = m[2].length === 2 ? '20' + m[2] : m[2];
+      var yy = m[2].length === 2 ? '20' + m[2] : m[2].length === 3 && yyyy ? String(yyyy) : m[2];      // "1044/226" = वर्षाचा एक अंक सुटला
       if (yyyy && m[2].length === 2 && Math.abs(+m[2] - (+yyyy % 100)) > 1) yy = String(yyyy);
       first = m[1].replace(/\s*,\s*/g, ',').replace(/\s*\+\s*/g, '+') + '/' + yy + first.slice(m[0].length);
     } else if ((m = first.match(/^(\d+)\b/)) && yyyy) {
@@ -4139,9 +4141,16 @@ var CHECKS = (function () {
     return out;
   }
 
+  // दोन क्रमांकांत एकाच अंकाचा फरक, किंवा शेजारचे दोन अंक उलटे
+  function nearNo(a, b) {
+    a = String(a); b = String(b); if (a.length !== b.length) return false; var d = []; for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) d.push(i);
+    return d.length === 1 || d.length === 2 && d[1] === d[0] + 1 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]];
+  }
+  // 1069, 1071, 1098 ते 1168
+  function runs(a) { var o = [], i = 0, j; while (i < a.length) { j = i; while (a[j + 1] === a[j] + 1) j++; o.push(j - i > 1 ? a[i] + ' ते ' + a[j] : a.slice(i, j + 1).join(', ')); i = j + 1; } return o.length > 12 ? o.slice(0, 12).join(', ') + ' … (एकूण ' + a.length + ')' : o.join(', '); }
   // whole-list checks: crime-number gaps and duplicates
   function batch(recs) {
-    var gaps = [], dups = {}, dupList = [];
+    var gaps = [], dups = {}, dupList = [], odd = [];
     var series = {};
     recs.forEach(function (r) {
       var n = parseInt(r.no, 10); if (!isFinite(n)) return;
@@ -4157,8 +4166,16 @@ var CHECKS = (function () {
         }
         seen[x.n] = x.r;
       });
-      for (var i = a[0].n; i <= a[a.length - 1].n; i++) if (!seen[i]) miss.push(i);
-      if (miss.length) gaps.push({ ps: key.split(':')[0], marg: /:M$/.test(key), missing: miss, from: a[0].n, to: a[a.length - 1].n, count: a.length });
+      // मुख्य मालिकेपासून लांब पडलेले मोजके क्रमांक = बहुधा टायपिंग चूक (1069 च्या जागी 1169). त्यांच्यामुळे मधले सर्व "सुटले" म्हणायचे नाही
+      var nn = Object.keys(seen).map(Number).sort(function (x, y) { return x - y; }), cl = [], main;
+      nn.forEach(function (n, j) { if (!j || n - nn[j - 1] > 40) cl.push([]); cl[cl.length - 1].push(n); });
+      main = cl.reduce(function (p, c) { return c.length > p.length ? c : p; }, cl[0]);
+      var lone = cl.filter(function (c) { return c !== main && !c.some(function (n) { return seen[n].noOk; }) && main.length >= 8 && c.length <= Math.max(3, main.length * 0.1); }).reduce(function (p, c) { return p.concat(c); }, []);
+      var used = nn.filter(function (n) { return lone.indexOf(n) < 0; }), lo = used[0], hi = used[used.length - 1], sug = {};
+      for (var i = lo; i <= hi; i++) if (!seen[i]) miss.push(i);
+      lone.forEach(function (n) { var c = miss.concat(hi + 1).filter(function (m) { return !sug[m] && nearNo(n, m); }), to = c.length ? c[0] : 0; if (to) sug[to] = 1; odd.push({ ps: key.split(':')[0], marg: /:M$/.test(key), no: n, id: seen[n].id, to: to, from: lo, hi: hi }); });
+      miss = miss.filter(function (m) { return !sug[m]; });
+      if (miss.length) gaps.push({ ps: key.split(':')[0], marg: /:M$/.test(key), missing: miss, from: lo, to: hi, count: a.length });
     });
     // same crime text + same party in different records
     var bytxt = {};
@@ -4170,7 +4187,7 @@ var CHECKS = (function () {
         if (!dups[r.id]) { dups[r.id] = msg; dups[bytxt[k].id] = dups[bytxt[k].id] || msg; dupList.push({ ps: r.ps, no: r.no, ids: [r.id, bytxt[k].id], text: msg }); }
       } else bytxt[k] = r;
     });
-    return { gaps: gaps, dups: dups, dupList: dupList };
+    return { gaps: gaps, dups: dups, dupList: dupList, odd: odd };
   }
 
   // weight for sorting the queue
@@ -4199,6 +4216,7 @@ var CHECKS = (function () {
       out.push({ k: 'skip', lv: 'hi', go: 'files', t: (k ? PSN[k] + ': ' : '') + x.length + (x.length === 1 ? ' ओळ वाचता आली नाही' : ' ओळी वाचता आल्या नाहीत'), d: (x.length === 1 ? 'हा गुन्हा Word मध्ये येणार नाही: ' : 'हे गुन्हे Word मध्ये येणार नाहीत: ') + x.slice(0, 3).map(function (q) { return 'तक्ता ' + q.table + ', ओळ ' + q.row + (q.text ? ' (' + q.text + ')' : ''); }).join('; ') + (x.length > 3 ? ' …' : '') });
     });
     var bad = o.recs.filter(noNum); if (bad.length) out.push({ k: 'nonum', lv: 'hi', go: 'review', t: bad.length + (bad.length === 1 ? ' नोंदीत' : ' नोंदींत') + ' गुन्हा क्रमांक लिहिलेला नाही', d: 'कलमाचा आकडाच क्रमांक धरला गेला आहे: ' + bad.slice(0, 3).map(function (r) { return (PSN[r.ps] || '') + ' ' + String(r.u.crime).split('\n')[0]; }).join('; ') + (bad.length > 3 ? ' …' : '') + '. योग्य क्रमांक लिहा.' });
+    (o.odd || []).forEach(function (d) { out.push({ k: 'odd', lv: 'mid', go: 'queue', t: (PSN[d.ps] || '') + ': ' + (d.marg ? 'मर्ग' : 'गुन्हा') + ' क्र. ' + d.no + ' चुकीचा टाइप झालेला वाटतो' + (d.to ? ', ' + d.to + ' हवा का?' : '') }); });
     var no = {}; (o.gaps || []).forEach(function (g) { var k = g.ps + '|' + (g.marg ? 1 : ''); no[k] = (no[k] || []).concat(g.missing); }); (o.cont || []).forEach(function (c) { if (!c.miss.length) return; var k = c.ps + '|' + (c.marg ? 1 : ''); no[k] = c.miss.concat(no[k] || []); });
     Object.keys(no).forEach(function (k) { var q = k.split('|'); out.push({ k: 'gap', lv: 'mid', go: 'queue', t: (PSN[q[0]] || '') + ': ' + (q[1] ? 'मर्ग' : 'गुन्हा') + ' क्र. ' + cut(no[k]) + ' यादीत नाही' }); });
     (o.dupList || []).slice(0, 5).forEach(function (d) { out.push({ k: 'dup', lv: 'mid', go: 'queue', t: d.text }); });
@@ -4209,7 +4227,7 @@ var CHECKS = (function () {
     return out;
   }
 
-  return { precheck: precheck, noNum: noNum, pdate: pdate, issues: issues, batch: batch, weight: weight, similar: similar, sig: sig, family: family, GENERIC: GENERIC };
+  return { runs: runs, precheck: precheck, noNum: noNum, pdate: pdate, issues: issues, batch: batch, weight: weight, similar: similar, sig: sig, family: family, GENERIC: GENERIC };
 })();
 
 /* ---------- MCR ॲपची माहिती (फक्त वाचणे) ----------
@@ -4990,6 +5008,7 @@ function contInfo() {
   S.records.forEach(function (r) {
     var n = parseInt(r.no, 10); if (!isFinite(n) || !PSU[r.ps]) return;
     var fy = CHECKS.pdate(r.u ? r.u.filed : r.filed); if (fy && String(fy.y) !== yr) return;
+    if (((S.batch || {}).odd || []).some(function (q) { return q.id === r.id; })) return;
     var k = r.ps + '|' + (r.table === 'M' ? 'M' : ''); (ser[k] = ser[k] || []).push(n);
   });
   Object.keys(ser).forEach(function (k) {
@@ -5071,6 +5090,8 @@ function canonCrime(raw) { try { return TEXT.normCrime(KD.convert(String(raw || 
 function sameCrime(a, b) { return canonCrime(a) === canonCrime(b); }
 function mergeRecords(newRecs, touched) {
   var oldBy = {}, seen = {}, out = S.records.slice(), ids = {}, st = {}, tot = { added: 0, changed: 0, same: 0, missing: 0 };
+  // तुम्ही आधी दुरुस्त केलेला क्रमांक त्याच फाईलमध्ये पुन्हा चुकीचा आला तर तीच दुरुस्ती
+  S.records.forEach(function (o) { if (!o.no0) return; var k = function (r, no) { return r.ps === o.ps && (r.table === 'M') === (o.table === 'M') && r.no === no; }; if (newRecs.some(function (n) { return k(n, o.no); })) return; var n = newRecs.filter(function (x) { return k(x, o.no0); })[0]; if (n) renumber(n, o.no); });
   var psHad = {}; S.records.forEach(function (r) { psHad[r.ps] = 1; (oldBy[recKey(r)] = oldBy[recKey(r)] || []).push(r); ids[r.id] = 1; });
   // एकच क्रमांक दोनदा असेल तर दाखल तारखेवरून जोडी लावतो
   var pick = function (arr, n) { if (!arr || !arr.length) return null; var i = 0; if (arr.length > 1) { var d = CHECKS.pdate((n.u || n).filed), same = function (r) { var e = CHECKS.pdate((r.u || r).filed); return d && e && d.d === e.d && d.m === e.m; }, ix = arr.map(function (r, j) { return j; }), z = ix.filter(function (j) { return same(arr[j]) && arr[j].head === n.head; }); if (!z.length) z = ix.filter(function (j) { return same(arr[j]); }); if (z.length) i = z[0]; } return arr.splice(i, 1)[0]; };
@@ -5427,6 +5448,16 @@ function bns285(t) {
   });
   return l.join('\n');
 }
+// चुकीचा टाइप झालेला गुन्हा क्रमांक: तुम्ही बटण दाबल्यावरच बदलतो. r.no0 = फाईलमधला मूळ क्रमांक
+function renumber(r, to) {
+  var c = (r.u && r.u.crime) || '', nv = c.replace(new RegExp('(^|[^0-9])0*' + r.no + '(?![0-9])'), '$1' + to); if (nv === c) return false;
+  if (!r.no0) r.no0 = r.no; setField(r, 'crime', nv, true); r.no = String(to); if (r.no === r.no0) delete r.no0; return true;
+}
+document.addEventListener('click', function (e) {
+  var k = e.target.closest('[data-oddok]'), x = k && rec(k.dataset.oddok); if (x) { x.noOk = 1; S.batch = CHECKS.batch(S.records); S.batchOk = false; saveDraftSoon(); refreshView(); return; }
+  var b = e.target.closest('[data-oddfix]'); if (!b) return; var r = rec(b.dataset.oddfix), was = r && r.no; if (!r || !renumber(r, b.dataset.to)) { toast('क्रमांक बदलता आला नाही; "मजकूर दुरुस्त करा" वापरा', true); return; }
+  S.batch = CHECKS.batch(S.records); saveDraftSoon(); toast('गुन्हा क्र. ' + was + ' → ' + r.no + ' केला ✓'); refreshView();
+});
 function fix285(recs) {
   var n = 0;
   (recs || []).forEach(function (r) {
@@ -6303,17 +6334,22 @@ function renderQueue() {
     afr.map(function (r) { return r.af.map(function (a, i) { return '<div class="li"><span class="badge ps" data-ps="' + r.ps + '">' + PSU[r.ps] + '</span><b>' + esc(r.no) + '</b><div class="tx small">' + esc(a.why) + '<br><span class="muted">आता: ' + esc(a.now) + '</span></div><button class="btn sm ghost" data-afundo="' + esc(r.id) + '" data-i="' + i + '">मूळ परत</button></div>'; }).join(''); }).join('') + '</div></details>';
   $('qHead').innerHTML = h;
   var b = S.batch || {}, bl = [];
+  var od = [];
+  (b.odd || []).forEach(function (o) {
+    var w = o.marg ? 'मर्ग' : 'गुन्हा';
+    od.push('<li style="margin:6px 0">' + PSU[o.ps] + ': ' + w + ' क्र. <b>' + o.no + '</b> चुकीचा टाइप झालेला वाटतो, बाकीचे क्रमांक ' + o.from + ' ते ' + o.hi + ' आहेत. ' + (o.to ? '<b>' + o.to + '</b> हवा का? <button class="btn sm" data-oddfix="' + esc(o.id) + '" data-to="' + o.to + '">' + o.to + ' करा</button>' : 'फाईलमध्ये क्रमांक तपासा.') + ' <button class="btn sm ghost" data-oddok="' + esc(o.id) + '">' + o.no + ' बरोबर आहे</button></li>');
+  });
   (b.gaps || []).forEach(function (g) {
-    var m = g.missing.slice(0, 15).join(', ') + (g.missing.length > 15 ? '…' : '');
+    var m = CHECKS.runs(g.missing);
     bl.push('<li>' + PSU[g.ps] + (g.marg ? ' (मर्ग)' : '') + ': गुन्हा क्र. <b>' + m + '</b> यादीत नाही (' + g.from + ' ते ' + g.to + ' च्या दरम्यान)</li>');
   });
   (b.dupList || []).forEach(function (d) { bl.push('<li>' + esc(d.text) + '</li>'); });
   contInfo().forEach(function (c) {
     if (!c.miss.length) return;
-    var m = c.miss.length > 12 ? c.miss[0] + ' ते ' + c.miss[c.miss.length - 1] + ' (' + c.miss.length + ' गुन्हे)' : c.miss.join(', ');
+    var m = CHECKS.runs(c.miss) + (c.miss.length > 12 ? ' (' + c.miss.length + ' गुन्हे)' : '');
     bl.push('<li>' + PSU[c.ps] + (c.marg ? ' (मर्ग)' : '') + ': ' + (c.prev ? 'मागील महिन्याचा शेवटचा क्र. <b>' + c.prev + '</b>, या महिन्याचा पहिला <b>' + c.from + '</b>' : 'जानेवारी – पहिला क्र. <b>' + c.from + '</b>') + ' – मधले क्र. <b>' + m + '</b> कोणत्याच B Part मध्ये नाहीत</li>');
   });
-  $('qBatch').innerHTML = skipHtml() + ((bl.length && !S.batchOk) ? '<div class="bcard"><b>संपूर्ण यादी तपासणी – हे पाहा:</b><ul style="margin:6px 0 8px;padding-left:20px">' + bl.join('') + '</ul><button class="btn sm" id="qBatchOk">पाहिले, ठीक आहे</button></div>' : '');
+  $('qBatch').innerHTML = skipHtml() + (od.length ? '<div class="bcard"><b>गुन्हा क्रमांक तपासा:</b><ul style="margin:6px 0 0;padding-left:20px">' + od.join('') + '</ul></div>' : '') + ((bl.length && !S.batchOk) ? '<div class="bcard"><b>संपूर्ण यादी तपासणी – हे पाहा:</b><ul style="margin:6px 0 8px;padding-left:20px">' + bl.join('') + '</ul><button class="btn sm" id="qBatchOk">पाहिले, ठीक आहे</button></div>' : '');
   var focus = S.qMode !== 'list';
   if (focus && ids.length) {
     S.qPos = Math.max(0, Math.min(S.qPos || 0, ids.length - 1));
@@ -6400,13 +6436,15 @@ var PSM = (function () {
   function auto(r) {
     var o = [], a = r.u0 && r.u0.crime, b = r.u && r.u.crime;
     if (r.ed && r.ed.crime !== undefined && a && sec(a).replace(/\s/g, '') !== sec(b).replace(/\s/g, '')) o.push('फाईलमध्ये "' + sec(a) + '" लिहिले आहे, "' + sec(b) + '" हवे');
+    if (r.no0) o.push('फाईलमध्ये क्र. ' + r.no0 + ' लिहिला आहे, ' + r.no + ' हवा');
     issuesOf(r).forEach(function (i) { if (OWN[i.k] || o.indexOf(i.t) >= 0) return; o.push(i.k === 'miss' ? 'दुरुस्त फाईलमध्ये ही नोंद नाही; काढली का ते कळवा' : i.t); });
     return o;
   }
   function list(k) {
-    var out = [], add = function (id, t) { out.push({ id: k + ':' + id, t: t, e: [], on: !G.off[k + ':' + id] }); }, rng = function (a) { return a.length > 12 ? a[0] + ' ते ' + a[a.length - 1] + ' (' + a.length + ')' : a.join(', '); };
+    var out = [], add = function (id, t) { out.push({ id: k + ':' + id, t: t, e: [], on: !G.off[k + ':' + id] }); }, rng = CHECKS.runs;
     (S.skipped || []).filter(function (x) { return x.ps === k; }).forEach(function (x) { add('s' + x.table + '.' + x.row, 'तक्ता ' + x.table + ', ओळ ' + x.row + ': गुन्हा क्र. / कलम वाचता येत नाही, नीट लिहा'); });
     contInfo().filter(function (c) { return c.ps === k && c.miss.length; }).forEach(function (c) { add('c' + c.marg, (c.marg ? 'मर्ग' : 'गुन्हा') + ' क्र. ' + rng(c.miss) + ' B Part मध्ये ' + (c.miss.length > 1 ? 'नाहीत' : 'नाही') + (c.prev ? ' (मागील महिन्याचा शेवटचा क्र. ' + c.prev + ')' : '')); });
+    ((S.batch || {}).odd || []).filter(function (o) { return o.ps === k; }).forEach(function (o) { add('o' + o.no, (o.marg ? 'मर्ग' : 'गुन्हा') + ' क्र. ' + o.no + ' चुकीचा लिहिलेला वाटतो' + (o.to ? ', ' + o.to + ' हवा का ते तपासा' : ', क्रमांक तपासा')); });
     ((S.batch || {}).gaps || []).filter(function (g) { return g.ps === k; }).forEach(function (g) { add('g' + g.marg, (g.marg ? 'मर्ग' : 'गुन्हा') + ' क्र. ' + rng(g.missing) + ' यादीत ' + (g.missing.length > 1 ? 'नाहीत' : 'नाही')); });
     ((S.batch || {}).dupList || []).filter(function (d) { return d.ps === k; }).forEach(function (d) { add('d' + d.ids.join(), d.text); });
     S.records.filter(function (r) { return r.ps === k; }).sort(function (a, b) { return (a.table === 'M') - (b.table === 'M') || (parseInt(a.no, 10) || 0) - (parseInt(b.no, 10) || 0); }).forEach(function (r) {
@@ -6500,7 +6538,7 @@ document.addEventListener('click', function (e) {
 /* ---------- Word आधी अंतिम तपासणी ---------- */
 var PRE = (function () {
   var next = null, back = null, okFor = '';
-  function items() { if (!S.records.length) return []; var g = S.records.some(CHECKS.noNum) ? CHECKS.batch(S.records.filter(function (r) { return !CHECKS.noNum(r); })).gaps : (S.batch || {}).gaps; return CHECKS.precheck({ recs: S.records, skipped: S.skipped, gaps: g, dupList: (S.batch || {}).dupList, cont: contInfo(), look: pendingCount() }).concat(mh()); }
+  function items() { if (!S.records.length) return []; var g = S.records.some(CHECKS.noNum) ? CHECKS.batch(S.records.filter(function (r) { return !CHECKS.noNum(r); })).gaps : (S.batch || {}).gaps; return CHECKS.precheck({ recs: S.records, skipped: S.skipped, gaps: g, odd: (S.batch || {}).odd, dupList: (S.batch || {}).dupList, cont: contInfo(), look: pendingCount() }).concat(mh()); }
   function mh() { var n = S.records.filter(function (r) { return NIP.headBad(r); }).length; return n ? [{ k: 'mh', lv: 'mid', go: 'mcrh', t: n + ' गुन्ह्यांचा हेड MCR शी जुळत नाही' }] : []; }
   function row(x) { return '<li class="' + x.lv + '"><b>' + esc(x.t) + '</b>' + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + '</li>'; }
   function close() { $('pre').classList.remove('on'); next = null; if (back && back.isConnected) back.focus(); back = null; }
