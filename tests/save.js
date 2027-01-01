@@ -62,6 +62,12 @@ const web = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split
     const C = '285 बीएनएस|65(इ) मदाका', k = (x, n, o, c) => x.n === n && x.old === o && x.chg === c && x.c === C;
     return k(L[0], 3, true, '') && k(L[1], 3, true, '') && k(L[2], 4, false, (no + 2) + ',' + (no + 3)) && L[2].look === L[0].look && k(L[3], 4, false, '') || L;
   });
+  await step('PS ने क्रमांक सुधारला (1169 → 1069) तर गुन्हा एकदाच; फक्त फॉन्ट / जागा बदलली तर बदल नाही', async () => q.evaluate(() => {
+    const keep = [S.records, S.month, S.batch], mk = (no, x) => { const u = Object.assign({ crime: no + '/2026 कलम 281 बीएनएस', place: 'नमुना चौक', occ: '', filed: '05/10/2026 चे 14.' + (10 + no % 50) + ' वा.', party: 'नमुना फिर्यादी ' + no % 100 + '\nआरोपी अज्ञात', invest: 'पोहवा नमुना', details: 'हकिकत' }, x), r = { id: 'q' + no, ps: 'bori', table: 'A', no: String(no), head: '', u, hx: {} }; Object.keys(u).forEach(k => r[k] = TEXT.u2k(u[k])); return r; };
+    S.month = '10/2026'; const o = [1065, 1066, 1067, 1068, 1169, 1070].map(n => mk(n)); o[0].details = 'ekslk dz \u0001MH-32 – Q2529 \u0002fg'; o[0].u.details = 'मोसा क्र MH-32 – Q2529 हि'; S.records = o; S.batch = CHECKS.batch(o);
+    const n = [1065, 1066, 1067, 1068, 1069, 1070].map(i => mk(i, i === 1069 ? { filed: o[4].u.filed } : {})); n[0].details = 'ekslk  dz MH-32 - Q2529 fg'; n[0].u.details = 'मोसा क्र डभ्-32 - फ2529 हि'; mergeRecords(n, { bori: 1 }); S.batch = CHECKS.batch(S.records);
+    const r = [S.records.map(r => r.no).join(), S.batch.odd.length, S.records.filter(r => r.missing || r.isNew).length, S.records.filter(r => r.chg).map(r => r.no).join(), S.records[0].u.details]; [S.records, S.month, S.batch] = keep; return r.join('|') === '1065,1066,1067,1068,1069,1070|0|0|1069|मोसा क्र MH-32 – Q2529 हि' || r;
+  }));
   await step('तोच महिना पुन्हा नव्याने: जुने पहिल्या फाईलपर्यंत जतन, मग फक्त नवीन, आणि परत आणता येते', async () => {
     const n = () => q.evaluate(async () => { const a = await ARC.get('2026-10'); return [S.records.length, a ? a.records.length : 0, S.month]; }), L = [];
     await q.evaluate(() => show('files')); await T(300); await press('[data-fresh="go"]'); await T(900); L.push(await n());

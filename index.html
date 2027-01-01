@@ -5094,11 +5094,19 @@ function sameCrime(a, b) { return canonCrime(a) === canonCrime(b); }
 function fileText(r, f) { return f === 'crime' && r.crime0 !== undefined ? r.crime0 : r[f]; }
 // फक्त जागा / चिन्हे बदलली तर तो बदल मानत नाही
 function bare(x) { return String(x || '').replace(/डभ्/g, 'MH').replace(/[^\p{L}\p{M}\p{N}]+/gu, '').toLowerCase(); }
+// Word मध्ये फक्त फॉन्ट, जागा किंवा चिन्ह बदलले तरी मूळ अक्षरे तीच
+function rawBare(x) { return String(x || '').replace(/[\s\u0001\u0002\-–—@.,:;\]\['‘’"*()¼½\/&]+/g, ''); }
 function mergeRecords(newRecs, touched) {
   S.records.forEach(function (r) { if (touched[r.ps]) { delete r.chg; delete r.isNew; } });      // आधीच्या फाईलच्या बदलांची खूण
   var oldBy = {}, seen = {}, out = S.records.slice(), ids = {}, st = {}, tot = { added: 0, changed: 0, same: 0, missing: 0 };
   // तुम्ही आधी दुरुस्त केलेला क्रमांक त्याच फाईलमध्ये पुन्हा चुकीचा आला तर तीच दुरुस्ती
   S.records.forEach(function (o) { if (!o.no0) return; var k = function (r, no) { return r.ps === o.ps && (r.table === 'M') === (o.table === 'M') && r.no === no; }; if (newRecs.some(function (n) { return k(n, o.no); })) return; var n = newRecs.filter(function (x) { return k(x, o.no0); })[0]; if (n) renumber(n, o.no); });
+  // PS ने चुकीचा क्रमांक सुधारला (1169 → 1069): तीच नोंद धरा, नाहीतर एकच गुन्हा दोनदा येतो
+  var kq = function (r) { return recKey(r); }, hasN = {}, hasO = {}, tail = function (r) { return canonCrime(r.crime).replace(/^\D*[\d,+]+\/\d{2,4}/, ''); };
+  newRecs.forEach(function (n) { hasN[kq(n)] = 1; }); S.records.forEach(function (o) { hasO[kq(o)] = 1; });
+  var lostO = S.records.filter(function (o) { return touched[o.ps] && !hasN[kq(o)]; }), freshN = newRecs.filter(function (n) { return !hasO[kq(n)]; });
+  var twin = function (o, n) { var d = rawBare(o.filed); return o.ps === n.ps && (o.table === 'M') === (n.table === 'M') && /\d{5,}/.test(d) && d === rawBare(n.filed) && (bare((o.u || {}).party || (o.u || {}).deceased) === bare((n.u || {}).party || (n.u || {}).deceased)) && tail(o) === tail(n); };
+  lostO.forEach(function (o) { var c = freshN.filter(function (n) { return twin(o, n); }); if (c.length === 1 && lostO.filter(function (x) { return twin(x, c[0]); }).length === 1) { o.no = c[0].no; delete o.noOk; } });
   var psHad = {}; S.records.forEach(function (r) { psHad[r.ps] = 1; (oldBy[recKey(r)] = oldBy[recKey(r)] || []).push(r); ids[r.id] = 1; });
   // एकच क्रमांक दोनदा असेल तर दाखल तारखेवरून जोडी लावतो
   var pick = function (arr, n) { if (!arr || !arr.length) return null; var i = 0; if (arr.length > 1) { var d = CHECKS.pdate((n.u || n).filed), same = function (r) { var e = CHECKS.pdate((r.u || r).filed); return d && e && d.d === e.d && d.m === e.m; }, ix = arr.map(function (r, j) { return j; }), z = ix.filter(function (j) { return same(arr[j]) && arr[j].head === n.head; }); if (!z.length) z = ix.filter(function (j) { return same(arr[j]); }); if (z.length) i = z[0]; } return arr.splice(i, 1)[0]; };
@@ -5111,15 +5119,15 @@ function mergeRecords(newRecs, touched) {
     }
     seen[o.id] = 1;
     delete o.missing;
-    var diff = RAW.filter(function (f) { var a = fileText(o, f), b = fileText(n, f); return nz(a) !== nz(b) && !(f === 'crime' && sameCrime(a, b)); });
+    var diff = RAW.filter(function (f) { var a = fileText(o, f), b = fileText(n, f); return nz(a) !== nz(b) && (f === 'crime' ? !sameCrime(a, b) : rawBare(a) !== rawBare(b)); });
     if (diff.indexOf('crime') < 0 && o.crime0 === undefined && n.crime0 !== undefined) diff.push('crime');      // नवीन फाईल वाचताना ॲपने केलेली दुरुस्ती
     if (!diff.length) { tot.same++; x.same++; return; }
     var chg = diff.filter(function (f) { return f === 'crime' ? canonCrime(o.crime) !== canonCrime(n.crime) : bare((o.u || {})[f] || nz(o[f])) !== bare((n.u || {})[f] || nz(n[f])); }).map(function (f) { return { k: f, label: RAWLBL[f], was: (o.u && o.u[f]) || nz(o[f]), now: (n.u && n.u[f]) || nz(n[f]) }; });
     var secs = function (c) { try { return ENG.parseSections(c).order.slice().sort().join(); } catch (e) { return ''; } }, keepH = o.rule === 'final' && !!o.head && (diff.indexOf('crime') < 0 || secs(o.crime) === secs(n.crime));      // अंतिम B Part मधील head, कलम बदलले नसेल तर तसाच
     var c0 = o.nc && diff.indexOf('party') >= 0 && o.u ? cnt(o) : null;
     var cr = diff.indexOf('crime') >= 0, kept = !cr && o.crime0 !== undefined;      // kept = PS ने गुन्हा ओळ बदलली नाही, तुमची दुरुस्ती तशीच
-    RAW.forEach(function (f) { if (f !== 'crime' || !kept) o[f] = n[f]; });
     var ed = o.ed || {}, u0 = o.u0 || {}, nu = clone(n.u) || {};
+    RAW.forEach(function (f) { if (f === 'crime' ? !kept : diff.indexOf(f) >= 0) o[f] = n[f]; else if (f !== 'crime' && o.u && o.u[f] !== undefined) nu[f] = o.u[f]; });      // न बदललेला मजकूर जसाच्या तसा (फॉन्ट बदलल्याने MH चे "डभ्" होत नाही)
     diff.forEach(function (f) { delete ed[f]; delete u0[f]; });          // PS changed this field: PS wording wins
     if (cr) {      // जुन्या फाईलमधल्या चुकीच्या खुणा पुसा, नवीन फाईलच्या घ्या
       if (n.ed && n.ed.crime !== undefined) { ed.crime = n.ed.crime; u0.crime = (n.u0 || {}).crime; }
