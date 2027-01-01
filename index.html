@@ -1287,7 +1287,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <button class="zst" style="border:0" data-go="log"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/><path d="M12 8v4.500l3 1.800"/></svg></span><span class="x"><b>बदलांची नोंद</b><small>केव्हा काय बदलले ते पाहा, चुकलेला बदल परत फिरवा</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-01-2027.3</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-01-2027.4</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -3224,7 +3224,7 @@ var REPORT = (function () {
   /* HBT (Burglary / Theft / Hurt)                                      */
   /* ================================================================ */
   function ages(partyU) {
-    var a = [], re = /वय\s*[-:]?\s*(\d{1,3})/g, m;
+    var a = [], re = /(?:वय|उम्र|(?:^|[^\u0900-\u097F])व(?=\s*\d{1,3}\s*वर्ष))\s*[-:]?\s*(\d{1,3})/g, m;
     while ((m = re.exec(partyU || ''))) a.push(m[1]);
     return a;
   }
@@ -3236,17 +3236,105 @@ var REPORT = (function () {
   }
   var BIKE_RE = /(हिरो|होंडा|होन्डा|बजाज|टि?व्हीएस|टीव्हीएस|यामाहा|सुझुकी|अ[ॅॅ]?क्टि?व्हा|ॲक्टिव्हा|स्प्लेंडर|स्पेन्डर|स्पेंडर|स्पें?ल्?डर|स्प्लें?डर|ड्रीम|शाईन|साईन|युनिकॉर्न|पॅशन|पल्सर|प्लेझर|एचएफ)[^,।;]{0,90}/;
   function hbtKind(head) { return themeKind(head); }
+  /* ---------- B Part मधून HBT चे रकाने: आरोपी संख्या, सूचनापत्र / अटक, इस्तगासा, हत्यार, कारण, नातेसंबंध ---------- */
+  var ACCH = /(^|\n)\s*आर[ाो]?प[ेीि]+[^\n\u0900-\u097Fa-zA-Z0-9]*/g, DT = '\\d{1,2}\\s*[\\/.\\-]\\s*\\d{1,2}\\s*[\\/.\\-]\\s*\\d{2,4}', LT = '[\\u0900-\\u097F]';
+  function splitParty(p) {                                                                        // फिर्यादी | आरोपी (आरोपी दोनदा लिहिले असेल तर शेवटची यादी)
+    p = TEXT.normParty(p || ''); var m, a = -1, z = -1; ACCH.lastIndex = 0;
+    while ((m = ACCH.exec(p))) { if (a < 0) a = m.index; z = m.index + m[0].length; }
+    if (a < 0) return { c: p, a: '', ok: false };
+    var acc = p.slice(z), q = acc.search(/मुळ\s*नाव|मूळ\s*नाव/); if (q > 0) acc = acc.slice(q);
+    return { c: p.slice(0, a), a: acc.length > 3 ? acc : p.slice(a), ok: true };
+  }
+  function accN(P) {
+    if (!P.ok || TEXT.accusedKnown('फिर्यादी\nआरोपी\n' + P.a) !== true) return 0;
+    var nums = [], re = /(?:^|\n|\s)\(?0?(\d{1,2})\s*[).\-]+\s*(?=[\u0900-\u097F])/g, m; while ((m = re.exec(P.a))) nums.push(+m[1]);
+    var i = nums.lastIndexOf(1), k = i < 0 ? 0 : nums.slice(i).filter(function (x, j, l) { return !j || x === l[j - 1] + 1; }).length;
+    var W = { 'एक': 1, 'दोन': 2, 'तीन': 3, 'चार': 4, 'पाच': 5 }, o = P.a.match(/[इई]तर\s*(\d{1,2}|एक|दोन|तीन|चार|पाच)(?![\u0900-\u097F\d])/), ex = o ? W[o[1]] || +o[1] : 0;
+    if (ex) k = Math.max(k, 1) + ex - (/\d\s*[).\-]+\s*व?\s*[इई]तर/.test(P.a) ? 1 : 0);
+    return Math.max(ages(P.a).length, k, 1);
+  }
+  function dt1(t) { var m = String(t || '').match(new RegExp(DT)); return m ? m[0].replace(/\s/g, '').replace(/[.\-]/g, '/') : ''; }
+  function arrOf(t, n) {                                                                          // अटक रकाना -> "सूचनापत्र-3, दि. 14/12/2026"
+    t = TEXT.digits(String(t || '')).replace(/\s+/g, ' '); var re = /स[\u093e-\u094c]{0,3}च[\u093e-\u094c]{0,2}ना\s*-?\s*पत्र|नोटि?स|अटक(?!\s*पूर्व|\s*पुर्व)/g, m, at = [], out = [];
+    while ((m = re.exec(t))) at.push({ i: m.index, e: m.index + m[0].length, k: /^अटक/.test(m[0]) ? 'अटक' : 'सूचनापत्र' });
+    at.forEach(function (x, j) {
+      var pre = t.slice(j ? at[j - 1].e : 0, x.i), g = t.slice(x.e, at[j + 1] ? at[j + 1].i : t.length).split(/प्रतिबंधक|[इई]स्त/)[0], next = at[j + 1];
+      if (next && !/[^\s,\/\-]/.test(g) && /बाकी/.test(t.slice(next.e))) return;                   // "अटक सूचनापत्र होणे बाकी"
+      if (/बाकी/.test(g)) { out.push(x.k + ' होणे बाकी'); return; }
+      if (/^\s*(?:केल[ेीा]\s*)?(?:नाही|नसून)/.test(g)) return;
+      var both = g.replace(new RegExp(DT, 'g'), ' ').replace(/चे\s*\d{1,2}\s*[:\/.\-]\s*\d{2}/g, ' '), c = 0, r, l;
+      if ((r = both.match(/(?:^|\D)(\d{1,2})\s*ते\s*-?\s*(\d{1,2})(?!\d)/)) && +r[2] >= +r[1]) c = +r[2] - +r[1] + 1;
+      else if ((l = (pre.replace(new RegExp(DT, 'g'), ' ') + ' ' + both).match(/आरोपी\s*क(?:्र)?[\s.:\-]*((?:\d{1,2}\s*(?:,|व|आणि)?\s*)+)/))) c = l[1].match(/\d+/g).length;
+      else if ((r = both.match(/^\s*-\s*0?(\d{1,2})(?!\d)/))) c = +r[1];
+      if (n && c > n || !c) c = at.length > 1 && !c ? 0 : n;
+      var d = dt1(g) || (at.length === 1 ? dt1(pre) : ''); out.push(x.k + (c ? '-' + c : '') + (d ? ', दि. ' + d : ''));
+    });
+    return out.filter(function (x, i) { return out.indexOf(x) === i; }).join('; ');
+  }
+  function istOf(texts, yr) {                                                                     // प्रतिबंधक कारवाई -> "इस्त क्र. 66/2026 कलम 129 बीएनएसएस, दि. ..."
+    var out = [], seen = {}, LAW = '(?:\\s*(?:बी|बि)[\\u0900-\\u097F .\\-]{2,14}|\\s*सीआरपीसी|\\s*BNSS)?', K = 'कलम\\s*[\\-:]?\\s*(\\d[\\d(),\\s]*)(' + LAW + ')';
+    var law = function (k, l) { k = k.replace(/\s+/g, ' ').replace(/\s*\(\s*/g, '(').replace(/\s*\)/g, ')').replace(/\s*,\s*/g, ', ').replace(/\)\s+(?=\d)/g, '), ').replace(/(\d)\s+(?=\d)/g, '$1, ').replace(/[,\s]+$/, ''); return k ? 'कलम ' + k + ' ' + (/सीआरपीसी/.test(l) ? 'सीआरपीसी' : 'बीएनएसएस') : ''; };
+    texts.forEach(function (t) {
+      t = TEXT.digits(String(t || '')).replace(/\s+/g, ' ');
+      var re = new RegExp('[इई]स्त(?:गा[\\u0900-\\u097F]{1,4}|\\.)?[\\s.\\-]*क(?:्र)?[ं.]?[\\s.:\\-]*(\\d{1,5}(?:\\s*(?:ते|व|,)\\s*\\d{1,5}(?!\\s*\\())*)(?:\\s*\\/\\s*(\\d{2,4}))?', 'g'), m;
+      while ((m = re.exec(t))) {
+        var no = m[1].replace(/\s+/g, ' ').trim(), y = m[2] || ''; y = /^20\d\d$/.test(y) ? y : /^\d\d$/.test(y) ? '20' + y : yr;
+        var rest = t.slice(m.index + m[0].length).split(/[इई]स्त|सूचना|सुचना|अटक/)[0].slice(0, 130), k = rest.match(new RegExp('^[\\s,.\\-]*(?:दि[\\u0900-\\u097F]*[\\s.:\\-]*' + DT + '[\\s,.\\-]*)?(?:प्रतिबंधक[\\s\\u0900-\\u097F]{0,14})?' + K)), d = rest.match(new RegExp('दि[\\u0900-\\u097F]*[\\s.:\\-]*(' + DT + ')'));
+        if (!k) { var b = t.slice(Math.max(0, m.index - 60), m.index).match(new RegExp('प्रतिबंधक[^क]{0,14}(?:कार[\\u0900-\\u097F]*\\s*)?[\\s\\-:]*' + K + '[^\\d]{0,8}$')); k = b; }
+        if (seen[no + '/' + y]) continue; seen[no + '/' + y] = 1;
+        out.push(('इस्त क्र. ' + no + (y ? '/' + y : '') + ' ' + (k ? law(k[1], k[2] || '') : '')).trim() + (d ? ', दि. ' + dt1(d[1]) : ''));
+      }
+    });
+    if (!out.length) texts.forEach(function (t) { t = TEXT.digits(String(t || '')).replace(/\s+/g, ' '); var m = t.match(new RegExp('प्रतिबंधक\\s*(?:(?:कार|कार्य)[\\u0900-\\u097F]*)?[\\s:\\-]*' + K)); if (m && !out.length) out.push(law(m[1], m[2] || '') + ' प्रमाणे प्रतिबंधक कारवाई'); });
+    return out.join('; ');
+  }
+  var WPN = [['कुऱ्हाड', 'कु(?:ऱ्हा|र्‍हा|र्हा|रा)ड'], ['लोखंडी रॉड', 'लोखंडी\\s*(?:रॉ|रो)ड'], ['रॉड', 'रॉड'], ['लोखंडी पाईप', 'लोखंडी\\s*पा[ईइ]प'], ['लाकडी दांडा', 'लाकड[ीि]\\s*दांड'], ['लाकडी काठी', 'लाकड[ीि]\\s*काठी'], ['काठी', 'काठी'], ['चाकू', 'चाक[ूु]'], ['कोयता', 'कोयत'], ['तलवार', 'तलवार'], ['विळा', 'विळ[ाय]'], ['सुरा', 'सुर(?:ा|ी|्या)(?:ने)?(?!' + LT + ')'], ['फावडा', 'फावड'], ['धारदार वस्तू', 'धार\\s*दार\\s*(?:वस्त|हत्यार|शस्त्र)'], ['दगड', 'दगड(?![ूु])'], ['विट', 'व[िी]ट(?:ने|ा|ेने|ांनी)?(?!' + LT + ')'], ['बेल्ट', 'बेल्ट'], ['काचेची बाटली', 'बाटलीने']];
+  function weaponOf(d) {
+    var hit = []; WPN.forEach(function (w) { var m = d.match(new RegExp('(^|[^\\u0900-\\u097F])(' + w[1] + ')')); if (m) hit.push([m.index + m[1].length, w[0], m[2].length]); });
+    hit = hit.filter(function (x) { return !hit.some(function (y) { return y !== x && y[0] <= x[0] && y[0] + y[2] >= x[0] + x[2] && y[2] > x[2]; }); }).sort(function (a, b) { return a[0] - b[0]; });
+    hit = hit.map(function (x) { return x[1]; }).filter(function (x, i, l) { return !(x === 'काठी' && l.indexOf('लाकडी काठी') >= 0) && !(x === 'रॉड' && l.indexOf('लोखंडी रॉड') >= 0); });
+    if (hit.length) return hit.slice(0, 3).join(' व ');
+    return /(?:हात|हाता)\s*-?\s*ब[ुू]क/.test(d) ? 'हातबुक्की' : /ला(?:थ|ता)\S*\s*-?\s*ब[ुू]क/.test(d) ? 'लाथाबुक्की' : '';
+  }
+  var WHY = [['जुना वाद', /जुन्?[ाेय][^,।]{0,12}(?:वाद|भांडण|राग|वैमनस्य)|पूर्ववैमनस्य/], ['पैशाचा वाद', /(?:पैश|पैस|उधार|उसन)\S*[^,।]{0,25}(?:वाद|कारण|राग|मागि)/], ['शेतीचा वाद', /(?:शेत|जमिन|जमीन|धुर्?या?)\S*[^,।]{0,20}(?:वाद|कारणाव)/], ['कौटुंबिक वाद', /कौटुंबि?ी?क|घरगुती/]];
+  function reasonOf(d) { if (!/[\u0900-\u097F]{3,}/.test(d)) return ''; for (var i = 0; i < WHY.length; i++) if (WHY[i][1].test(d)) return WHY[i][0]; return 'किरकोळ'; }       // यादीत आधीपासून "किरकोळ" लिहितात; स्पष्ट मोठे कारण असेल तरच वेगळे
+  var GENP = /^(?:वार्ड|वॉर्ड|प्लॉट|प्लाट|क्र|नं|नंबर|रोड|मार्ग|चौक|नगर|नगरी|कॉलनी|सोसायटी|जवळ|मागे|समोर|मौजा|वय|वर्ष|वर्षे|वर्षें|नागपूर|नागपुर|हिंगणा|उमरेड|राहणार|तिन्ही|दोन्ही|सर्व|हाउसिंग|मोबाईल|पोस्ट|जात|येथे|यांचे|घरी|किरायाने|बस|स्टॉप|जुनी|वस्ती|जुनीवस्ती|नवीन|रेल्वे|पो|ठाणे|तालुका|जिल्हा|प्रभाग|परिसर|महाजन|जि|ता)$/;
+  function villages(t) {                                                                          // "रा-" नंतरचे गाव (तालुका / जिल्हा सोडून)
+    var o = {}, re = /(?:^|[^\u0900-\u097F])(?:रा|राहणार|ह\s*[.\-]?\s*मु|हमु)(?![\u0900-\u097F])[\s.:\-]*/g, m, x;
+    while ((m = re.exec(t))) { x = t.slice(m.index + m[0].length).split(/\n|(?:^|[^\u0900-\u097F])(?:ता|त|जि|तालुका|जिल्हा|जात|मो)(?![\u0900-\u097F])/)[0].slice(0, 90); (x.match(/[\u0900-\u097F]{4,}/g) || []).forEach(function (w) { if (!GENP.test(w)) o[w] = 1; }); }
+    return o;
+  }
+  var KIN = '(?:पती|पत्नी|नवरा|सास[ूुर]\\S{0,2}|दीर|दिर|जाव[ुू]|नणंद|मेव्?हण\\S*|साळ[ाे]|भाऊ|भाउ|भावा\\S*|बहि?ी?ण|पुतण\\S*|पुतन\\S*|काका|मामा|भाचा|जावई|सून|वडील\\S*|वडि?ील\\S*)';
+  function relOf(d, P) {
+    if (!P.ok) return ''; if (TEXT.accusedKnown('फिर्यादी\nआरोपी\n' + P.a) !== true) return /अज्ञ|अनोळखी/.test(P.a) ? 'अनोळखी' : '';
+    var nm = (P.a.split(/वय|रा\s*[.\-]/)[0].match(/[\u0900-\u097F]{3,}/g) || []).slice(0, 2), m, re = new RegExp('(?:^|[^\\u0900-\\u097F])' + KIN + '(?![\\u0900-\\u097F])', 'g');
+    while ((m = re.exec(d))) { var w = d.slice(m.index + m[0].length, m.index + m[0].length + 30), b = d.slice(Math.max(0, m.index - 14), m.index); if (/^\s*(?:नामे|आरोपी)/.test(w) && (/^\s*आरोपी/.test(w) || nm.length && w.indexOf(nm[0]) >= 0) || /आरोपी\S*\s*(?:हा|ही|हे)\s*[^,।]{0,8}$/.test(b)) return 'नातेवाईक'; }
+    if (/शेजार(?:ी|चा|चे|ील)\s*(?:राहणार|राहत|आरोपी|इसम)|आरोपी\S*[^,।]{0,20}शेजार(?:ी|चा)\s*(?:आहे|असून|राह)/.test(d)) return 'शेजारी';
+    if (/ओळखी\s*(?:च|त)|ओळखत/.test(d) && !/अनोळखी|ओळखत\s*नाही/.test(d)) return 'ओळखीचे';
+    if (/अनोळखी/.test(d)) return 'अनोळखी';
+    var c = villages(P.c), a = villages(P.a); return Object.keys(a).some(function (x) { return c[x]; }) ? 'एकाच गावातील' : '';
+  }
+  // जतन झालेल्या जुन्या नोंदी: जे रकाने ॲपने रिकामे / "0" ठेवले होते तेच भरतो. हाताने लिहिलेले किंवा मुद्दाम पुसलेले तसेच
+  var HXV = 2, HXD = { aa: '00', arrest: '0' };
+  function hbtFill(r, fixes) {
+    if (!hbtKind(r.head)) return r.hx || {};
+    if (!r.hx) { r.hx = hbtPrefill(r, fixes); r.hxv = HXV; return r.hx; }
+    if (r.hxv === HXV) return r.hx;
+    var nw = hbtPrefill(r, fixes), o = r.hx, o0 = r.hx0;
+    Object.keys(nw).forEach(function (k) { var v = o[k] == null ? '' : o[k], b = o0 && o0[k] != null ? o0[k] : HXD[k] || ''; if (nw[k] !== '' && v === b) o[k] = nw[k]; });
+    r.hx0 = JSON.parse(JSON.stringify(nw)); r.hxv = HXV; return o;
+  }
   function hbtPrefill(r, fixes) {
     var cv = makeConv(fixes);
     var k = hbtKind(r.head), x = {};
-    var det = cv(r.details), st = cv(r.stolen);
+    var det = cv(r.details), st = cv(r.stolen), P = splitParty(cv(r.party)), N = accN(P), arr = arrOf(cv(r.arrest), N);
     TEXT.prevOf(st).forEach(function (q) { st = st.split(q).join(' '); }); st = st.replace(/\s{2,}/g, ' ').trim();
     if (TEXT.blank(st) || !/[ऀ-ॿA-Za-z0-9]{3,}/.test(st)) st = '';
     var fromDet = '';
     if (k === 'H' || k === 'T') fromDet = TEXT.stolenSentence(det);
     if (k === 'H') {
-      x.stolen = st || fromDet; x.recovered = (cv(r.recovered) || '').replace(/^[-–\s]*$/, '') || '00'; x.method = ''; x.aa = '00';
-      var mth = det.match(/(शटर|शेटर|दाराचा कुलूप|दाराचे कुलूप|कुलुप|कुलूप|कडी|कोंडा|खिडकी|ग्रील)[^,।;]{0,25}?(तोडून|तोडुन|वाकवून|वाकवुन|उचकटून|उचकटुन|काढून|काढुन)/);
+      x.stolen = st || fromDet; x.recovered = (cv(r.recovered) || '').replace(/^[-–\s]*$/, '') || '00'; x.method = ''; x.aa = arr || '00';
+      var mth = det.match(/(शटर|शेटर|दाराचा कुलूप|दाराचे कुलूप|दाराचे लॉक|कुलुप|कुलूप|कडी|कोंडा|खिडकी|ग्रील|लॉक|ताला|टाळे)[^,।;]{0,25}?(तोडून|तोडुन|वाकवून|वाकवुन|उचकटून|उचकटुन|काढून|काढुन)/);
       if (mth) x.method = mth[0];
     } else if (k === 'T') {
       var bike = det.match(BIKE_RE);
@@ -3255,13 +3343,11 @@ var REPORT = (function () {
       var kim = (det.match(/(?:किंमती|किमती|कीमती|किंमत|किमत|किं|की|कि)\s*[-:,.]?\s*\d[\d,]{2,}/g) || []).join(' ');
       var v1 = +amounts(st || x.desc) || 0, v2 = +amounts(kim) || 0;
       x.value = String(Math.max(v1, v2) || '');
-      x.recovered = (cv(r.recovered) || '').replace(/^[-–\s]*$/, '') || '0'; x.arrest = '0';
+      x.recovered = (cv(r.recovered) || '').replace(/^[-–\s]*$/, '') || '0'; x.arrest = arr || '0';
     } else if (k === 'U') {
-      var a = ages(cv(r.party));
-      x.weapon = ''; x.reason = ''; x.cAge = a[0] || ''; x.aAge = a.slice(1).join(', '); x.total = a.length > 1 ? String(a.length - 1) : '';
-      x.arrested = ''; x.relation = ''; x.action = ''; x.disposal = 'पोस्टे';
-      var w = det.match(/(काठी|काठीने|लाकडी दांडा|लाकडी दांड(?=[्य])|लोखंडी रॉड|रॉड|चाकू|चाकु|सुरा|कुऱ्हाड|कुर्‍हाड|दगड|विट|बेल्ट|हाताबुक्क्यांनी|हातबुक्क्यांनी|लाथाबुक्क्यांनी)/);
-      if (w) x.weapon = w[1] === 'लाकडी दांड' ? 'लाकडी दांडा' : w[1];
+      var a = ages(cv(r.party)), ca = P.ok ? ages(P.c) : a.slice(0, 1), aa = P.ok ? ages(P.a) : a.slice(1), d1 = det.replace(/\s+/g, ' ');
+      x.weapon = weaponOf(d1); x.reason = reasonOf(d1); x.cAge = ca[0] || ''; x.aAge = aa.join(', '); x.total = N ? String(N) : aa.length ? String(aa.length) : '';
+      x.arrested = arr; x.relation = relOf(d1, P); x.action = istOf([cv(r.arrest), cv(r.stolen), cv(r.recovered), cv(r.invest), det], (String(cv(r.filed)).match(/20\d\d/) || [''])[0]); x.disposal = 'पोस्टे';
     }
     return x;
   }
@@ -3270,7 +3356,7 @@ var REPORT = (function () {
     var H = [], T = [], U = [];
     recs.slice().sort(function (a, b) { return (PS_ORDER[a.ps] || 9) - (PS_ORDER[b.ps] || 9) || (+a.no - +b.no); }).forEach(function (r) {
       var k = hbtKind(r.head); if (!k) return;
-      var x = r.hx || hbtPrefill(r, fixes);
+      var x = hbtFill(r, fixes);
       var f = fields(r, { cv: cv, month: month, full: true });
       var crime = f.crime;
       if (k === 'H') H.push([PSU[r.ps], crime, f.place, f.occ, f.filed, x.stolen, x.recovered, x.method, x.aa]);
@@ -3465,7 +3551,7 @@ var REPORT = (function () {
     });
     return sheets;
   }
-  return { parts: parts, under: under, buildDocx: buildDocx, crtRow: crtRow, CRTH: CRTH, yearlyModel: yearlyModel, yearlyXlsx: yearlyXlsx, yearlySheets: yearlySheets, buildXlsx: buildXlsx, monthName: monthName, divisionModel: divisionModel, hbtModel: hbtModel, hbtPrefill: hbtPrefill, hbtKind: hbtKind, makeConv: makeConv, fields: fields, countReport: countReport, PSU: PSU, modelHtml: modelHtml };
+  return { parts: parts, under: under, buildDocx: buildDocx, crtRow: crtRow, CRTH: CRTH, yearlyModel: yearlyModel, yearlyXlsx: yearlyXlsx, yearlySheets: yearlySheets, buildXlsx: buildXlsx, monthName: monthName, divisionModel: divisionModel, hbtModel: hbtModel, hbtPrefill: hbtPrefill, hbtFill: hbtFill, hbtKind: hbtKind, makeConv: makeConv, fields: fields, countReport: countReport, PSU: PSU, modelHtml: modelHtml };
 })();
 if (typeof module !== 'undefined') module.exports = REPORT;
 
@@ -4523,7 +4609,7 @@ function api_process(files) {
 function decorate_(recs, fixes, month) {
   var cv = REPORT.makeConv(fixes);
   recs.forEach(function (r) {
-    r.hx = REPORT.hbtPrefill(r, fixes);
+    r.hx = REPORT.hbtPrefill(r, fixes); r.hxv = 2;
     var f = REPORT.fields(r, { cv: cv, month: month, full: true });
     r.u = f;
   });
@@ -5964,7 +6050,7 @@ var HBTF = {
 };
 function renderHbt() {
   var groups = { H: [], T: [], U: [] };
-  S.records.forEach(function (r) { var k = kind(r.head); if (k) { r.hx = r.hx || {}; groups[k].push(r); } });
+  S.records.forEach(function (r) { var k = kind(r.head); if (k) { REPORT.hbtFill(r, S.fixes); groups[k].push(r); } });
   var titles = { H: 'घरफोडी', T: 'चोरी', U: 'दुखापत' };
   var card = function (r, k) {
     var ws = warnsOf(r).filter(function (w) { return w !== 'हेड ठरलेला नाही'; });
