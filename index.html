@@ -1287,7 +1287,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <button class="zst" style="border:0" data-go="log"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/><path d="M12 8v4.500l3 1.800"/></svg></span><span class="x"><b>बदलांची नोंद</b><small>केव्हा काय बदलले ते पाहा, चुकलेला बदल परत फिरवा</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-01-2027.4</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-01-2027.5</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -2944,6 +2944,27 @@ var REPORT = (function () {
     return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (o.shade ? '<w:shd w:val="clear" w:color="auto" w:fill="' + o.shade + '"/>' : '') + '<w:vAlign w:val="' + (o.header ? 'center' : 'top') + '"/></w:tcPr>' +
       paras.map(function (p) { return paraXml(p, { size: o.size, bold: o.bold, align: o.align, kruti: o.kruti, after: 20, keepNext: o.keepNext }); }).join('') + '</w:tc>';
   }
+  /* ओळीची अंदाजे उंची (pt): लांब हकिगत असलेली ओळ पानात मावते का ते आधीच कळण्यासाठी */
+  function textW(t) { var n = 0, c, i; for (i = 0; i < t.length; i++) { c = t.charAt(i); n += c === ' ' ? 3.5 : /[\u0901\u0902\u093c\u0941-\u0948\u094d\u0951-\u0957\u0962\u0963]/.test(c) ? 0 : /[\u0903\u093e-\u0940\u0949-\u094c]/.test(c) ? 2.8 : /[\u0900-\u097F]/.test(c) ? 6.5 : 5.5; } return n; }
+  function cellH(t, w, size, kruti) {
+    var k = size / 9.5, max = Math.max(8, w / 20 - 7), n = 0;
+    String(t == null ? '' : t).split(/\n+/).forEach(function (p) { p = p.trim(); if (!p) return; var x = 0; n++; p.split(/\s+/).forEach(function (q) { var l = textW(q) * k; if (x && x + 3.5 * k + l > max) { n++; x = 0; } x += (x ? 3.5 * k : 0) + l; while (x > max) { n++; x -= max; } }); });
+    return Math.max(1, n) * (kruti ? 13.6 : 16.7) * k + 4;
+  }
+  function rowH(r, widths, size, kruti) { return r.reduce(function (m, c, i) { return Math.max(m, cellH(c, widths[i], size, kruti)); }, 0); }
+  // एखादी ओळ पानात मावत नसेल तर रिकाम्या रकान्यांची रुंदी लांब मजकुराच्या रकान्याला देतो
+  function fitWidths(headers, rows, widths, size, kruti, room) {
+    var R = rows.filter(function (r) { return Array.isArray(r) && r.length === widths.length; }), w = widths.slice(), step = Math.round(w.reduce(function (a, b) { return a + b; }, 0) * 0.008);
+    if (!R.length) return w;
+    var low = w.map(function (x, i) { var m = 0; [headers[i]].concat(R.map(function (r) { return r[i]; })).forEach(function (t, j) { String(t == null ? '' : t).split(/\s+/).forEach(function (q) { m = Math.max(m, textW(q) * (j ? size / 9.5 : 1.08)); }); }); return Math.min(x, Math.max(x * 0.55, (m + 8) * 20)); });
+    var H = function (v) { return R.reduce(function (m, r) { return Math.max(m, rowH(r, v, size, kruti)); }, 0); }, h = H(w);
+    for (var g = 0; g < 120 && h > room; g++) {
+      var t = R.filter(function (r) { return rowH(r, w, size, kruti) === h; })[0], c = t.map(function (x, i) { return cellH(x, w[i], size, kruti); }).indexOf(h), best = null;
+      w.forEach(function (x, i) { if (i === c || x - step < low[i]) return; var v = w.slice(); v[i] -= step; v[c] += step; var own = R.reduce(function (m, r) { return Math.max(m, cellH(r[i], v[i], size, kruti)); }, 0); if (own < h && (!best || own < best.own)) best = { v: v, own: own }; });
+      if (!best) break; w = best.v; h = H(w);
+    }
+    return w;
+  }
   function tableXml(headers, rows, widths, o) {
     var total = widths.reduce(function (a, b) { return a + b; }, 0);
     var b = '<w:tblBorders>' + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(function (e) { return '<w:' + e + ' w:val="single" w:sz="4" w:space="0" w:color="595959"/>'; }).join('') + '</w:tblBorders>';
@@ -2979,7 +3000,8 @@ var REPORT = (function () {
     rows.forEach(function (r, ri) {
       if (r.band) { x += '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cellXml(r.band, total, { size: r.size || o.size || 9.5, align: 'left', kruti: o.kruti, bold: true, shade: r.shade, keepNext: true }).replace('<w:tcW w:w="' + total + '" w:type="dxa"/>', '<w:tcW w:w="' + total + '" w:type="dxa"/><w:gridSpan w:val="' + widths.length + '"/>') + '</w:tr>'; return; }   // पूर्ण रुंदीची उपशीर्षक ओळ
       var cells = Array.isArray(r) ? r : r.c, bold = !Array.isArray(r) && r.bold, shade = !Array.isArray(r) && r.shade, kn = o.keep && ri < rows.length - 1;
-      x += '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cells.map(function (c, i) {
+      var tall = o.room && rowH(cells, widths, o.size || 9.5, o.kruti) > o.room * (ri && !rows[ri - 1].band ? 0.85 : 0.45);             // पानापेक्षा लांब ओळ: शीर्षकाखालूनच सुरू होऊन पुढच्या पानावर चालू राहते
+      x += '<w:tr>' + (tall ? '' : '<w:trPr><w:cantSplit/></w:trPr>') + cells.map(function (c, i) {
         var al = o.aligns ? (o.aligns[i] || 'center') : (i < 2 ? 'center' : 'left');
         return cellXml(c, widths[i], { size: o.size || 9.5, align: al, kruti: o.kruti, bold: bold, shade: shade, keepNext: kn });
       }).join('') + '</w:tr>';
@@ -3010,9 +3032,10 @@ var REPORT = (function () {
       if (sec.mainN) { body += paraXml(sec.main + '   (' + sec.mainN + ')', { bold: true, size: 13, before: n && !brk ? 240 : (n ? 0 : 60), after: 80, keepNext: true, pageBreak: brk, shade: 'DCE6F2', kruti: o.kruti, line: 300 }); }
       if (sec.title) body += paraXml(sec.title + (model.flow || sec.noCount ? '' : '   (' + (sec.n || sec.rows.length) + ')'), { bold: true, size: 12.5, before: sec.mainN ? 0 : n && !brk ? 240 : (n ? 0 : 60), after: 100, keepNext: true, pageBreak: brk && !sec.mainN, shade: sec.sub ? 'DCE6F2' : 'F2F2F2', kruti: o.kruti, line: 300 });
       var tw = sec.widthPct ? Math.round(usable * sec.widthPct) : usable;
+      var room = (PH - 2 * M) / 20 - 105, cw = scale(sec.weights, tw); if (!sec.hrows && !model.flow) cw = fitWidths(sec.headers, sec.rows, cw, sec.size || 9.5, o.kruti, room * 0.6);
       parts(sec).forEach(function (q, qi) {
       if (q.t) body += paraXml(q.t, { bold: true, size: 12.5, before: qi ? 240 : 0, after: 100, keepNext: true, shade: 'F2F2F2', kruti: o.kruti, line: 300 });
-      body += tableXml(sec.headers, q.rows, scale(sec.weights, tw), { size: sec.size || 9.5, kruti: o.kruti, hrows: sec.hrows, aligns: sec.aligns, hsize: sec.hsize, keep: !!model.flow && sec.rows.length <= 24, khead: !!(sec.sub || sec.main), repeat: opts.repeat });
+      body += tableXml(sec.headers, q.rows, cw, { size: sec.size || 9.5, kruti: o.kruti, hrows: sec.hrows, aligns: sec.aligns, hsize: sec.hsize, keep: !!model.flow && sec.rows.length <= 24, khead: true, room: room, repeat: opts.repeat });
       });
       if (sec.note) body += paraXml(sec.note, { size: 8.5, before: 40, kruti: o.kruti, color: '595959' });
       n++;
