@@ -1016,7 +1016,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
   <!-- FILES -->
   <section id="v-files" class="hide">
     <div class="card">
-      <div class="row" style="align-items:center;gap:10px"><h2 style="margin:0">PS ची B Part फाईल टाका</h2><span id="monthChip" class="badge" style="display:none"></span><span style="flex:1"></span><button class="btn sm restartBtn hide" data-restart="1">↻ नवीन महिना सुरू करा</button></div>
+      <div class="row" style="align-items:center;gap:10px"><h2 style="margin:0">PS ची B Part फाईल टाका</h2><span id="monthChip" class="badge" style="display:none"></span><span style="flex:1"></span><button class="btn sm restartBtn hide" data-restart="1">नवीन महिना सुरू करा</button></div>
       <p class="muted small" style="margin:4px 0 12px">प्रत्येक PS च्या खान्यात त्याची .docx फाईल टाका. तिन्ही आल्या की app आपोआप वाचून चुका शोधते. महिना फाईलमधूनच ओळखला जातो.</p>
       <div class="seg" id="fmSeg" style="margin-bottom:12px"><button data-fm="ps" class="on">PS वाईज फाईल</button><button data-fm="all">एकत्र फाईल</button></div>
       <div id="fmAll" class="hide">
@@ -1029,6 +1029,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <label class="drop mini" id="drop"><input type="file" id="fileIn" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden><div>📂 तिन्ही फाईल्स एकदम निवडायच्या असतील तर इथे टॅप करा / ओढा</div></label>
       </div>
       <div id="autoHint" class="small" style="margin-top:8px"></div>
+      <div id="freshBox" style="margin-top:12px"></div>
       <div class="flist" id="flist"></div>
     </div>
     <div id="skipBox"></div>
@@ -1280,7 +1281,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <button class="zst" style="border:0" data-go="log"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/><path d="M12 8v4.500l3 1.800"/></svg></span><span class="x"><b>बदलांची नोंद</b><small>केव्हा काय बदलले ते पाहा, चुकलेला बदल परत फिरवा</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 31-12-2026.4</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-01-2027.1</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -2145,6 +2146,7 @@ var TEXT = (function () {
       if (/^\s*(?:गुन्हा\s*)?(?:उघड|अउघड|मिळून\s*आल[ीा]|मिळुन\s*आल[ीा]|फरार|मृत)\s*[-–.]?\s*$/.test(l)) return false;
       // नाव नसलेला "ट्रक / बस ... चा चालक" = आरोपी अजून निष्पन्न नाही
       if (/चालक\s*[-–.]?\s*$/.test(l) && !/नामे|नाव/.test(l)) return false;
+      if (/(?:टेलर|ट्रेलर|ट्रॅलर|ट्रक|कार|बस|वाहन|गाडी|टिप्पर|ट्रॅक्टर|दुचाकी|मोपेड|पिकअप|कंटेनर|मो\.?\s*सा)[^\n]*\d{3,4}\s*(?:चा|ची|चे|च)?\s*[-–.]?\s*$/.test(l) && !/वय|नामे|नाव|रा[\s.\-]/.test(l)) return false;      // फक्त वाहन क्रमांक, चालकाचे नाव नाही
       return true;
     });
     return real.length > 0;
@@ -2425,7 +2427,7 @@ var TEXT = (function () {
     var acc = accusedKnown(normParty(u.party));
     var hasArrest = /अटक|सु?ू?चना\s*पत्र|सूचनापत्र|नोटि?स|35\s*\(|३५|प्रतिबंधक|जामीन|फरार|पाहिजे|हजर/.test(u.arrest || '') || /सुचनापत्र|सूचनापत्र/.test(u.arrest || '');
     var arrested = /अटक/.test(u.arrest || '') && !/नाही|नसून/.test(u.arrest || '');
-    if (acc === true && blank(u.arrest)) w.push('आरोपी आहे पण अटक / सूचनापत्र / प्रतिबंधक कारवाई नोंद नाही');
+    if (acc === true && blank(u.arrest)) w.push(/अटक|सु?ू?चना\s*पत्र/.test(u.stolen || '') ? 'अटक / सूचनापत्राची माहिती चुकून "चोरीस गेलेला माल" रकान्यात लिहिली आहे, अटक रकान्यात हवी' : 'आरोपी आहे पण अटक / सूचनापत्र / प्रतिबंधक कारवाई नोंद नाही');
     var kind = /घरफोडी/.test(h) ? 'H' : /चोरी/.test(h) ? 'T' : /दुखापत/.test(h) ? 'U' : '';
     if (kind === 'H' || kind === 'T') {
       var st = (hx.stolen || hx.desc || u.stolen || '').trim();
@@ -2436,7 +2438,7 @@ var TEXT = (function () {
     }
     if (kind === 'U') {
       if (blank(hx.weapon)) w.push('हत्यार नोंद नाही');
-      if (blank(hx.reason)) w.push('कारण नोंद नाही');
+      if (blank(hx.reason) && !/कारण\s*नस(?:ता|त)|विनाकारण|विना\s*कारण/.test(u.details || '')) w.push('कारण नोंद नाही');
       if (blank(hx.cAge)) w.push('फिर्यादी वय नाही');
       if (acc === true && blank(hx.aAge)) w.push('आरोपी वय नाही');
     }
@@ -3249,8 +3251,8 @@ var REPORT = (function () {
       var a = ages(cv(r.party));
       x.weapon = ''; x.reason = ''; x.cAge = a[0] || ''; x.aAge = a.slice(1).join(', '); x.total = a.length > 1 ? String(a.length - 1) : '';
       x.arrested = ''; x.relation = ''; x.action = ''; x.disposal = 'पोस्टे';
-      var w = det.match(/(काठी|काठीने|लाकडी दांडा|लोखंडी रॉड|रॉड|चाकू|चाकु|सुरा|कुऱ्हाड|कुर्‍हाड|दगड|विट|बेल्ट|हाताबुक्क्यांनी|हातबुक्क्यांनी|लाथाबुक्क्यांनी)/);
-      if (w) x.weapon = w[1];
+      var w = det.match(/(काठी|काठीने|लाकडी दांडा|लाकडी दांड(?=[्य])|लोखंडी रॉड|रॉड|चाकू|चाकु|सुरा|कुऱ्हाड|कुर्‍हाड|दगड|विट|बेल्ट|हाताबुक्क्यांनी|हातबुक्क्यांनी|लाथाबुक्क्यांनी)/);
+      if (w) x.weapon = w[1] === 'लाकडी दांड' ? 'लाकडी दांडा' : w[1];
     }
     return x;
   }
@@ -4074,8 +4076,8 @@ var CHECKS = (function () {
   function issues(r, ctx) {
     ctx = ctx || {};
     var out = [], u = r.u || {}, hx = r.hx || {}, h = r.head || '', kind = kindOf(h);
-    if (r.isNew) out.push({ lv: 'hi', k: 'new', t: 'नवीन नोंद (अद्ययावत फाईलमधून) – तपासा' });
-    if (r.chg && r.chg.length) out.push({ lv: 'hi', k: 'chg', t: 'PS ने बदल केला: ' + r.chg.map(function (c) { return c.label; }).join(', ') });
+    if (r.isNew) out.push({ lv: 'low', k: 'new', t: 'नवीन नोंद (दुरुस्त फाईलमधून)' });
+    if (r.chg && r.chg.length) out.push({ lv: 'low', k: 'chg', t: 'PS ने बदल केला: ' + r.chg.map(function (c) { return c.label; }).join(', ') });
     if (r.missing) out.push({ lv: 'hi', k: 'miss', t: 'नवीन फाईलमध्ये ही नोंद नाही – PS ने काढली का?' });
     var ws = []; try { ws = TEXT.validate(r); } catch (e) {}
     ws.forEach(function (w) {
@@ -5088,10 +5090,26 @@ function nz(x) { return String(x || '').replace(/\s+/g, ' ').trim(); }
 // कायद्याचे नाव वेगळ्या शब्दांत (मदाका / म.दा.का. / महाराष्ट्र दारूबंदी कायदा) तरी गुन्हा ओळ एकच
 function canonCrime(raw) { try { return TEXT.normCrime(KD.convert(String(raw || '').replace(/¼/g, '(').replace(/½/g, ')'))).replace(/[\s.,\-]+/g, ''); } catch (e) { return nz(raw); } }
 function sameCrime(a, b) { return canonCrime(a) === canonCrime(b); }
+// PS च्या फाईलमधला मूळ मजकूर (आपण केलेल्या दुरुस्तीआधीचा)
+function fileText(r, f) { return f === 'crime' && r.crime0 !== undefined ? r.crime0 : r[f]; }
+// फक्त जागा / चिन्हे बदलली तर तो बदल मानत नाही
+function bare(x) { return String(x || '').replace(/डभ्/g, 'MH').replace(/[^\p{L}\p{M}\p{N}]+/gu, '').toLowerCase(); }
+// Word मध्ये फक्त फॉन्ट, जागा किंवा चिन्ह बदलले तरी मूळ अक्षरे तीच
+function rawBare(x) { return String(x || '').replace(/[\s\u0001\u0002\-–—@.,:;\]\['‘’"*()¼½\/&]+/g, ''); }
 function mergeRecords(newRecs, touched) {
+  S.records.forEach(function (r) { if (touched[r.ps]) { delete r.chg; delete r.isNew; } });      // आधीच्या फाईलच्या बदलांची खूण
   var oldBy = {}, seen = {}, out = S.records.slice(), ids = {}, st = {}, tot = { added: 0, changed: 0, same: 0, missing: 0 };
   // तुम्ही आधी दुरुस्त केलेला क्रमांक त्याच फाईलमध्ये पुन्हा चुकीचा आला तर तीच दुरुस्ती
   S.records.forEach(function (o) { if (!o.no0) return; var k = function (r, no) { return r.ps === o.ps && (r.table === 'M') === (o.table === 'M') && r.no === no; }; if (newRecs.some(function (n) { return k(n, o.no); })) return; var n = newRecs.filter(function (x) { return k(x, o.no0); })[0]; if (n) renumber(n, o.no); });
+  // PS ने चुकीचा क्रमांक सुधारला (1169 → 1069): तीच नोंद धरा, नाहीतर एकच गुन्हा दोनदा येतो
+  var kq = function (r) { return recKey(r); }, hasN = {}, hasO = {}, tail = function (r) { return canonCrime(r.crime).replace(/^\D*[\d,+]+\/\d{2,4}/, ''); };
+  newRecs.forEach(function (n) { hasN[kq(n)] = 1; }); S.records.forEach(function (o) { hasO[kq(o)] = 1; });
+  var lostO = S.records.filter(function (o) { return touched[o.ps] && !hasN[kq(o)]; }), freshN = newRecs.filter(function (n) { return !hasO[kq(n)]; });
+  var twin = function (o, n) { var d = rawBare(o.filed); return o.ps === n.ps && (o.table === 'M') === (n.table === 'M') && /\d{5,}/.test(d) && d === rawBare(n.filed) && (bare((o.u || {}).party || (o.u || {}).deceased) === bare((n.u || {}).party || (n.u || {}).deceased)) && tail(o) === tail(n); };
+  lostO.forEach(function (o) { var c = freshN.filter(function (n) { return twin(o, n); }); if (c.length === 1 && lostO.filter(function (x) { return twin(x, c[0]); }).length === 1) { o.no = c[0].no; delete o.noOk; } });
+  // आधीच्या वेळी दोन्ही क्रमांक यादीत आले असतील तर जुना चुकीचा काढा
+  var twice = lostO.filter(function (o) { return o.missing && !hasN[kq(o)] && newRecs.filter(function (n) { return hasO[kq(n)] && twin(o, n); }).length === 1; });
+  if (twice.length) { S.records = S.records.filter(function (r) { return twice.indexOf(r) < 0; }); out = S.records.slice(); }
   var psHad = {}; S.records.forEach(function (r) { psHad[r.ps] = 1; (oldBy[recKey(r)] = oldBy[recKey(r)] || []).push(r); ids[r.id] = 1; });
   // एकच क्रमांक दोनदा असेल तर दाखल तारखेवरून जोडी लावतो
   var pick = function (arr, n) { if (!arr || !arr.length) return null; var i = 0; if (arr.length > 1) { var d = CHECKS.pdate((n.u || n).filed), same = function (r) { var e = CHECKS.pdate((r.u || r).filed); return d && e && d.d === e.d && d.m === e.m; }, ix = arr.map(function (r, j) { return j; }), z = ix.filter(function (j) { return same(arr[j]) && arr[j].head === n.head; }); if (!z.length) z = ix.filter(function (j) { return same(arr[j]); }); if (z.length) i = z[0]; } return arr.splice(i, 1)[0]; };
@@ -5103,24 +5121,33 @@ function mergeRecords(newRecs, touched) {
       n.isNew = !!psHad[n.ps]; n.ok = false; n.hx0 = clone(n.hx); out.push(n); tot.added++; x.added++; return;
     }
     seen[o.id] = 1;
-    var diff = RAW.filter(function (f) { return nz(o[f]) !== nz(n[f]) && !(f === 'crime' && sameCrime(o[f], n[f])); });
+    delete o.missing;
+    var diff = RAW.filter(function (f) { var a = fileText(o, f), b = fileText(n, f); return nz(a) !== nz(b) && (f === 'crime' ? !sameCrime(a, b) : rawBare(a) !== rawBare(b)); });
+    if (diff.indexOf('crime') < 0 && o.crime0 === undefined && n.crime0 !== undefined) diff.push('crime');      // नवीन फाईल वाचताना ॲपने केलेली दुरुस्ती
     if (!diff.length) { tot.same++; x.same++; return; }
-    var chg = diff.map(function (f) { return { k: f, label: RAWLBL[f], was: (o.u && o.u[f]) || nz(o[f]), now: (n.u && n.u[f]) || nz(n[f]) }; });
+    var chg = diff.filter(function (f) { return f === 'crime' ? canonCrime(o.crime) !== canonCrime(n.crime) : bare((o.u || {})[f] || nz(o[f])) !== bare((n.u || {})[f] || nz(n[f])); }).map(function (f) { return { k: f, label: RAWLBL[f], was: (o.u && o.u[f]) || nz(o[f]), now: (n.u && n.u[f]) || nz(n[f]) }; });
     var secs = function (c) { try { return ENG.parseSections(c).order.slice().sort().join(); } catch (e) { return ''; } }, keepH = o.rule === 'final' && !!o.head && (diff.indexOf('crime') < 0 || secs(o.crime) === secs(n.crime));      // अंतिम B Part मधील head, कलम बदलले नसेल तर तसाच
     var c0 = o.nc && diff.indexOf('party') >= 0 && o.u ? cnt(o) : null;
-    RAW.forEach(function (f) { o[f] = n[f]; });
+    var cr = diff.indexOf('crime') >= 0, kept = !cr && o.crime0 !== undefined;      // kept = PS ने गुन्हा ओळ बदलली नाही, तुमची दुरुस्ती तशीच
     var ed = o.ed || {}, u0 = o.u0 || {}, nu = clone(n.u) || {};
+    RAW.forEach(function (f) { if (f === 'crime' ? !kept : diff.indexOf(f) >= 0) o[f] = n[f]; else if (f !== 'crime' && o.u && o.u[f] !== undefined) nu[f] = o.u[f]; });      // न बदललेला मजकूर जसाच्या तसा (फॉन्ट बदलल्याने MH चे "डभ्" होत नाही)
     diff.forEach(function (f) { delete ed[f]; delete u0[f]; });          // PS changed this field: PS wording wins
+    if (cr) {      // जुन्या फाईलमधल्या चुकीच्या खुणा पुसा, नवीन फाईलच्या घ्या
+      if (n.ed && n.ed.crime !== undefined) { ed.crime = n.ed.crime; u0.crime = (n.u0 || {}).crime; }
+      ['crime0', 'af285', 'no0'].forEach(function (k) { if (n[k] !== undefined) o[k] = n[k]; else delete o[k]; });
+      o.af = (o.af || []).filter(function (a) { return a.k !== 'crime'; }).concat(n.af || []); delete o.afDone;
+    }
     Object.keys(ed).forEach(function (f) { nu[f] = ed[f]; });            // your corrections to other fields stay
     o.u = nu; o.ed = ed; o.u0 = u0;
     var oh = o.hx || {}, oh0 = o.hx0 || {}, nh = n.hx || {}, mh = {}, keys = {};
     Object.keys(oh).concat(Object.keys(nh)).forEach(function (k) { keys[k] = 1; });
     Object.keys(keys).forEach(function (k) { var edited = (k in oh0) ? oh[k] !== oh0[k] : !!oh[k]; mh[k] = edited ? oh[k] : nh[k]; });
     o.hx = mh; o.hx0 = clone(nh);
-    if (!o.manual && !keepH) { o.head = n.head; o.rule = n.rule; o.auto = n.auto; }
-    o.secs = n.secs; o.acts = n.acts;
+    if (!o.manual && !keepH && !kept) { o.head = n.head; o.rule = n.rule; o.auto = n.auto; }
+    if (!kept) { o.secs = n.secs; o.acts = n.acts; } else if (!keepH) reclassifyOne(o);
     if (o.nc && diff.indexOf('party') >= 0 && (c0 === null || c0 !== cnt(o))) { delete o.nc.an; delete o.nc.vn; }   // आरोपी/पीडित यादी बदलली – संख्या पुन्हा मोजा
-    o.chg = chg; o.ok = false; delete o.missing; delete o.psn; tot.changed++; x.changed++;
+    if (!chg.length) { tot.same++; x.same++; return; }
+    o.chg = chg; o.ok = false; delete o.psn; tot.changed++; x.changed++;
   });
   S.records.forEach(function (r) {
     if (touched[r.ps] && !seen[r.id] && !r.isNew) { if (!r.missing) { r.missing = true; r.ok = false; } tot.missing++; st[r.ps] = st[r.ps] || { added: 0, changed: 0, same: 0, missing: 0 }; st[r.ps].missing++; }
@@ -5164,8 +5191,8 @@ function startProcess() {
       tgt = r.month;
     } else if (!hadWork && r.month && S.month && r.month !== S.month && confirm('तुम्ही माहे ' + S.month + ' निवडला आहे, पण फाईलमधील तारखा माहे ' + r.month + ' च्या आहेत.\n\nमाहे ' + r.month + ' म्हणून घ्यायची?')) tgt = r.month;
     _procBusy = true;
-    // हा महिना आधीच जतन असेल तर नवीन फाईल त्यातच मिसळा
-    return (merge && !sw ? Promise.resolve(null) : autoSaveNow().then(function () { return ARC.old(monthKey(tgt)); })).then(function (saved) {
+    // हा महिना आधीच जतन असेल तर नवीन फाईल त्यातच मिसळा ("पुन्हा नव्याने" असेल तर नाही)
+    return (merge && !sw ? Promise.resolve(null) : autoSaveNow().then(function () { return ARC.old(monthKey(tgt)); }).then(function (o) { return FRESH.take(monthKey(tgt), o); })).then(function (saved) {
     _procBusy = false;
     // ज्या PS ची फाईल आत्ता आली त्याचीच यादी नवीन; बाकी PS च्या न वाचलेल्या ओळी तशाच राहतात
     S.skipped = ((merge && !sw ? S.skipped : saved && saved.skipped) || []).filter(function (x) { return !nps[x.ps]; }).concat(nsk);
@@ -5749,7 +5776,51 @@ function restartWork() {
   });
 }
 document.addEventListener('click', function (e) { var b = e.target.closest('[data-restart]'); if (!b) return; e.stopPropagation(); $('bsheet').classList.remove('on'); restartWork(); }, true);
-function syncRestart() { var on = !!(S.records.length || S.files.length); Array.prototype.forEach.call(document.querySelectorAll('.restartBtn'), function (b) { b.classList.toggle('hide', !on); }); }
+/* तोच महिना पुन्हा नव्याने. जुनी नोंद पहिली नवीन फाईल वाचेपर्यंत तशीच; नंतर तिची एक प्रत वेगळी ठेवतो ("जुने परत आणा") */
+var FRESH = (function () {
+  var key = '', have = null;
+  function db(mode, fn) {
+    return new Promise(function (res, rej) {
+      var q = indexedDB.open('bps_before', 1); q.onupgradeneeded = function () { q.result.createObjectStore('m', { keyPath: 'key' }); }; q.onerror = function () { rej(q.error); };
+      q.onsuccess = function () { var d = q.result, t = d.transaction('m', mode), r = fn(t.objectStore('m')); t.oncomplete = function () { d.close(); res(r.result); }; t.onerror = t.onabort = function () { d.close(); rej(t.error || new Error('प्रत ठेवता आली नाही')); }; };
+    });
+  }
+  function draw() {
+    var b = $('freshBox'); if (!b) return; var k = monthKey(S.month), h = '';
+    if (key && key === k) h = '<div class="banner" style="margin:0">माहे ' + esc(S.month) + ' नव्याने सुरू आहे. आता PS च्या फाईल्स टाका. पहिली फाईल वाचेपर्यंत जुने काम जतन आहे. <button class="btn sm" data-fresh="stop">नको, जुनेच ठेवा</button></div>';
+    else if (k && S.records.length) h = '<button class="btn sm" data-fresh="go">माहे ' + esc(S.month) + ' पुन्हा नव्याने सुरू करा</button>';
+    if (k && have === k && !key) h += ' <button class="btn sm ghost" data-fresh="back">नव्याने करण्याआधीचे परत आणा</button>';
+    b.innerHTML = h;
+  }
+  function look() { db('readonly', function (s) { return s.getAllKeys(); }).then(function (l) { have = l[0] || null; draw(); }, function () {}); }
+  function go() {
+    if (!confirm('माहे ' + S.month + ' पुन्हा नव्याने सुरू करायचा?\n\nतिन्ही PS च्या फाईल्स पुन्हा टाकाव्या लागतील. या महिन्यात तुम्ही हाताने केलेल्या दुरुस्त्या आणि भरलेली माहिती नवीन यादीत येणार नाही.\n\nबाकीचे महिने तसेच राहतील. जुनी यादी परत आणता येईल.')) return;
+    var m = S.month; autoSaveNow().then(function () {
+      if (_asBad) { toast('आधी चालू काम जतन होऊ शकले नाही, म्हणून नव्याने सुरू केले नाही', true); return; }
+      clearWork(); S.month = m; key = monthKey(m); $('monthIn').value = m; $('monthTag').textContent = 'माहे ' + m; renderHome(); show('files'); draw(); toast('माहे ' + m + ' नव्याने – आता PS च्या फाईल्स टाका');
+    });
+  }
+  // नवीन फाईल वाचली: जुन्या महिन्याची प्रत ठेवली तरच तो बदलतो
+  function take(k, old) {
+    if (!key || key !== k) { key = ''; return Promise.resolve(old); }
+    if (!old || !old.records || !old.records.length) { key = ''; return Promise.resolve(null); }
+    return db('readwrite', function (s) { s.clear(); return s.put(old); }).then(function () { key = ''; have = k; return null; });
+  }
+  function back() {
+    var k = monthKey(S.month); if (!confirm('माहे ' + S.month + ' ची नव्याने करण्याआधीची यादी परत आणायची?\n\nआत्ताची यादी त्या जागी राहणार नाही.')) return;
+    db('readonly', function (s) { return s.get(k); }).then(function (m) {
+      if (!m) throw new Error('जुनी प्रत सापडली नाही');
+      return autoSaveNow().then(function () { m.savedAt = Date.now(); return ARC.put(m); }).then(function () { S.records = []; return db('readwrite', function (s) { return s.clear(); }); }).then(function () { have = null; openMonth(k); });
+    }).catch(fail);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fresh]'); if (!b) return; var a = b.dataset.fresh;
+    if (a === 'go') go(); else if (a === 'back') back(); else { var k = key; key = ''; openMonth(k); }
+  });
+  return { draw: draw, look: look, take: take, on: function () { return key; } };
+})();
+FRESH.look();
+function syncRestart() { FRESH.draw(); var on = !!(S.records.length || S.files.length); Array.prototype.forEach.call(document.querySelectorAll('.restartBtn'), function (b) { b.classList.toggle('hide', !on); }); }
 
 /* ---------- माहे निवडा: आधी महिना, मग PS फाईल्स ---------- */
 var MP_DEFAULT = '';
@@ -6204,6 +6275,14 @@ function updateChips(card, r) {
   card.querySelector('.chips').innerHTML = chipsHtml(r);
   card.classList.toggle('clean', !is.length); card.classList.toggle('hi', is.some(function (i) { return i.lv === 'hi'; }));
 }
+// दुरुस्त फाईलमध्ये काय बदलले: माहितीसाठी, चुका म्हणून मोजत नाही
+function chgHtml() {
+  var l = S.records.filter(function (r) { return r.isNew || (r.chg && r.chg.length); }); if (!l.length) return '';
+  var cut = function (t) { t = String(t || '—').replace(/\s+/g, ' '); return t.length > 110 ? t.slice(0, 110) + '…' : t; };
+  return '<details class="small chgl" style="margin-top:10px"><summary style="cursor:pointer">दुरुस्त फाईलमध्ये बदललेल्या नोंदी: ' + l.length + ' (चुका नाहीत, फक्त माहितीसाठी)</summary><div class="list" style="margin-top:6px">' + l.map(function (r) {
+    return '<div class="li"><span class="badge ps" data-ps="' + r.ps + '">' + PSU[r.ps] + '</span><b>' + (r.table === 'M' ? 'मर्ग ' : '') + esc(r.no) + '</b><div class="tx small">' + (r.isNew ? 'नवीन नोंद' : r.chg.map(function (c) { return esc(c.label) + ': ' + (/^(details)$/.test(c.k) ? 'मजकूर बदलला' : '<s class="muted">' + esc(cut(c.was)) + '</s> → ' + esc(cut(c.now))); }).join('<br>')) + '</div></div>';
+  }).join('') + '</div></details>';
+}
 function diffHtml(r) {
   if (!r.chg || !r.chg.length) return '';
   var cut = function (t) { t = String(t || '—').replace(/\n/g, ' '); return t.length > 150 ? t.slice(0, 150) + '…' : t; };
@@ -6332,7 +6411,7 @@ function renderQueue() {
   var afr = S.records.filter(function (r) { return r.af && r.af.length; });
   if (afr.length) h += '<details class="small" style="margin-top:10px"><summary style="cursor:pointer">🤖 app ने ' + afr.reduce(function (t, r) { return t + r.af.length; }, 0) + ' दुरुस्त्या आपोआप केल्या (' + afr.length + ' गुन्हे) – पाहा / मूळ परत आणा</summary><div class="list" style="margin-top:6px">' +
     afr.map(function (r) { return r.af.map(function (a, i) { return '<div class="li"><span class="badge ps" data-ps="' + r.ps + '">' + PSU[r.ps] + '</span><b>' + esc(r.no) + '</b><div class="tx small">' + esc(a.why) + '<br><span class="muted">आता: ' + esc(a.now) + '</span></div><button class="btn sm ghost" data-afundo="' + esc(r.id) + '" data-i="' + i + '">मूळ परत</button></div>'; }).join(''); }).join('') + '</div></details>';
-  $('qHead').innerHTML = h;
+  $('qHead').innerHTML = h + chgHtml();
   var b = S.batch || {}, bl = [];
   var od = [];
   (b.odd || []).forEach(function (o) {
