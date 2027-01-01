@@ -1,5 +1,5 @@
 /* बी-पार्ट सारथी – service worker: works offline, updates itself when a new version is uploaded */
-const VERSION = 'bps-202701010200';
+const VERSION = 'bps-202701010300';
 const CORE = ['./', './index.html', './manifest.webmanifest', './snd.js', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './pdf/pdf.js', './pdf/hb.js', './pdf/harfbuzz.js', './pdf/harfbuzz.wasm', './pdf/NotoSansDevanagari-Regular.ttf', './pdf/NotoSansDevanagari-Bold.ttf'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
