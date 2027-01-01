@@ -884,6 +884,12 @@ body[data-rls="1"] main .mreg,body[data-rls="1"] main .rtabs,body[data-rls="1"] 
 #monthTag{padding:12px 0;margin:-12px 0}
 .gch{width:26px;height:26px;border-radius:9px;background:var(--brandSoft);flex:none;display:grid;place-items:center}.gch::before{content:"";width:7px;height:7px;border:solid var(--brand2);border-width:0 2.4px 2.4px 0;transform:translate(-1px) rotate(-45deg);transition:transform .16s}.gch.on::before{transform:translateY(-2px) rotate(45deg)}
 .group>header{min-height:48px;border-left:0}.group>header h3{font-size:16.5px}.group>header:focus-visible{outline:2.5px solid var(--brand2);outline-offset:-3px;border-radius:18px}.rvm{padding:12px;text-align:center}
+/* तपासणी: पो.स्टे. निहाय आकडे व भाग */
+.psn i{font-style:normal;white-space:nowrap}.psn i.z{opacity:.5}.psn b{font-weight:700;font-variant-numeric:tabular-nums}
+.pnh{display:flex;gap:6px;flex-wrap:wrap}.pnh i{font-size:13px;padding:3px 10px;border-radius:99px}
+.pssub{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--surface2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14.5px}.pssub b{padding:3px 12px;border-radius:99px;font-size:14px}.pssub span{color:var(--muted);font-weight:600}
+.rv-nav button{flex-wrap:wrap}.rv-nav button .pnv{flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:4px;font-size:12.5px;font-weight:400;color:var(--muted);overflow:visible}.rv-nav .pnv b{color:var(--text)}.rv-nav em{flex:1 0 100%;font-style:normal;font-size:12.5px;color:var(--muted)}
+@media (max-width:640px){.group>header{flex-wrap:wrap}.group>header .pnh{order:9;flex:1 0 100%;padding-left:36px}}
 .ncf label{font-size:14px}.ncf label small{font-size:13px}.ncf .nk{font-size:14px;min-height:32px}.rg th i{font-size:11px}
 .sxl small{font-size:13.5px}.sxl .nm{font-size:15px}.rv-nav .rvh{background:none;color:var(--muted);font-size:13px}.topsearch kbd{background:none!important;color:#fff}
 .badge.ps[data-ps=bori]{color:#8f3a00}.badge.ps[data-ps=midc]{color:#07694a}#v-hbt>.row>.ghost{background:rgba(22,10,92,.4)!important;color:#fff!important}
@@ -1281,7 +1287,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <button class="zst" style="border:0" data-go="log"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/><path d="M12 8v4.500l3 1.800"/></svg></span><span class="x"><b>बदलांची नोंद</b><small>केव्हा काय बदलले ते पाहा, चुकलेला बदल परत फिरवा</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-01-2027.1</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-01-2027.2</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -5152,7 +5158,7 @@ function mergeRecords(newRecs, touched) {
   S.records.forEach(function (r) {
     if (touched[r.ps] && !seen[r.id] && !r.isNew) { if (!r.missing) { r.missing = true; r.ok = false; } tot.missing++; st[r.ps] = st[r.ps] || { added: 0, changed: 0, same: 0, missing: 0 }; st[r.ps].missing++; }
   });
-  S.records = out;
+  S.records = out.sort(psSort);      // नवीन आलेले गुन्हेही आपापल्या पो.स्टे. मध्ये, क्रमांकाप्रमाणे
   return { tot: tot, st: st };
 }
 function mergeText(m) {
@@ -5365,23 +5371,34 @@ function simHtml(r) {
     '</div><div class="row" style="margin-top:6px"><button class="btn pri sm" data-simapply="' + esc(r.id) + '">निवडलेल्यांना लागू करा</button></div></div>';
 }
 var RVN = 15; S.rvMax = {};
-// ही नोंद दिसेल इतका तिचा हेड उघडा ठेव
-function rvShow(r) { var h = r.head || UNC, l = S.records.filter(function (x) { return matches(x) && (x.head || UNC) === h; }), i = l.indexOf(r); S.collapsed[h] = false; if (i >= (S.rvMax[h] || RVN)) S.rvMax[h] = i + 1; }
+// क्रम: बेला, बोरी, एमआयडीसी; त्यात आधी गुन्हे मग मर्ग, क्रमांकाप्रमाणे
+var PSK = Object.keys(PSU);
+function psSort(a, b) { var p = function (r) { var i = PSK.indexOf(r.ps); return i < 0 ? 9 : i; }; return p(a) - p(b) || (a.table === 'M') - (b.table === 'M') || (parseInt(a.no, 10) || 0) - (parseInt(b.no, 10) || 0); }
+function psN(l) { var o = {}; PSK.forEach(function (k) { o[k] = 0; }); l.forEach(function (r) { o[r.ps] = (o[r.ps] || 0) + 1; }); return o; }
+function psNHtml(l, cls, ps) { var n = psN(l); return '<span class="psn ' + cls + '">' + PSK.filter(function (k) { return !ps || k === ps; }).map(function (k) { return '<i class="' + (cls === 'pnh' ? 'badge ps' : '') + (n[k] ? '' : ' z') + '" data-ps="' + k + '">' + PSU[k] + ' <b>' + n[k] + '</b></i>'; }).join('') + '</span>'; }
+// ही नोंद दिसेल इतका तिचा हेड (त्या पो.स्टे. चा भाग) उघडा ठेव
+function rvShow(r) { var h = r.head || UNC, k = h + '|' + r.ps, l = S.records.filter(function (x) { return matches(x) && x.ps === r.ps && (x.head || UNC) === h; }).sort(psSort), i = l.indexOf(r); S.collapsed[h] = false; if (i >= (S.rvMax[k] || RVN)) S.rvMax[k] = i + 1; }
 function renderReview() {
   renderStats(); PSM.draw();
   if (!S.records.length) { $('groups').innerHTML = '<div class="card empty">आधी फाईल्स निवडून "वर्गीकरण करा" दाबा.</div>'; return; }
   var by = {}; S.records.forEach(function (r) { if (!matches(r)) return; var h = r.head || UNC; (by[h] = by[h] || []).push(r); });
   var order = [UNC].concat(headOrder());
-  var all = {}; S.records.forEach(function (r) { var h = r.head || UNC; all[h] = (all[h] || 0) + 1; });
-  $('rvNav').innerHTML = '<div class="rvh">हेड (' + Object.keys(all).length + ')</div><button data-rvh=""' + (S.rvHead ? '' : ' class="on"') + '><span>सर्व हेड</span><b class="count">' + S.records.length + '</b></button>' +
-    order.filter(function (h) { return all[h]; }).map(function (h) { return '<button data-rvh="' + esc(h) + '"' + (S.rvHead === h ? ' class="on"' : '') + (h === UNC ? ' style="color:var(--bad)"' : '') + '><span>' + esc(h) + '</span><b class="count">' + all[h] + '</b></button>'; }).join('');
+  Object.keys(by).forEach(function (h) { by[h].sort(psSort); });
+  var all = {}; S.records.forEach(function (r) { var h = r.head || UNC; (all[h] = all[h] || []).push(r); });
+  var cr = S.records.filter(function (r) { return r.table !== 'M'; }), mg = S.records.length - cr.length;
+  $('rvNav').innerHTML = '<div class="rvh">हेड (' + Object.keys(all).length + ')</div><button data-rvh=""' + (S.rvHead ? '' : ' class="on"') + '><span>सर्व हेड</span><b class="count">' + S.records.length + '</b><em>गुन्हे ' + cr.length + (mg ? ', मर्ग ' + mg : '') + '</em>' + psNHtml(cr, 'pnv') + '</button>' +
+    order.filter(function (h) { return all[h]; }).map(function (h) { return '<button data-rvh="' + esc(h) + '"' + (S.rvHead === h ? ' class="on"' : '') + (h === UNC ? ' style="color:var(--bad)"' : '') + '><span>' + esc(h) + '</span><b class="count">' + all[h].length + '</b>' + psNHtml(all[h], 'pnv') + '</button>'; }).join('');
   if (S.rvHead && !all[S.rvHead]) S.rvHead = '';
-  // सुरुवातीला हेड मिटलेले. एकच हेड, शोध किंवा थोड्याच नोंदी असतील तर उघडे. एका हेडचे RVN गुन्हे, बाकी बटणाने.
+  // सुरुवातीला हेड मिटलेले. एकच हेड, शोध किंवा थोड्याच नोंदी असतील तर उघडे. 
   var hs = order.filter(function (h) { return by[h] && by[h].length && (!S.rvHead || h === S.rvHead); }), tot = hs.reduce(function (n, h) { return n + by[h].length; }, 0), few = hs.length === 1 || tot <= RVN, any = false;
   var html = hs.map(function (h) {
-    var op = S.collapsed[h] === undefined ? few : !S.collapsed[h], l = by[h], mx = S.rvMax[h] || RVN; if (op && !few) any = true;
-    return '<div class="group' + (h === UNC ? ' unc' : '') + '"><header data-g="' + esc(h) + '" data-op="' + (op ? 1 : 0) + '" role="button" tabindex="0" aria-expanded="' + op + '"><span class="gch' + (op ? ' on' : '') + '" aria-hidden="true"></span><h3>' + esc(h) + '</h3><span class="count">' + l.length + '</span></header>' +
-      (op ? l.slice(0, mx).map(itemHtml).join('') + (l.length > mx ? '<div class="rgmore"><button class="btn" data-rvm="' + esc(h) + '">आणखी ' + Math.min(RVN * 2, l.length - mx) + ' दाखवा</button><span class="muted small">' + mx + ' / ' + l.length + '</span></div>' : '') : '') + '</div>';
+    var op = S.collapsed[h] === undefined ? few : !S.collapsed[h], l = by[h], n = psN(l); if (op && !few) any = true;
+    return '<div class="group' + (h === UNC ? ' unc' : '') + '"><header data-g="' + esc(h) + '" data-op="' + (op ? 1 : 0) + '" role="button" tabindex="0" aria-expanded="' + op + '"><span class="gch' + (op ? ' on' : '') + '" aria-hidden="true"></span><h3>' + esc(h) + '</h3>' + psNHtml(l, 'pnh', S.ps) + '<span class="count">' + l.length + '</span></header>' +
+      (op ? Object.keys(n).filter(function (p) { return n[p]; }).map(function (p) {      // प्रत्येक पो.स्टे. चा वेगळा भाग; एका भागात RVN गुन्हे, बाकी बटणाने
+        var k = h + '|' + p, mx = S.rvMax[k] || RVN, q = l.filter(function (r) { return r.ps === p; });
+        return '<div class="pssub"><b class="badge ps" data-ps="' + esc(p) + '">' + esc(PSU[p] || p) + '</b><span>' + q.length + (h === 'मर्ग' ? ' मर्ग' : q.length === 1 ? ' गुन्हा' : ' गुन्हे') + '</span></div>' + q.slice(0, mx).map(function (r) { return itemHtml(r); }).join('') +
+          (q.length > mx ? '<div class="rgmore"><button class="btn" data-rvm="' + esc(k) + '">' + esc(PSU[p] || p) + ': आणखी ' + Math.min(RVN * 2, q.length - mx) + ' दाखवा</button><span class="muted small">' + mx + ' / ' + q.length + '</span></div>' : '');
+      }).join('') : '') + '</div>';
   }).join('');
   $('collapseAll').classList.toggle('hide', !any);
   $('groups').innerHTML = html || '<div class="card empty">या फिल्टरमध्ये नोंद नाही.</div>';
