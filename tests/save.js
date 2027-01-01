@@ -48,5 +48,27 @@ const web = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split
     const f = await q.evaluate(async () => { let g = null; const o = showFile; window.showFile = function (b, f) { g = f; return o.apply(this, arguments); }; document.getElementById('arcExp').click(); for (let i = 0; i < 40 && !g; i++) await new Promise(r => setTimeout(r, 100)); return g; }); if (!f) return 'फाईल नाही';
     await q.evaluate(async () => { S.records = []; await ARC.del('2026-11'); }); await q.setInputFiles('#bkIn', { name: f.name, mimeType: 'application/json', buffer: Buffer.from(f.b64, 'base64') }); await T(2000); return await q.evaluate(async () => { const a = await ARC.get('2026-11'); return !!a && a.records.length === 20 || (a ? a.records.length : 'नाही'); });
   });
+  // 5. चुकीची फाईल, मग PS ने दुरुस्त केलेली फाईल: जुन्या चुका राहायला नकोत; न सुधारलेली फाईल पुन्हा आली तर दुरुस्ती तशीच. तिन्ही PS
+  const mk = (p, fixed, no) => q.evaluate(([p, fixed, no]) => {
+    const A = (n, k, pl, det) => [String(n % 100), n + '/2026 कलम ' + k, pl, '05/10/2026 चे 10.30 वा.', '05/10/2026 चे 14.20 वा.', 'नमुना फिर्यादी वय 35 वर्षे पु, आरोपी अज्ञात', 'निरंक', 'निरंक', 'निरंक', 'पोहवा नमुना', det];
+    const f = psTemplateDocx(p, '10/2026', { A: [A(no, fixed ? '285 बीएनएस' : '285 मोवाका', 'नमुना चौक', 'नमुना हकिकत एक'), A(no + 1, fixed ? '65(इ) मदाका' : '65(इ) मपोका', fixed ? 'नमुना  चौक.' : 'नमुना चौक', fixed ? 'नमुना हकिकत, दोन' : 'नमुना हकिकत दोन'), A(no + 2, '303(2) बीएनएस', fixed ? 'नवीन नगर' : 'जुने नगर', 'नमुना हकिकत तीन')].concat(fixed ? [A(no + 3, '281 बीएनएस', 'नमुना चौक', 'नमुना हकिकत चार')] : []) }); return f;
+  }, [p, fixed, no]);
+  const put = async (p, f) => { await q.evaluate(() => show('files')); await T(300); await q.setInputFiles('input[data-slot="' + p + '"]', { name: f.name, mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from(f.b64, 'base64') }); await T(900); if (await q.locator('#goNow').filter({ visible: true }).count()) await press('#goNow'); await T(1300); };
+  const st = p => q.evaluate(p => { const R = S.records.filter(r => r.ps === p); PSM.open(p); const t = [...document.querySelectorAll('.pmi')].map(e => e.innerText).join(' '); return { n: R.length, old: /285|65\(इ\)/.test(t), look: R.filter(needsLook).length, chg: R.filter(r => r.chg || r.isNew).map(r => r.no).join(), c: R.slice(0, 2).map(r => r.u.crime.replace(/^\S+ कलम /, '')).join('|') }; }, p);
+  await q.evaluate(async () => { await autoSaveNow(); clearWork(); });
+  for (const [p, no] of [['bela', 501], ['bori', 601], ['midc', 701]]) await step('दुरुस्त फाईल टाकल्यावर जुन्या चुका निघतात: ' + p, async () => {
+    const bad = await mk(p, 0, no), good = await mk(p, 1, no), L = [];
+    await put(p, bad); L.push(await st(p)); await put(p, bad); L.push(await st(p)); await put(p, good); L.push(await st(p)); await put(p, good); L.push(await st(p));
+    const C = '285 बीएनएस|65(इ) मदाका', k = (x, n, o, c) => x.n === n && x.old === o && x.chg === c && x.c === C;
+    return k(L[0], 3, true, '') && k(L[1], 3, true, '') && k(L[2], 4, false, (no + 2) + ',' + (no + 3)) && L[2].look === L[0].look && k(L[3], 4, false, '') || L;
+  });
+  await step('तोच महिना पुन्हा नव्याने: जुने पहिल्या फाईलपर्यंत जतन, मग फक्त नवीन, आणि परत आणता येते', async () => {
+    const n = () => q.evaluate(async () => { const a = await ARC.get('2026-10'); return [S.records.length, a ? a.records.length : 0, S.month]; }), L = [];
+    await q.evaluate(() => show('files')); await T(300); await press('[data-fresh="go"]'); await T(900); L.push(await n());
+    await put('bela', await mk('bela', 1, 501)); L.push(await n()); await put('bori', await mk('bori', 1, 601)); L.push(await n());
+    await q.reload(); await ready(); await T(1500); await q.evaluate(() => show('files')); await T(500); await press('[data-fresh="back"]'); await T(1800); L.push(await n());
+    await q.evaluate(() => show('files')); await T(300); await press('[data-fresh="go"]'); await T(700); await press('[data-fresh="stop"]'); await T(1500); L.push(await n());
+    return L.map(x => x.join()).join(' ') === '0,12,10/2026 4,4,10/2026 8,8,10/2026 12,12,10/2026 12,12,10/2026' || L;
+  });
   ok(!errs.length, 'पानात चूक नाही ' + errs.slice(0, 3)); await b.close(); web.close(); console.log(bad ? '\n✗ ' + bad + ' चुका' : '\nसर्व बरोबर'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error('✗ ' + (e.stack || e).slice(0, 800)); process.exit(1); });
