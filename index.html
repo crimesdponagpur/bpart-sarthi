@@ -1287,7 +1287,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <button class="zst" style="border:0" data-go="log"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/><path d="M12 8v4.500l3 1.800"/></svg></span><span class="x"><b>बदलांची नोंद</b><small>केव्हा काय बदलले ते पाहा, चुकलेला बदल परत फिरवा</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-01-2027.2</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-01-2027.3</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -1751,9 +1751,12 @@ var ENG = (function () {
   function rapeSec(c) { return anySec(c, ['64', '68', '69', '70']) || (anySec(c, ['65', '67']) && !c.acts.MDA && !c.acts.IT && !c.acts.MVA && !daru65(c)); }
   var MODESTY = ['74', '75', '76', '77', '78'];
 
+  // पो.स्टे. ने मोवाकाचा गुन्हा (उदा. 185) चुकून दारूबंदी तक्त्यात लिहिला तरी तो मोटार वाहन कायद्याचाच
+  var MVSEC = ['185', '3', '181', '130', '177', '179', '180', '184', '134', '5', '1', '2', '4', '146', '196', '39', '192', '194', '66', '122', '50', '51', '207'];
+  function mvOnly(c) { return c.table === 'D' && c.acts.MVA && !c.acts.MDA && !c.bns && c.sec.order.length > 0 && only(c, MVSEC); }
   var DEFAULT_RULES = [
     { id: 'table-marg',  head: head('मर्ग'), test: function (c) { return c.table === 'M'; } },
-    { id: 'table-daru',  head: head('महाराष्ट्र दारूबंदी'), test: function (c) { return c.table === 'D'; } },
+    { id: 'table-daru',  head: head('महाराष्ट्र दारूबंदी'), test: function (c) { return c.table === 'D' && !mvOnly(c); } },
     { id: 'ndps',   head: head('एनडीपीएस'), test: function (c) { return c.acts.NDPS || (has(c.sec, '27') && only(c, ['27', '8', '20', '22', '29', '3', '5']) && !c.acts.MVA && !c.acts.ARMS); } },
     { id: 'jugar12', head: head('महाराष्ट्र जुगार'), test: function (c) { return has(c.sec, '12', 'A') && !anySec(c, ['303', '305', '309', '318', '65']) && !c.bns; } },
     { id: 'mda',    head: head('महाराष्ट्र दारूबंदी'), test: function (c) { return (c.acts.MDA && !major(c)) || daru65(c); } },
@@ -3925,7 +3928,7 @@ var AHWAL = (function () {
     return o;
   }
   function daru(recs, month) {
-    var L = recs.filter(function (r) { return r.table === 'D' || /दारूबंदी/.test(r.head || ''); });
+    var L = recs.filter(function (r) { return r.head ? /दारूबंदी/.test(r.head) : r.table === 'D'; });
     var hrows = [['प्रकार', 'एकूण केसेस', 'एकूण आरोपी', 'क. 93', 'दारू (लिटर)', 'किंमत (रु.)', 'रसायन / सडवा (लिटर)', 'किंमत (रु.)', 'मोहाफुल (कि.ग्रॅ.)', 'किंमत (रु.)', 'दोन चाकी', 'किंमत (रु.)', 'चार चाकी', 'किंमत (रु.)', 'साहित्य किंमत (रु.)', 'एकूण जप्त माल किंमत (रु.)']];
     var K = ['cases', 'acc', 's93', 'lit', 'litV', 'ras', 'rasV', 'moha', 'mohaV', 'tw', 'twV', 'fw', 'fwV', 'matV', 'total'];
     function table(list, title) {
@@ -5344,7 +5347,7 @@ function ovrHtml(r) {
       var list = null, auto = '', rc = r.rcat; r.rcat = '';
       if (/^चोरी/.test(r.head || '')) { list = AHWAL.THEFT_CATS; auto = AHWAL.theftCat(r); }
       else if (/जुगार/.test(r.head || '')) { list = AHWAL.GTYPES; auto = AHWAL.gambInfo(r).type; }
-      else if (r.table === 'D' || /दारूबंदी/.test(r.head || '')) { list = AHWAL.DTYPES; auto = AHWAL.daruInfo(r).type; }
+      else if (r.head ? /दारूबंदी/.test(r.head) : r.table === 'D') { list = AHWAL.DTYPES; auto = AHWAL.daruInfo(r).type; }
       else if (/एनडीपीएस/.test(r.head || '')) { list = ['सेवन', 'अल्प प्रमाण', 'मोठी कारवाई']; auto = AHWAL.ndpsInfo(r).type; }
       r.rcat = rc;
       if (list) h += sel('अहवालातील प्रकार', 'rcat', list, r.rcat, auto);
@@ -5502,8 +5505,12 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-oddfix]'); if (!b) return; var r = rec(b.dataset.oddfix), was = r && r.no; if (!r || !renumber(r, b.dataset.to)) { toast('क्रमांक बदलता आला नाही; "मजकूर दुरुस्त करा" वापरा', true); return; }
   S.batch = CHECKS.batch(S.records); saveDraftSoon(); toast('गुन्हा क्र. ' + was + ' → ' + r.no + ' केला ✓'); refreshView();
 });
+// आधी दारूबंदीत गेलेले मोवाकाचे गुन्हे (फक्त तक्त्यावरून हेड ठरलेले; हाताने बदललेले नाहीत)
+function fixMva(recs) {
+  var n = 0; (recs || []).forEach(function (r) { if (r.table !== 'D' || r.rule !== 'table-daru' || r.manual) return; reclassifyOne(r); if (r.rule !== 'table-daru') n++; }); return n;
+}
 function fix285(recs) {
-  var n = 0;
+  var n = fixMva(recs);
   (recs || []).forEach(function (r) {
     if (r.af285 || r.table === 'M' || !r.u) return; var was = r.u.crime || '', nv = bns285(was); if (nv === was) return;
     r.af285 = true; r.af = r.af || []; r.af.push({ k: 'crime', was: was, now: nv, why: 'कलम 285 नेहमी बीएनएसचे – कायदा "बीएनएस" केला' });
