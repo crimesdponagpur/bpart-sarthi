@@ -5107,6 +5107,9 @@ function mergeRecords(newRecs, touched) {
   var lostO = S.records.filter(function (o) { return touched[o.ps] && !hasN[kq(o)]; }), freshN = newRecs.filter(function (n) { return !hasO[kq(n)]; });
   var twin = function (o, n) { var d = rawBare(o.filed); return o.ps === n.ps && (o.table === 'M') === (n.table === 'M') && /\d{5,}/.test(d) && d === rawBare(n.filed) && (bare((o.u || {}).party || (o.u || {}).deceased) === bare((n.u || {}).party || (n.u || {}).deceased)) && tail(o) === tail(n); };
   lostO.forEach(function (o) { var c = freshN.filter(function (n) { return twin(o, n); }); if (c.length === 1 && lostO.filter(function (x) { return twin(x, c[0]); }).length === 1) { o.no = c[0].no; delete o.noOk; } });
+  // आधीच्या वेळी दोन्ही क्रमांक यादीत आले असतील तर जुना चुकीचा काढा
+  var twice = lostO.filter(function (o) { return o.missing && !hasN[kq(o)] && newRecs.filter(function (n) { return hasO[kq(n)] && twin(o, n); }).length === 1; });
+  if (twice.length) { S.records = S.records.filter(function (r) { return twice.indexOf(r) < 0; }); out = S.records.slice(); }
   var psHad = {}; S.records.forEach(function (r) { psHad[r.ps] = 1; (oldBy[recKey(r)] = oldBy[recKey(r)] || []).push(r); ids[r.id] = 1; });
   // एकच क्रमांक दोनदा असेल तर दाखल तारखेवरून जोडी लावतो
   var pick = function (arr, n) { if (!arr || !arr.length) return null; var i = 0; if (arr.length > 1) { var d = CHECKS.pdate((n.u || n).filed), same = function (r) { var e = CHECKS.pdate((r.u || r).filed); return d && e && d.d === e.d && d.m === e.m; }, ix = arr.map(function (r, j) { return j; }), z = ix.filter(function (j) { return same(arr[j]) && arr[j].head === n.head; }); if (!z.length) z = ix.filter(function (j) { return same(arr[j]); }); if (z.length) i = z[0]; } return arr.splice(i, 1)[0]; };
