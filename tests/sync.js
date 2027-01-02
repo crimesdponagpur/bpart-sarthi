@@ -12,6 +12,7 @@ module.exports = async function (b, base, ok) {
   const errs = [], W = ms => new Promise(r => setTimeout(r, ms)), ready = p => p.waitForFunction(() => typeof S !== 'undefined' && S.heads && S.heads.length, null, { timeout: 25000 });
   const dev = async () => {
     const c = await b.newContext({ serviceWorkers: 'block', viewport: { width: 1200, height: 800 } });
+  await c.addInitScript(() => { window.BPS_FULL = 1; }); // लपवलेला कोडही (रजिस्टर, MCR, Sheet) तपासत राहतो
     await c.route(u => u.hostname !== 'localhost', r => /script\.google\.com/.test(r.request().url()) ? r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(reply(JSON.parse(r.request().postData()))) }) : r.abort());
     const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept()); await p.goto(base); await ready(p); await W(600); return p;
   };

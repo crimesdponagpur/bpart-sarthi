@@ -42,3 +42,8 @@ jobs:
         env:
           PW_CHANNEL: chrome
         run: node tests/save.js ${{ matrix.kind }}
+      - name: साधे ॲप चाचणी (फाईल, तपासणी, सर्व अहवाल)
+        if: always()
+        env:
+          PW_CHANNEL: chrome
+        run: node tests/simple.js ${{ matrix.kind }}

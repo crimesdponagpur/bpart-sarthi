@@ -626,6 +626,11 @@ table.rg{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;tab
 .one-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px;scroll-margin-top:76px}.one-bar b{font-size:16px}.one-bar .sp{flex:1}
 .one-nav{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin:14px 0}.one-nav .btn{min-height:52px;font-size:16px;font-weight:700}.one-end{text-align:center;padding:26px 16px}.one-end .btn{margin:14px 4px 0}
 .one .ncard,.one .hbt-card{padding:16px;box-shadow:var(--shadow2)}.one .ncard .t{font-size:17px}.one .hbt-card{background:var(--surface)}.one .ncf label,.one .grid2 label{font-size:14px}.one .grid2 input,.one .grid2 textarea{font-size:16px}.nps>summary{cursor:pointer;font-weight:600;color:var(--brand2)}
+.smp [data-v=mcr],.smp [data-v=reg],.smp [data-go=ncrb],.smp [data-go=log],.smp #kOpen,.smp #shCard,.smp .nosmp{display:none!important}
+.sma{display:flex;align-items:center;gap:14px;padding:12px 0 14px;border-bottom:1px solid var(--line)}.sma div{flex:1;min-width:0}.sma b{display:block}.sma .btn{flex:none}#smR:not(:empty){padding:12px 0;border-bottom:1px solid var(--line)}#smR p{margin:0 0 10px}
+.stn{display:none}.smp .stn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:13px;font-weight:700;font-style:normal;background:rgba(255,255,255,.25);color:#fff;margin-right:7px}.smp nav.tabs button.on .stn{background:var(--brandSoft);color:var(--brand2)}.smp .stn.ok,.smp nav.tabs button.on .stn.ok{background:var(--ok);color:#fff}
+.smp nav.tabs [data-v=home],.smp #bnav [data-b=home]{display:none!important}.smn{display:none}.smp .smn:not([hidden]){display:flex;justify-content:flex-end;margin-top:14px}
+@media (max-width:1023px){.smp .bnav{grid-template-columns:repeat(4,1fr)}.smp .bnav .stn{width:28px;height:28px;font-size:15px;margin:0;background:var(--chip);color:var(--muted)}.smp .bnav button.on .stn{background:var(--brand2);color:#fff}.smp .bnav .stn.ok,.smp .bnav button.on .stn.ok{background:var(--ok);color:#fff}.smp .bnav #bnQ{display:none}.smp .smn .btn{width:100%}}
 @media print{.pre,#preStrip{display:none!important}nav.tabs,.bnav,.steps,.mreg,.rtabs{display:none!important}main{margin:0!important}}
 /* ================= v7: नवीन design (आकाशी निळे header, रंगीत आकडे, स्वाइप, आवाज) ================= */
 :root{
@@ -1037,8 +1042,10 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <div id="autoHint" class="small" style="margin-top:8px"></div>
       <div id="freshBox" style="margin-top:12px"></div>
       <div class="flist" id="flist"></div>
+      <div class="smn" id="smN" hidden><button class="btn pri" data-go="queue">पुढे: तपासणी</button></div>
     </div>
     <div id="skipBox"></div>
+    <div id="smO"></div>
     <details class="card tplcard"><summary><b>PS साठी प्रमाणित नमुना (Word)</b> <span class="small muted">– PS ला द्यायचा</span></summary>
       <p class="small muted" style="margin-top:0">हा नमुना PS ला द्या. त्यातच B Part भरला तर app 100% अचूक वाचेल – रकाने, तक्ते व शीर्षक आधीच ठरलेले (Kruti Dev) आहेत.</p>
       <div class="row"><label class="small">माहे <input type="text" id="tplMonth" placeholder="11/2026" style="width:100px" data-notype="1"></label></div>
@@ -1234,9 +1241,9 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <div id="divSum"></div>
       <div id="rpM"></div>
       <div class="dl-res" id="res-division"></div>
-      <p class="rpn hide" id="rpNx">हा महिना रजिस्टरमध्ये आपोआप जमा राहतो. पुढचा महिना सुरू करण्यासाठी फाईल टाका पानावर <b>"↻ नवीन महिना सुरू करा"</b> दाबा.</p>
+      <p class="rpn hide" id="rpNx">पुढचा महिना सुरू करण्यासाठी फाईल टाका पानावर <b>"↻ नवीन महिना सुरू करा"</b> दाबा.</p>
     </div>
-    <div class="rpl"><div class="rpt"><h2>इतर मासिक अहवाल</h2><span id="rpC"></span></div><p class="rph2">नाव दाबल्यावर अहवाल इथेच दिसतो.</p><div id="ahList"></div></div>
+    <div class="rpl"><div class="rpt"><h2>इतर मासिक अहवाल</h2><span id="rpC"></span></div><p class="rph2">नाव दाबल्यावर अहवाल इथेच दिसतो.</p><div class="sma" id="smA"><div><b>सर्व अहवाल एकदम</b><span class="small muted">B Part आणि खालचे सर्व, Drive मध्ये ठेवण्यासाठी</span></div><button class="btn pri" id="smGo">सर्व तयार करा</button></div><div id="smR"></div><div id="ahList"></div></div>
     <div class="rpx">
       <button class="rpo" id="rpO"><span>Word ची मांडणी<small id="rpOt"></small></span></button>
       <div class="rpq">
@@ -1253,8 +1260,8 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <div data-in="f"><div class="rpg">
         <label>हकिगत<select id="dlFull"><option value="0">संक्षिप्त (साचेबद्ध वाक्ये काढून, माहिती तीच)</option><option value="1">पूर्ण (जशी PS ने दिली तशी)</option></select></label>
         <label>कागद<select id="dlPaper"><option value="a4">A4 (आडवा)</option><option value="legal">Legal (आडवा)</option></select></label>
-        <label>MCR ची माहिती<select id="dlMcr" aria-describedby="dlMcrN"><option value="1">B Part मध्ये जोडा</option><option value="0">जोडू नका</option></select></label>
-        <span class="small muted" id="dlMcrN"></span></div></div>
+        <label class="nosmp">MCR ची माहिती<select id="dlMcr" aria-describedby="dlMcrN"><option value="1">B Part मध्ये जोडा</option><option value="0">जोडू नका</option></select></label>
+        <span class="small muted nosmp" id="dlMcrN"></span></div></div>
       <div class="rshf" data-in="f"><button class="btn pri" data-rsx="1">ठीक आहे</button></div>
     </div>
     <div class="hide" id="ahPrevCard" role="dialog" aria-labelledby="ahPrevTitle">
@@ -1283,18 +1290,18 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
   <section id="v-log" class="hide"><div id="clB"></div></section>
   <!-- RULES -->
   <section id="v-rules" class="hide">
-    <div class="card">
+    <div class="card nosmp">
       <button class="zst" style="border:0" data-go="log"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/><path d="M12 8v4.500l3 1.800"/></svg></span><span class="x"><b>बदलांची नोंद</b><small>केव्हा काय बदलले ते पाहा, चुकलेला बदल परत फिरवा</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 02-01-2027.1</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 02-01-2027.3</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
       </div>
     </div>
     <div class="card"><h2>आवाज आणि कंपन</h2><div id="sndSet" data-nosnd2="1"></div></div>
-    <div class="card"><h2>माहितीची प्रत</h2><div id="sFoot"></div></div>
+    <div class="card nosmp"><h2>माहितीची प्रत</h2><div id="sFoot"></div></div>
     <div class="card">
       <h2>टायपिंग</h2>
       <p class="muted small" style="margin-top:0">ॲपमधील सर्व मजकुराच्या रकान्यांत आणि शोधात हेच टायपिंग चालते. वरच्या ⌨ बटणावरूनही बदलता येते.</p>
@@ -4965,6 +4972,16 @@ function detOf(cu, au, pu) {
 
 </script>
 <script>
+/* साधे रूप, तीनच पायऱ्या: फाईल -> तपासणी (हेड) -> अहवाल. रजिस्टर, MCR आणि Google Sheet चा कोड आहे तसाच आहे, पण दिसत नाही आणि चालत नाही.
+   पुन्हा हवे असेल तर window.BPS_FULL = 1 */
+var SIMPLE = !window.BPS_FULL, NOSMP = /^(mcr|mcrh|reg|yearly|atro|marg|acci|ncrb|cmp|fix|log)$/;
+if (SIMPLE) {
+  document.body.classList.add('smp');
+  (function (q) {
+    [['reg', 'files', 1, 'फाईल टाका'], ['queue', 'queue', 2, 'तपासणी'], ['reports', 'reports', 3, 'अहवाल']].forEach(function (x) { var b = q('#bnav [data-b=' + x[0] + ']'); b.dataset.b = x[1]; b.className = ''; b.innerHTML = '<i class="stn" data-sn="' + x[2] + '">' + x[2] + '</i><span>' + x[3] + '</span>' + (x[2] === 2 ? '<i class="bn-n hide" id="bnQ"></i>' : ''); q('nav.tabs [data-v=' + x[1] + ']').insertAdjacentHTML('afterbegin', '<i class="stn" data-sn="' + x[2] + '">' + x[2] + '</i>'); });
+    var g = q('#bnav [data-b=more]'); g.dataset.b = 'rules'; g.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>सेटिंग</span>';
+  })(function (x) { return document.querySelector(x); });
+}
 var S = { heads: [], rules: [], fixes: [], files: [], records: [], month: '', filter: 'all', ps: '', q: '', collapsed: {}, open: {}, ruleOpen: {}, pvDone: false, cur: 'home', qIds: [], qTotal: 0, gen: false, batch: { gaps: [], dups: {}, dupList: [] }, batchOk: false, log: [], edOpen: {}, lastMerge: null };
 /* local storage with in-memory fallback (private mode / sandboxed frames) */
 var MEM = {};
@@ -5076,13 +5093,14 @@ var GRP = { home: 'home', files: 'month', queue: 'month', reports: 'month', year
 var TITLES = { home: 'मुख्यपान', files: 'फाईल टाका', queue: 'तपासणी', reports: 'मासिक अहवाल', yearly: 'गुन्हे रजिस्टर', atro: 'ॲट्रॉसिटी रजिस्टर', marg: 'मर्ग रजिस्टर', acci: 'अपघात रजिस्टर', more: 'अधिक', rules: 'सेटिंग', fix: 'चुकांची यादी', cmp: 'तुलना', log: 'बदलांची नोंद' };
 function show(v) {
   if (typeof EDIT === 'object' && EDIT && !EDIT.leave()) return; if (typeof RS === 'object' && RS) RS.close();
+  if (SIMPLE && (NOSMP.test(v) || v === 'home' || v === 'dash' || v === 'typing' || v === 'archive' || (v !== 'more' && v !== 'download' && VIEWS.indexOf(v) < 0))) v = 'files'; if (SIMPLE && v === 'more') v = 'rules';
   if (v === 'mcr') { NIP.goM(); setTab('yearly', NIP.hasX() ? 'chk' : 'nip'); v = 'yearly'; } else if (v === 'reg') { v = S.lastReg || 'yearly'; if (v === 'yearly' && /chk|nip/.test((document.querySelector('.rtabs[data-rt=yearly] .on') || { dataset: {} }).dataset.t)) setTab('yearly', 'list'); }
   if (v === 'mcrh') return STAT.goHead();
   if (v === 'download') v = 'reports';
   if (v === 'dash' || v === 'typing' || v === 'archive' || VIEWS.indexOf(v) < 0) v = 'home';
   S.cur = v; var nv = NAVOF[v] || v; document.body.dataset.grp = GRP[nv] || 'home'; if (GRP[nv] === 'month') S.lastMonth = nv; if (GRP[nv] === 'reg') S.lastReg = nv;
   VIEWS.forEach(function (x) { $('v-' + x).classList.toggle('hide', x !== v); });
-  if (v === 'files') { renderHome(); updateMergeBox(); renderLog(); } if (v === 'queue') { buildQueue(); renderQueue(); }
+  if (v === 'files') { if (SIMPLE) oldMonths(); renderHome(); updateMergeBox(); renderLog(); } if (v === 'queue') { buildQueue(); renderQueue(); }
   if (v === 'archive') renderArchive(); if (v === 'review') renderReview(); if (v === 'ncrb') NCRB.render(); if (v === 'home') HOME.render(); if (v === 'fix') FIX.render(); if (v === 'cmp') CMP.render(); if (v === 'log') CLOG.render(); if (v === 'marg') MARG.render(); if (v === 'acci') ACCI.render(); if (v === 'women') WCELL.render(); if (v === 'yearly') renderYear().then(function () { renderYearView(); }); if (v === 'atro') ATR.render(); if (v === 'hbt') renderHbt(); if (v === 'preview') renderPreview(); if (v === 'reports') { renderDownload(); renderReports(); } if (v === 'rules') { paintSnd(); paintErr(); renderRules(); SHEET.render(); renderHome(); }
   if (v !== 'review') $('groups').textContent = '';   // मोठी यादी मागे ठेवली की बाकीची पाने हळू होतात
   renderSteps(); syncBnav(); syncRestart(); navMark();
@@ -5145,7 +5163,8 @@ function renderSteps() {
   var n = S.records.length, pend = n ? pendingCount() : 0, unc = S.records.filter(function (r) { return !r.head; }).length;
   var d1 = n > 0, d2 = n > 0 && pend === 0 && unc === 0, d3 = !!S.gen;
   var cur = !d1 ? 1 : !d2 ? 2 : !d3 ? 3 : 0;
-  [[1, d1], [2, d2], [3, d3]].forEach(function (x) { var b = $('stp' + x[0]); b.className = x[1] ? 'done' : (cur === x[0] ? 'cur' : ''); b.querySelector('i').textContent = x[1] ? '✓' : x[0]; });
+  [[1, d1], [2, d2], [3, d3]].forEach(function (x) { var b = $('stp' + x[0]); b.className = x[1] ? 'done' : (cur === x[0] ? 'cur' : ''); b.querySelector('i').textContent = x[1] ? '✓' : x[0]; Array.prototype.forEach.call(document.querySelectorAll('[data-sn="' + x[0] + '"]'), function (e) { e.textContent = x[1] ? '✓' : x[0]; e.classList.toggle('ok', !!x[1]); }); });
+  $('smN').hidden = !n;
   $('ln1').className = 'ln' + (d1 ? ' done' : ''); $('ln2').className = 'ln' + (d2 ? ' done' : '');
   var curStep = { files: 1, queue: 2, review: 2, ncrb: 2, reports: 3, hbt: 3, women: 3, preview: 3 }[S.cur] || 0;
   [1, 2, 3].forEach(function (i) { $('stp' + i).classList.toggle('on', curStep === i); });
@@ -6010,7 +6029,7 @@ document.addEventListener('click', function (e) {
 /* ---------- फोनसाठी खालचा मेनू ---------- */
 function syncBnav() {
   var n = S.records.length ? pendingCount() : 0, pq = n; ['stQq', 'stQr'].forEach(function (id) { var x = $(id); if (x) { x.textContent = pq; x.classList.toggle('hide', !pq); } });
-  var nv = NAVOF[S.cur] || S.cur, on = GRP[nv] === 'reg' ? (regTab() === 'chk' || regTab() === 'nip' ? 'more' : 'reg') : { home: 'home', queue: 'queue', reports: 'reports' }[nv] || 'more';
+  var nv = NAVOF[S.cur] || S.cur, on = SIMPLE ? nv : GRP[nv] === 'reg' ? (regTab() === 'chk' || regTab() === 'nip' ? 'more' : 'reg') : { home: 'home', queue: 'queue', reports: 'reports' }[nv] || 'more';
   Array.prototype.forEach.call(document.querySelectorAll('#bnav button'), function (b) { b.classList.toggle('on', b.dataset.b === on); });
   var q = $('bnQ'); q.textContent = n; q.classList.toggle('hide', !n);
 }
@@ -6018,7 +6037,7 @@ $('bnav').addEventListener('click', function (e) { var b = e.target.closest('[da
 $('bsheet').addEventListener('click', function (e) { var b = e.target.closest('[data-b]'); $('bsheet').classList.remove('on'); if (b) show(b.dataset.b); });
 /* ---------- Ctrl+K शोध ---------- */
 var KP = { sel: 0, res: [] };
-function kOpen() { $('kpal').classList.add('on'); $('kq').value = ''; kSearch(); setTimeout(function () { $('kq').focus(); }, 30); }
+function kOpen() { if (SIMPLE) return; $('kpal').classList.add('on'); $('kq').value = ''; kSearch(); setTimeout(function () { $('kq').focus(); }, 30); }
 function kClose() { $('kpal').classList.remove('on'); }
 function kSearch() {
   var q = $('kq').value.trim().toLowerCase();
@@ -6214,8 +6233,9 @@ var RP = (function () {
     if (!$('rpr-hbt')) $('ahList').innerHTML = L.map(function (x) { return '<div class="rpr" id="rpr-' + x.id + '" style="--c:' + IC[x.id][0] + '"><div class="ic"><svg viewBox="0 0 24 24"><path d="' + IC[x.id][1] + '"/></svg></div><button class="tx" data-rpv="' + x.id + '"><b>' + esc(x.n) + '</b><span></span></button><div class="rpd"><button data-rpd="' + x.id + '"></button><button data-rpm="' + x.id + '" aria-label="' + esc(x.n) + ': फाईलचा दुसरा प्रकार">' + DN + '</button></div><div class="dl-res" id="res-' + (x.id === 'women' ? 'wc' : x.id) + '"></div></div>'; }).join('');
     L.forEach(function (x) { var b = $('rpr-' + x.id), t = ''; t = infoC(x.id); b.querySelector('.tx span').innerHTML = t + (d[x.id] ? (t ? '<br>' : '') + when(d[x.id]) : ''); var g = b.querySelector('[data-rpd]'); g.textContent = FM[fmt(x)][0]; g.setAttribute('aria-label', x.n + ' ' + FM[fmt(x)].slice(1).join(' ') + ' डाउनलोड'); Array.prototype.forEach.call(b.querySelectorAll('button:not(.dl-res *)'), function (z) { z.disabled = !has; }); });
     var n = L.filter(function (x) { return d[x.id]; }).length; $('rpC').textContent = has && n ? L.length + ' पैकी ' + n + ' तयार' : '';
-    opts();
+    $('smGo').disabled = !has; if (sg !== SG) { SG = sg; $('smR').innerHTML = ''; } opts();
   }
+  var SG = '';
   function opts() { var t = function (i) { return $(i).options[$(i).selectedIndex].text.replace(/\s*\(.*/, ''); }; $('rpOt').textContent = 'हकिगत ' + t('dlFull') + ' · ' + t('dlPaper') + (NIP.hasX() ? ' · MCR ची माहिती ' + ($('dlMcr').value === '1' ? 'जोडलेली' : 'नाही') : ''); }
   function sheet(m, t) { var b = $('rsh-rp'); b.dataset.m = m; b.querySelector('h2').textContent = t; b.classList.add('on'); document.body.classList.add('rso'); b.scrollTop = 0; }
   function menu(x) { var f = fmt(x); cur = x; $('rpF').innerHTML = x.f.map(function (k) { return '<button class="dl ' + k + (k === f ? ' on' : '') + '" data-rpk="' + k + '"><b>⬇ ' + FM[k][1] + '</b><small>' + FM[k][2] + '</small></button>'; }).join('') + '<button class="dl" data-rpv="' + x.id + '" style="grid-column:1/-1"><b>' + x.v + '</b><small>app मध्येच उघडते</small></button>'; sheet('d', x.n); }
@@ -6233,6 +6253,32 @@ var RP = (function () {
       call('api_ahwal', { kind: x.id, fmt: k, month: S.month, records: plainRecs() }).then(function (res) { busy(false); var b = $('res-' + x.id); b.innerHTML = ''; showFile(b, res); done(x.id); toast('अहवाल तयार ✓'); }).catch(fail);
     });
   }
+  /* सर्व अहवाल एकदम: प्रत्येकाची निवडलेल्या प्रकारात वेगळी फाईल. संगणकावर डाउनलोड, फोनवर एकाच शेअर मधून Drive */
+  function files() {
+    var A = [DIV].concat(L), o = [];
+    return A.reduce(function (p, x) { return p.then(function () {
+      $('ovTx').textContent = 'अहवाल बनवत आहे… ' + (o.length + 1) + ' / ' + A.length; var kd = fmt(x) === 'kd';
+      if (x.id === 'women') return WCELL.file(kd);
+      if (x.a) return call('api_ahwal', { kind: x.id, fmt: 'docx', month: S.month, records: plainRecs() });
+      return call('api_generate', { kind: x.id, kruti: kd, paper: $('dlPaper').value, full: $('dlFull').value === '1', month: S.month, nip: x.id === 'division' && mcrOn(), records: x.id === 'division' ? divRecs() : plainRecs(), heads: headOrder() });
+    }).then(function (f) { var b = f.blob, t = f.mime || 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'; if (!b) b = new Blob([Uint8Array.from(atob(f.b64), function (c) { return c.charCodeAt(0); })], { type: t }); o.push(new File([b], f.name, { type: t })); }); }, Promise.resolve()).then(function () { return o; });
+  }
+  function all() {
+    if (!S.records.length) { toast('आधी फाईल टाका', true); return; }
+    PRE.gate('division', function () {
+      busy(true, 'अहवाल बनवत आहे…');
+      files().then(function (F) {
+        busy(false); S.gen = true; S.arcDirty = true; saveDraftSoon(); quietSave(); [DIV].concat(L).forEach(function (x) { done(x.id); }); renderSteps();
+        var pc = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches, can = !pc && navigator.canShare && navigator.canShare({ files: F }), U = F.map(function (f) { return URL.createObjectURL(f); });
+        $('smR').innerHTML = '<p><b style="color:var(--ok)">✓ ' + F.length + ' अहवाल तयार' + (pc ? ' आणि डाउनलोड झाले' : '') + '</b><br><span class="small muted">' + (can ? 'खालचे बटण दाबा, यादीतून Drive निवडा आणि महिन्याचे फोल्डर निवडा.' : pc ? 'Downloads मधल्या या फाईल्स Drive मधल्या महिन्याच्या फोल्डरमध्ये ओढा.' : 'प्रत्येक फाईल दाबून डाउनलोड करा, मग Drive मध्ये ठेवा.') + '</span></p><div class="row">' + (can ? '<button class="btn pri" id="smS">Drive मध्ये ठेवा</button>' : '<a class="btn pri" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">Drive उघडा</a>') + '</div>' +
+          '<details class="small" style="margin-top:10px"' + (can || pc ? '' : ' open') + '><summary>फाईल्सची यादी</summary>' + F.map(function (f, i) { return '<div style="padding:6px 0"><a href="' + U[i] + '" download="' + esc(f.name) + '">⬇ ' + esc(f.name) + '</a></div>'; }).join('') + '</details>';
+        if (can) $('smS').addEventListener('click', function () { navigator.share({ files: F }).catch(function () {}); });
+        if (pc) F.reduce(function (p, f, i) { return p.then(function () { var a = document.createElement('a'); a.href = U[i]; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); return new Promise(function (k) { setTimeout(k, 350); }); }); }, Promise.resolve());
+        $('smR').scrollIntoView({ block: 'nearest' }); toast(F.length + ' अहवाल तयार ✓');
+      }).catch(function (e) { busy(false); fail(e); });
+    });
+  }
+  $('smGo').addEventListener('click', all);
   $('v-reports').addEventListener('click', function (e) {
     var b; if ((b = e.target.closest('[data-rpd]'))) get(by(b.dataset.rpd)); else if ((b = e.target.closest('[data-rpm]'))) menu(by(b.dataset.rpm)); else if ((b = e.target.closest('[data-rpv]'))) view(by(b.dataset.rpv)); else if ((b = e.target.closest('[data-rpk]'))) get(cur, b.dataset.rpk); else if (e.target.closest('#rpO')) sheet('f', 'Word ची मांडणी');
   });
@@ -6953,6 +6999,14 @@ function loadFull(key) {
     return DRV.call('get', { k: key }).then(function (j) { return JSON.parse(j.data); });
   });
 }
+/* साधे रूप: पूर्ण झालेला महिना पुन्हा उघडून दुरुस्ती किंवा अहवाल */
+function oldMonths() {
+  ARC.all().then(function (A) {
+    var k = (A || []).filter(function (m) { return m.records && m.records.length && m.month !== S.month; }).map(function (m) { return m.key; }).sort().reverse(), o = $('smO').querySelector('details');
+    $('smO').innerHTML = k.length ? '<details class="card"' + (o && o.open ? ' open' : '') + '><summary><b>आधीचा महिना उघडा</b></summary><div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px">' + k.map(function (x) { return '<button class="btn" data-smo="' + x + '">' + MONTHS_MR[+x.slice(5) - 1] + ' ' + x.slice(0, 4) + '</button>'; }).join('') + '</div></details>' : '';
+  }).catch(function () {});
+}
+$('smO').addEventListener('click', function (e) { var b = e.target.closest('[data-smo]'); if (b) openMonth(b.dataset.smo); });
 function openMonth(key, no) {
   busy(true, 'महिना उघडत आहे…');
   autoSaveNow().then(function () { return loadFull(key); }).then(function (m) {
@@ -7801,9 +7855,9 @@ var NIP = (function () {
   var db = null, on = new WeakMap(), dup = new WeakMap(), P2 = function (n) { return ('0' + n).slice(-2); };
   function load() { if (!db) { try { db = JSON.parse(lsGet(KEY)); } catch (e) {} if (!db || !db.e || !db.m) db = { e: {}, m: {} }; } return db; }
   function save() { var t = JSON.stringify(db); lsSet(KEY, t); if (typeof SHEET !== 'undefined' && SHEET) SHEET.nip(); try { return localStorage.getItem(KEY) === t; } catch (e) { return false; } }
-  function any() { return Object.keys(load().e).length > 0; }
-  function hasX() { return !!load().x; }
-  function hasO() { return !!load().o; }                                                  // जुने MCR (Excel मधून एकदाच टाकलेले): फक्त head आणि उघड / अउघड
+  function any() { return !SIMPLE && Object.keys(load().e).length > 0; }
+  function hasX() { return !SIMPLE && !!load().x; }
+  function hasO() { return !SIMPLE && !!load().o; }                                                  // जुने MCR (Excel मधून एकदाच टाकलेले): फक्त head आणि उघड / अउघड
 
   /* --- Excel वाचणे --- */
   var COL = [['ps', /^(पोस्टे|पोलीसस्टेशन|पोलिसस्टेशन|ps)$/], ['y', /^(सन|वर्ष|year)$/], ['no', /^(अपक्र|अपक्रमांक|गुन्हाक्र|गुन्हाक्रमांक|cr|crno)$/], ['s', /^(कलम|section)$/], ['f', /^(दाखलतारीख|दाखलदि|दाखलदिनांक|firdate)$/],
@@ -9596,7 +9650,7 @@ function navMark() {
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { var o = b.dataset.v === on; b.classList.toggle('on', o); if (o) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   $('pgT').textContent = mc ? 'MCR शी तपासणी' : TITLES[nv] || 'बी-पार्ट सारथी';
   var tb = document.querySelector('.rtabs[data-rt=' + v + '] button.on'); if (tb) tb.parentNode.scrollLeft = Math.max(0, tb.offsetLeft - tb.parentNode.offsetLeft - 60);
-  document.body.dataset.psw = home || (GRP[nv] === 'reg' && (t === 'list' || t === 'adsi')) ? '1' : '0'; document.body.dataset.rls = GRP[nv] === 'reg' && t === 'list' ? '1' : '0'; RS.sync(); PSW.mark(); skyFit();
+  document.body.dataset.psw = (home && !SIMPLE) || (GRP[nv] === 'reg' && (t === 'list' || t === 'adsi')) ? '1' : '0'; document.body.dataset.rls = GRP[nv] === 'reg' && t === 'list' ? '1' : '0'; RS.sync(); PSW.mark(); skyFit();
 }
 function skyFit() {
   var s = $('v-' + S.cur), z = +document.body.style.zoom || 1, a, y; if (!s) return;
@@ -9765,12 +9819,12 @@ var WCELL = (function () {
     PRE.gate('women', function () { if (make('res-wc2', b.dataset.wc === '1')) RP.done('women'); });
   });
   function make(id, kr) { try { var box = $(id); box.innerHTML = ''; showFile(box, file(kr)); return true; } catch (x) { fail(x); return false; } }
-  return { render: render, calc: calc, model: model, list: list, make: make };
+  return { render: render, calc: calc, model: model, list: list, make: make, file: file };
 })();
 
 var SHEET = (function () {
   var CF = 'bps_sheet', ST = 'bps_sheet_st', KY = 'bps_sheet_key', busyP = null, tm = null, raw = { put: ARC.put, del: ARC.del }, quiet = false;
-  function cfg() { var c = lsJSON(CF, null); return c && c.url && c.key ? c : null; }
+  function cfg() { var c = SIMPLE ? null : lsJSON(CF, null); return c && c.url && c.key ? c : null; }
   function st() { var s = lsJSON(ST, {}); ['sent', 'dirty', 'del', 'conf', 'at'].forEach(function (k) { s[k] = s[k] || {}; }); return s; }
   function upd(f) { var s = st(); f(s); lsSet(ST, JSON.stringify(s)); }
   function key() { var k = lsGet(KY); if (!k) { var a = new Uint8Array(18); crypto.getRandomValues(a); k = Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); lsSet(KY, k); } return k; }
@@ -10191,7 +10245,7 @@ call('api_bootstrap').then(function (b) {
    प्रत्येक पान व उघडलेली पाटी = history मधील एक पायरी. back ने आधी पाटी बंद, मग मागचे पान; मुख्यपानावरून app बंद.
    P.count() = उघड्या पाट्या, P.shut() = सर्वात वरची बंद, P.key() = चालू पान, P.snap() / P.put() = पानाची स्थिती. */
 function backNav(P) {
-  var L = [{ k: 'home' }], A = (history.state && history.state.bk) || 0, wait = 0, goal = -1, N = 0, R = 0, q = 0;
+  var L = [{ k: SIMPLE ? 'files' : 'home' }], A = (history.state && history.state.bk) || 0, wait = 0, goal = -1, N = 0, R = 0, q = 0;
   function want() { return P.on() ? L.length - 1 + P.count() : 0; }
   function sync() {
     q = 0; if (wait) return; var w = want();
@@ -10214,7 +10268,7 @@ function backNav(P) {
     soon: soon,
     save: function () { if (!R && P.on()) { var s = P.snap(), t = top(); if (P.key() === t.k) for (var k in s) t[k] = s[k]; } },
     view: function () {
-      if (R) return; if (!P.on()) { L = [{ k: 'home' }]; soon(); return; }
+      if (R) return; if (!P.on()) { L = [{ k: SIMPLE ? 'files' : 'home' }]; soon(); return; }
       var k = P.key(), i; for (i = 0; i < L.length; i++) if (L[i].k === k) { L.length = i + 1; soon(); return; }
       L.push({ k: k }); soon();
     }
