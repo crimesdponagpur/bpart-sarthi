@@ -1,48 +1,64 @@
-/* दोन उपकरणांची चाचणी: एका ठिकाणी केलेले काम Google Sheet मधून दुसरीकडे आपोआप येते; दोन्हीकडे बदल असेल तर विचारते. Sheet सेवेची नक्कल इथेच.
-   save.js मधून आपोआप चालते. */
+/* लॉगिन आणि डेटाशीटची चाचणी: SDPO आणि पो.स्टे. वेगवेगळ्या उपकरणांवर. सर्व्हर = खरा SheetSync.gs (tests/gas.js मध्ये). save.js d मधून आपोआप चालते. नमुना माहिती. */
 'use strict';
-module.exports = async function (b, base, ok) {
-  const DB = {}, calls = {}, reply = q => {
-    calls[q.action] = (calls[q.action] || 0) + 1; const cur = DB[q.k];
-    if (q.action === 'list') return { ok: 1, name: 'x', url: 'https://docs.google.com/x', items: Object.keys(DB).map(k => ({ key: k, hash: DB[k].hash, savedAt: DB[k].savedAt, n: DB[k].n })) };
-    if (q.action === 'put') { if (cur && cur.hash !== q.base && cur.hash !== q.hash && !q.force) return { conflict: 1, hash: cur.hash, savedAt: cur.savedAt, n: cur.n }; DB[q.k] = { hash: q.hash, savedAt: q.savedAt, n: q.n, data: q.parts.join('') }; return { ok: 1, hash: q.hash }; }
-    if (q.action === 'get') return cur ? { ok: 1, hash: cur.hash, savedAt: cur.savedAt, data: cur.data } : { err: 'नाही' };
-    if (q.action === 'del') { delete DB[q.k]; return { ok: 1 }; } return { err: '?' };
+module.exports = async function (b, base, ok0) {
+  const ok = (c, t) => ok0(c, 'डेटाशीट: ' + t), G = require('./gas.js')(), calls = {}, errs = [], W = ms => new Promise(r => setTimeout(r, ms)), ready = p => p.waitForFunction(() => typeof S !== 'undefined' && S.heads && S.heads.length, null, { timeout: 25000 });
+  const PW = { sdpo: 'namuna-s1', bela: 'namuna-b1', bori: 'namuna-o1', midc: 'namuna-m1' };
+  // 1. सर्व्हर: पासवर्ड, हक्क
+  ok(/ठेवलेला नाही/.test(G.ask({ action: 'login', user: 'sdpo', pw: 'x' }).err) && /6/.test(G.pass('sdpo', '123')), 'पासवर्ड ठेवण्याआधी आणि लहान पासवर्डने लॉगिन नाही'); Object.keys(PW).forEach(k => G.pass(k, PW[k]));
+  ok(!Object.values(G.props).some(v => Object.values(PW).some(p => v.includes(p))), 'पासवर्ड जसाच्या तसा कुठेही साठत नाही');
+  ok(['list', 'get', 'put', 'del'].every(a => G.ask({ action: a, k: '2026-12|bela', key: 'x' }).login === 1) && G.ask({ action: 'list' }).login === 1, 'लॉगिनशिवाय काहीच मिळत नाही');
+  let r; for (let i = 0; i < 8; i++) r = G.ask({ action: 'login', user: 'midc', pw: 'चूक' + i }); ok(r.err === 'पासवर्ड चुकला' && /10 मिनिटांनी/.test(G.ask({ action: 'login', user: 'midc', pw: PW.midc }).err), '8 वेळा चुकल्यावर थांबवते'); G.pass('midc', PW.midc);
+  const kb = G.ask({ action: 'login', user: 'bela', pw: PW.bela }).token, ks = G.ask({ action: 'login', user: 'sdpo', pw: PW.sdpo }).token, body = (ps, mk) => [JSON.stringify({ key: mk || '2025-01', records: [{ ps, no: '1' }] })], X = { action: 'put', hash: 'h', n: 1, parts: body('bori'), tabs: [] };
+  ok(G.ask({ ...X, key: kb, k: '2025-01|bori' }).err && G.ask({ ...X, key: kb, k: '2025-01|bela' }).err && G.ask({ ...X, key: kb, k: 'SET', parts: ['{}'] }).err && G.ask({ ...X, key: kb, k: 'NIP', parts: ['{}'] }).err, 'पो.स्टे. दुसऱ्याच्या जागी किंवा नियमांत लिहू शकत नाही');
+  G.ask({ ...X, key: ks, k: '2025-01|bori' }); G.ask({ ...X, key: ks, k: 'NIP', hash: 'n', parts: [JSON.stringify({ e: { 'bela|26|1': [1], 'bori|26|2': [2] }, m: {}, x: { at: 1, d: ['', 'गुप्त', 'स्वतःचा'], r: { 'bela|26|1': 'N~~~2', 'bori|26|2': 'N~~~1' } } })] });
+  const nb = G.ask({ action: 'get', key: kb, k: 'NIP' }).data; ok(G.ask({ action: 'get', key: kb, k: '2025-01|bori' }).err && !G.ask({ action: 'list', key: kb }).items.some(i => /bori|midc/.test(i.key)) && !/bori|गुप्त/.test(nb) && /स्वतःचा/.test(nb), 'पो.स्टे. ला दुसऱ्याची माहिती मिळत नाही (महिना, यादी, निपटारा)');
+  G.ask({ action: 'del', key: ks, k: '2025-01|bori' }); G.ask({ ...X, key: ks, k: 'NIP', hash: 'n0', base: 'n', parts: ['{"e":{},"m":{}}'] });
+
+  // 2. उपकरणे
+  const dev = async (phone) => {
+    const c = await b.newContext({ serviceWorkers: 'block', viewport: phone ? { width: 400, height: 800 } : { width: 1200, height: 800 } }); await c.addInitScript(() => { window.BPS_SRV = 'https://script.google.com/macros/s/x/exec'; });
+    await c.route(u => u.hostname !== 'localhost', q => { if (!/script\.google\.com/.test(q.request().url()) || c.net === 0) return q.abort(); const t = q.request().postData(), a = JSON.parse(t).action; calls[a] = (calls[a] || 0) + 1; return q.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: G.post(t) }); });
+    const p = await c.newPage(); p.ctx = c; p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept()); await p.goto(base); await ready(p); return p;
   };
-  const errs = [], W = ms => new Promise(r => setTimeout(r, ms)), ready = p => p.waitForFunction(() => typeof S !== 'undefined' && S.heads && S.heads.length, null, { timeout: 25000 });
-  const dev = async () => {
-    const c = await b.newContext({ serviceWorkers: 'block', viewport: { width: 1200, height: 800 } });
-    await c.route(u => u.hostname !== 'localhost', r => /script\.google\.com/.test(r.request().url()) ? r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(reply(JSON.parse(r.request().postData()))) }) : r.abort());
-    const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept()); await p.goto(base); await ready(p); await W(600); return p;
-  };
-  const join = p => p.evaluate(() => { document.getElementById('shUrl').value = 'https://script.google.com/macros/s/x/exec#0123456789abcdef0123456789'; document.querySelector('[data-sh=join]').click(); }), until = async (p, f, a, t) => { for (let i = 0; i < (t || 60); i++) { if (await p.evaluate(f, a)) return true; await W(150); } return false; };
-  const edit = (p, no, v) => p.evaluate(async ([no, v]) => { const r = S.records.filter(x => x.no === no)[0]; r.u.place = v; r.place = TEXT.u2k(v); await autoSaveNow(); await CLOG.idle(); }, [no, v]), push = p => p.evaluate(() => SHEET.flush());
-  const place = ([no, v]) => S.records.some(x => x.no === no && x.u.place === v), wake = p => p.evaluate(() => { if (SHEET.sync) return SHEET.sync(); document.dispatchEvent(new Event('visibilitychange')); });
-  const arc = (p, no) => p.evaluate(async no => (await ARC.get('2026-12')).records.filter(x => x.no === no)[0].u.place, no);
-  const A = await dev(); await A.evaluate(async () => {
-    const mk = no => { const u = { crime: no + '/2026 कलम 303(2) बीएनएस', place: 'जुने ठिकाण', occ: '05/12/2026 चे 10.00 वा.', filed: '05/12/2026 चे 14.00 वा.', party: 'नमुना फिर्यादी\nआरोपी अज्ञात', arrest: 'निरंक', stolen: 'निरंक', recovered: 'निरंक', invest: 'पोहवा नमुना', details: 'नमुना हकिकत' }, r = { id: 'z' + no, ps: 'bori', table: 'A', no: String(no), head: 'चोरी', u, hx: {} }; Object.keys(u).forEach(k => r[k] = TEXT.u2k(u[k])); return r; };
-    S.month = '12/2026'; S.records = [901, 902, 903].map(mk); S.batch = CHECKS.batch(S.records); await autoSaveNow(); });
-  await join(A); ok(await until(A, () => SHEET.info().on && !SHEET.info().n) && DB['2026-12'] && DB['2026-12'].n === 3, 'दोन उपकरणे: पहिल्याचे काम Sheet मध्ये');
-  const B = await dev(); ok(await B.evaluate(() => !!document.getElementById('hmJoin')), 'दोन उपकरणे: रिकाम्या ॲपमध्ये "Google Sheet जोडा" दिसते'); await join(B); ok(await until(B, place, ['901', 'जुने ठिकाण']), 'दोन उपकरणे: जोडल्यावर दुसरीकडे महिना उघडतो');
-  // दुसरीकडे महिना उघडा आहे, नुसते दाबले (बदल नाही); पहिल्यात बदल
-  await B.evaluate(() => show('files')); await B.mouse.click(600, 700); await W(1600); await B.evaluate(() => show('home')); await W(300);
-  await edit(A, '901', 'नवीन ठिकाण'); await push(A); await wake(B);
-  ok(await until(B, place, ['901', 'नवीन ठिकाण']) && await arc(B, '901') === 'नवीन ठिकाण' && !await B.evaluate(() => Object.keys(JSON.parse(lsGet('bps_sheet_st')).conf).length), 'दोन उपकरणे: उघड्या महिन्यातही नवीन काम आपोआप येते');
-  // ॲप बंद करून पुन्हा उघडल्यावर
-  await edit(A, '902', 'दुसरे ठिकाण'); await push(A); await B.reload(); await ready(B); ok(await until(B, place, ['902', 'दुसरे ठिकाण']), 'दोन उपकरणे: पुन्हा उघडल्यावर नवीन काम येते');
-  // जुन्या आवृत्तीत "दुसरीकडे बदलला" म्हणून अडकलेले उपकरण, तिथे स्वतःचा बदल नाही: आपोआप सुटते
-  await B.evaluate(() => { const s = JSON.parse(lsGet('bps_sheet_st')); delete s.at; s.conf = { '2026-12': { at: 1, n: 3 } }; lsSet('bps_sheet_st', JSON.stringify(s)); }); await edit(A, '902', 'अडकलेले ठिकाण'); await push(A); await B.reload(); await ready(B);
-  ok(await until(B, place, ['902', 'अडकलेले ठिकाण']) && await until(B, () => !Object.keys(JSON.parse(lsGet('bps_sheet_st')).conf).length && !document.getElementById('hmConf')), 'दोन उपकरणे: आधी अडकलेले उपकरण आपोआप सुटते');
-  // उलट दिशेने
-  await edit(B, '903', 'तिसरे ठिकाण'); await push(B); await wake(A); ok(await until(A, place, ['903', 'तिसरे ठिकाण']), 'दोन उपकरणे: दुसऱ्यातील बदल पहिल्यात');
+  const until = async (p, f, a, t) => { for (let i = 0; i < (t || 60); i++) { try { if (await p.evaluate(f, a)) return true; } catch (e) {} await W(150); } return false; };
+  const login = async (p, u, pw) => { await p.click('[data-lg=' + u + ']'); await p.fill('#lgP', pw || PW[u]); await p.click('#lgGo'); return until(p, u => ME.key && ME.user === u && !document.getElementById('lgn').classList.contains('on') && S.heads && S.heads.length && SHEET.info().last, u); };
+  const edit = (p, k, v) => p.evaluate(async ([k, v]) => { const r = S.records.filter(x => x.ps + x.no === k)[0]; r.u.place = v; r.place = TEXT.u2k(v); await autoSaveNow(); await CLOG.idle(); }, [k, v]), push = p => p.evaluate(() => SHEET.flush()), wake = p => p.evaluate(() => SHEET.sync());
+  const has = ([k, v]) => S.records.some(x => x.ps + x.no === k && x.u.place === v), conf = p => p.evaluate(() => Object.keys(JSON.parse(lsGet('bps_db_st')).conf).length), at = (p, k) => p.evaluate(k => S.records.filter(x => x.ps + x.no === k)[0].u.place, k);
+  const A = await dev(); ok(await A.evaluate(() => document.getElementById('lgn').classList.contains('on')), 'आधी लॉगिन पान');
+  await A.click('[data-lg=sdpo]'); await A.fill('#lgP', 'चुकीचा'); await A.click('#lgGo'); ok(await until(A, () => /चुकला/.test(document.getElementById('lgE').textContent)), 'चुकीचा पासवर्ड सांगते');
+  // डेस्कटॉपवर आधीपासून असलेले काम पहिल्या लॉगिनला Sheet मध्ये
+  await A.evaluate(async () => { const mk = (ps, no, t, mo) => { const u = { crime: no + '/2026 कलम ' + (t === 'M' ? '194 बीएनएसएस' : '303(2) बीएनएस'), place: 'जुने ठिकाण', occ: '05/12/2026 चे 10.00 वा.', filed: '05/12/2026 चे 14.00 वा.', party: 'नमुना फिर्यादी\nआरोपी अज्ञात', arrest: 'निरंक', stolen: 'निरंक', recovered: 'निरंक', invest: 'पोहवा नमुना', details: 'नमुना हकिकत', deceased: '', cause: '' }, r = { id: 'z' + ps + no, ps, table: t || 'A', no: String(no), head: t === 'M' ? 'मर्ग' : 'चोरी', u, hx: {} }; Object.keys(u).forEach(k => r[k] = TEXT.u2k(u[k])); return r; };
+    S.month = '11/2026'; S.records = [mk('bela', 801), mk('bori', 701)]; S.batch = CHECKS.batch(S.records); await autoSaveNow(); S.month = '12/2026'; S.records = [mk('bela', 901), mk('bela', 902), mk('bela', 903), mk('bela', 21, 'M'), mk('bori', 901), mk('midc', 901)]; S.batch = CHECKS.batch(S.records); await autoSaveNow(); });
+  ok(await login(A, 'sdpo') && await until(A, () => !SHEET.info().n && SHEET.info().last), 'SDPO लॉगिन, आधीचे काम डेटाशीट मध्ये ' + await A.evaluate(() => JSON.stringify([SHEET.info(), ME.user, lsGet('bps_db_st')]).slice(0, 600)));
+  const g = G.rows('गुन्हे 2026'), sm = G.rows('गोषवारा 2026'), hd = G.rows('हेडनुसार 2026'); ok(g.length === 8 && g[0].length === 28 && !g.some(x => x[4] === 'मर्ग') && G.rows('मर्ग 2026').length === 2 && g.slice(1).map(x => x[0] + x[2]).join() === '2026-11बेला,2026-11बोरी,2026-12बेला,2026-12बेला,2026-12बेला,2026-12बोरी,2026-12एमआयडीसी', 'तक्ते: महिना आणि पो.स्टे. नुसार, मर्ग वेगळे');
+  ok(sm[4].slice(0, 7).join() === ',एकूण,7,0,0,7,1' && sm.length === 13 && hd[1].join() === 'चोरी,4,2,1,7', 'गोषवारा आणि हेडनुसार बरोबर ' + JSON.stringify([sm[4], sm.length, hd[1]]));
+  const M = await dev(1); ok(await login(M, 'sdpo') && await until(M, () => S.records.length === 6 && S.month === '12/2026'), 'दुसऱ्या उपकरणावर SDPO लॉगिन: सर्व महिने दिसतात');
+  const B = await dev(1); ok(await login(B, 'bela') && await until(B, () => S.records.length === 4), 'बेला लॉगिन'); await W(300);
+  const own = await B.evaluate(async () => { const a = await ARC.all(); show('reports'); const c = S.cur; show('files'); const sl = [...document.querySelectorAll('[data-slot-card]')].map(x => x.dataset.slotCard).join(); show('home'); return [a.every(m => m.records.every(r => r.ps === 'bela')), a.length, c, sl, getComputedStyle(document.getElementById('psw')).display, /बोरी|एमआयडीसी/.test(document.getElementById('hmP').innerText)]; }); ok(own.join() === 'true,2,home,bela,none,false', 'बेला ला फक्त स्वतःचे पो.स्टे. ' + own);
+  // बदल सगळीकडे
+  await B.evaluate(() => show('files')); await B.mouse.click(390, 700); await W(1500); await B.evaluate(() => show('home')); await edit(A, 'bela901', 'नवीन ठिकाण'); await push(A); await wake(B); await wake(M); ok(await until(B, has, ['bela901', 'नवीन ठिकाण']) && await until(M, has, ['bela901', 'नवीन ठिकाण']) && !await conf(B), 'SDPO चा बदल बेला आणि मोबाईलवर दिसतो');
+  await edit(B, 'bela902', 'बेलाचा बदल'); await push(B); await wake(A); ok(await until(A, has, ['bela902', 'बेलाचा बदल']) && G.rows('गुन्हे 2026').some(x => x[6] === 'बेलाचा बदल'), 'बेलाचा बदल SDPO आणि Sheet मध्ये');
+  // एकाच वेळी वेगळ्या गुन्ह्यांत बदल: आपोआप एकत्र
+  await edit(A, 'bela901', 'अ बदल'); await push(A); await edit(B, 'bela903', 'ब बदल'); await wake(B); await wake(A); ok(await until(A, has, ['bela903', 'ब बदल']) && await until(B, has, ['bela901', 'अ बदल']) && await at(A, 'bela901') === 'अ बदल' && await at(B, 'bela903') === 'ब बदल' && !await conf(A) && !await conf(B), 'एकाच वेळी वेगळ्या गुन्ह्यांत बदल: दोन्ही राहतात');
+  // एकाच गुन्ह्यात दोन्हीकडे: विचारते, दोन्ही पर्याय
+  for (const [side, want] of [['get', 'SDPO ठिकाण get'], ['put', 'बेला ठिकाण put']]) { await edit(A, 'bela901', 'SDPO ठिकाण ' + side); await push(A); await edit(B, 'bela901', 'बेला ठिकाण ' + side); await edit(B, 'bela902', 'सोबतचा ' + side); await wake(B); await B.evaluate(() => show('home')); await W(500); const q = await conf(B) === 1 && await B.locator('#hmConf').count() === 1; if (q) { await B.locator('#hmConf [data-shc=' + side + ']').scrollIntoViewIfNeeded(); await B.click('#hmConf [data-shc=' + side + ']'); } const fin = await until(B, has, ['bela901', want]); await push(B); await wake(A); ok(q && fin && await until(A, has, ['bela901', want]) && await until(A, has, ['bela902', 'सोबतचा ' + side]) && !await conf(B), 'एकाच गुन्ह्यात वेगळा बदल: विचारते, "' + (side === 'get' ? 'डेटाशीट मधला' : 'इथला') + '" ' + [q, fin, await at(B, 'bela901'), await at(A, 'bela901'), await at(A, 'bela902'), await conf(B)]); }
+  // इंटरनेट नसताना काम, मग आपोआप
+  B.ctx.net = 0; await edit(B, 'bela903', 'नेटशिवाय'); await push(B); const off = await B.evaluate(() => /इंटरनेट/.test(SHEET.info().err) && SHEET.info().n); await B.reload(); await ready(B); await until(B, () => S.records.length === 4); const kept = await at(B, 'bela903'); B.ctx.net = 1; await wake(B); await wake(A); ok(off && kept === 'नेटशिवाय' && await until(A, has, ['bela903', 'नेटशिवाय']), 'इंटरनेट नसतानाचे काम टिकते आणि नंतर जाते');
   // लिहित असताना उघडे काम बदलत नाही
-  await B.evaluate(() => { show('rules'); document.getElementById('moreSet').open = true; const i = document.createElement('input'); i.id = 'tmpI'; document.getElementById('v-rules').prepend(i); i.focus(); }); await edit(A, '901', 'चौथे ठिकाण'); await push(A); await wake(B); await W(900);
-  const held = !await B.evaluate(place, ['901', 'चौथे ठिकाण']); await B.evaluate(() => { document.getElementById('tmpI').remove(); show('home'); }); await wake(B); ok(held && await until(B, place, ['901', 'चौथे ठिकाण']), 'दोन उपकरणे: लिहित असताना थांबते, नंतर येते');
-  // दोन्हीकडे वेगळा बदल: काहीही न पुसता विचारते
-  await edit(A, '901', 'अ ठिकाण'); await push(A); await edit(B, '902', 'ब ठिकाण'); await wake(B); await W(1200);
-  const cf = await B.evaluate(() => ({ c: !!JSON.parse(lsGet('bps_sheet_st')).conf['2026-12'], h: !!document.querySelector('#hmConf [data-shc=get]') })); ok(cf.c && cf.h && await arc(B, '902') === 'ब ठिकाण' && JSON.parse(DB['2026-12'].data).records[0].u.place === 'अ ठिकाण', 'दोन उपकरणे: दोन्हीकडे बदल असेल तर मुख्यपानावर विचारते, काही पुसत नाही ' + JSON.stringify(cf));
-  await B.evaluate(() => { const b = document.querySelector('#hmConf [data-shc=get]'); if (b) b.click(); }); await W(900); await ready(B); ok(await until(B, place, ['901', 'अ ठिकाण']), 'दोन उपकरणे: "Sheet ची" निवडल्यावर तीच प्रत');
-  // शांत: बदल नसताना पुन्हा पुन्हा पाठवत / आणत नाही
-  await W(500); await wake(A); await wake(B); await W(800); const c0 = [calls.put, calls.get].join(); for (let i = 0; i < 3; i++) { await A.mouse.click(600, 790); await B.mouse.click(600, 790); await W(1400); await wake(A); await wake(B); await push(A); await push(B); } ok([calls.put, calls.get].join() === c0, 'दोन उपकरणे: बदल नसताना काहीच पाठवत नाही ' + c0 + ' → ' + [calls.put, calls.get]);
-  ok(!errs.length, 'दोन उपकरणे: पानात चूक नाही ' + errs.slice(0, 3)); await A.context().close(); await B.context().close();
+  await B.evaluate(() => { const i = document.createElement('input'); i.id = 'tmpI'; document.querySelector('main').prepend(i); i.focus(); }); await edit(A, 'bela901', 'चौथे ठिकाण'); await push(A); await wake(B); const held = await at(B, 'bela901') !== 'चौथे ठिकाण'; await B.evaluate(() => document.getElementById('tmpI').remove()); await wake(B); ok(held && await until(B, has, ['bela901', 'चौथे ठिकाण']), 'लिहित असताना थांबते, नंतर येते');
+  // नवीन गुन्हा, काढलेला गुन्हा, काढलेला महिना
+  await B.evaluate(async () => { const r = JSON.parse(JSON.stringify(S.records.filter(x => x.no === '903')[0])); r.id = 'n1'; r.no = '904'; r.u.crime = r.u.crime.replace('903', '904'); r.crime = TEXT.u2k(r.u.crime); S.records = S.records.filter(x => x.no !== '902').concat(r); await autoSaveNow(); }); await push(B); await wake(A); ok(await until(A, () => S.records.length === 6 && S.records.some(r => r.ps === 'bela' && r.no === '904') && !S.records.some(r => r.ps === 'bela' && r.no === '902')), 'नवीन आणि काढलेला गुन्हा दुसरीकडेही');
+  await A.evaluate(async () => { SHEET.drop('2026-11'); await ARC.del('2026-11'); await SHEET.flush(); }); await wake(M); await wake(B); await wake(A); const n = p => p.evaluate(async () => (await ARC.all()).map(m => m.key).join()); ok(await n(M) === '2026-12' && await n(B) === '2026-12' && await n(A) === '2026-12' && !G.rows('गुन्हे 2026').some(x => x[0] === '2026-11'), 'काढलेला महिना सगळीकडून निघतो आणि परत येत नाही ' + [await n(M), await n(B), await n(A), await M.evaluate(() => lsGet('bps_db_st'))]);
+  // पो.स्टे. ने स्वतःच्या लॉगिनमधून नवीन महिन्याची Word फाईल टाकली
+  const dx = await B.evaluate(() => { const A = n => [String(n % 100), n + '/2026 कलम 303(2) बीएनएस', 'नमुना चौक', '02/10/2026 चे 10.30 वा.', '02/10/2026 चे 14.20 वा.', 'नमुना फिर्यादी वय 35 वर्षे पु, आरोपी अज्ञात', 'निरंक', 'निरंक', 'निरंक', 'पोहवा नमुना', 'नमुना हकिकत']; return psTemplateDocx('bela', '10/2026', { A: [A(601), A(602)] }); });
+  await B.evaluate(async () => { await autoSaveNow(); clearWork(); show('files'); }); await W(300); await B.setInputFiles('input[data-slot="bela"]', { name: dx.name, mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from(dx.b64, 'base64') }); const rd = await until(B, () => S.month === '10/2026' && S.records.length === 2); await B.evaluate(() => autoSaveNow()); await push(B); await wake(A);
+  ok(rd && await until(A, async () => { const m = await ARC.get('2026-10').catch(() => null); return m && m.records.length === 2; }) && G.rows('गुन्हे 2026').filter(x => x[0] === '2026-10' && x[2] === 'बेला').length === 2, 'पो.स्टे. ने टाकलेली Word फाईल SDPO ला दिसते');
+  await A.evaluate(async () => { SHEET.drop('2026-10'); await ARC.del('2026-10'); await SHEET.flush(); }); await wake(M); await wake(B); await until(B, () => S.records.length === 4 || S.records.length === 0); await B.reload(); await ready(B); await until(B, () => S.records.length === 4);
+  // शांत
+  for (let i = 0; i < 3; i++) for (const p of [A, B, M]) await wake(p); const c0 = [calls.put, calls.get].join(); for (let i = 0; i < 2; i++) { await A.mouse.click(1100, 790); await B.mouse.click(395, 600); await W(1400); for (const p of [A, B, M]) await wake(p); } ok([calls.put, calls.get].join() === c0, 'बदल नसताना काहीच पाठवत नाही ' + c0 + ' → ' + [calls.put, calls.get]);
+  const same = await Promise.all([A, M].map(p => p.evaluate(async () => JSON.stringify((await ARC.get('2026-12')).records.map(r => [r.ps, r.no, r.u.place]))))); ok(same[0] === same[1], 'SDPO च्या दोन्ही उपकरणांवर सारखीच माहिती');
+  // पासवर्ड बदलला, दुसरे लॉगिन
+  G.pass('bela', 'navin-b22'); await wake(B); ok(await until(B, () => document.getElementById('lgn').classList.contains('on')) && await login(B, 'bela', 'navin-b22') && await until(B, () => S.records.length === 4), 'पासवर्ड बदलल्यावर पुन्हा विचारते, काम तसेच');
+  await B.evaluate(() => LOGIN.ask()); await until(B, () => document.getElementById('lgn').classList.contains('on')); ok(await login(B, 'bori') && await until(B, async () => (await ARC.all()).length === 1 && S.records.length === 1 && S.records[0].ps === 'bori'), 'त्याच फोनवर दुसरे लॉगिन: आधीची माहिती निघते');
+  ok(!errs.length, 'पानात चूक नाही ' + errs.slice(0, 3)); for (const p of [A, M, B]) await p.ctx.close();
 };

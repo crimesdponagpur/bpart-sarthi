@@ -16,7 +16,7 @@ scripts.forEach((c, i) => { try { new vm.Script(c); } catch (e) { ok(false, 'scr
 const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
 new vm.Script(sw);
 [...sw.matchAll(/'\.\/([^']+)'/g)].forEach(m => ok(fs.existsSync(path.join(ROOT, m[1])), 'sw.js मधील फाईल नाही: ' + m[1]));
-eq(html.match(/id="gsCode">\n([\s\S]*?)<\/script>/)[1].trim(), fs.readFileSync(path.join(ROOT, 'apps-script/SheetSync.gs'), 'utf8').trim(), 'ॲपमधील Google Sheet कोड आणि SheetSync.gs वेगळे');
+const GS = fs.readFileSync(path.join(ROOT, 'apps-script/SheetSync.gs'), 'utf8'); new vm.Script(GS); ok(!/setProperty\('P_\w+', '/.test(GS) && /action !== 'login'/.test(GS), 'डेटाशीट सेवेत पासवर्ड लिहिलेला नको');
 ok(new Set([...html.matchAll(/आवृत्ती: (\d\d-\d\d-\d{4}[^<]*)</g)].map(m => m[1].trim())).size === 1, 'आवृत्ती दोन ठिकाणी वेगळी');
 
 /* 2. ॲपचे इंजिन browser शिवाय चालवणे */

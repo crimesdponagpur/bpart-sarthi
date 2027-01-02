@@ -50,6 +50,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .prel{list-style:none;margin:0;padding:12px 20px;overflow:auto;display:grid;gap:10px}.prel li{border-left:4px solid var(--warn);padding:2px 0 2px 12px;overflow-wrap:anywhere}.prel li.hi{border-color:var(--bad)}.prel li b{font-weight:600}.prel li small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
 .pref{display:flex;gap:10px;padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.pref .btn{flex:1;min-height:48px}
 .skipc{border-color:var(--bad)}.skipc h2{color:var(--bad)}.skipc p{margin-top:0}
+#lgn{position:fixed;inset:0;z-index:9000;display:none;place-items:center;padding:20px;overflow:auto;background:linear-gradient(150deg,#4a2fd0,#6d3df0 45%,#2563eb)}#lgn.on{display:grid;grid-template-columns:minmax(0,1fr)}#lgF{width:100%;max-width:400px;background:var(--surface);color:var(--text);border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(10,10,50,.35)}
+.lgh{display:flex;gap:12px;align-items:center;margin-bottom:20px}.lgh b{display:block;font-size:1.3rem;line-height:1.3}.lgh small{color:var(--muted)}#lgn .lgh .lgx{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:#4f35dc;color:#fff;font-weight:700;font-size:1.5rem}
+.lgu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px}.lgu button{min-height:60px;padding:8px 4px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}.lgu button:first-child{grid-column:1/-1}.lgu b,.lgu small{display:block}.lgu small{color:var(--muted)}.lgu button.on{border-color:#4f35dc;background:#4f35dc;color:#fff}.lgu .on small{color:#e2dcff}
+#lgF label{display:block;font-weight:600;margin-bottom:6px}.lgp{display:flex;gap:8px}.lgp input{flex:1;min-width:0;min-height:48px;font-size:16px}.lgp button{border:0;background:none;color:#5b45e6;font:inherit;font-weight:600;padding:0 8px;cursor:pointer}#lgE{color:var(--bad);min-height:1.6em;margin:8px 0}#lgGo{width:100%;min-height:50px}
+.bnav .pso{display:none}.psr .bnav .pso{display:flex}.psr #drop,.psr #fmSeg,.psr .nops{display:none!important}.sdo{display:none}.psr .sdo{display:block}
+.psr .psw,.psr [data-v=mcr],.psr [data-v=reports],.psr [data-b=reports],.psr [data-go=mcr],.psr [data-go=reports],.psr [data-go=cmp]{display:none!important}
 .safe{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.safe>div:first-child{flex:1 1 240px}.safe .btn{min-height:44px}
 /* splash + logo animation: ब, line draws left to right, green dot drops on line, bounces, returns */
 #splash{position:fixed;inset:0;z-index:200;background:#0e1a33;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .38s ease}
@@ -946,6 +952,10 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
   <rect class="lg-line" x="30" y="106" width="80" height="6" rx="3" fill="#fff" opacity=".9"/>
   <g class="lg-dotw"><circle class="lg-dot" cx="104" cy="34" r="8" fill="#2bb673"/></g>
 </svg></div><div class="nm">बी-पार्ट सारथी<small>नागपूर उपविभाग</small></div></div>
+<div id="lgn" role="dialog" aria-label="लॉगिन"><form id="lgF" autocomplete="on"><div class="lgh"><span class="lgx" aria-hidden="true">ब</span><div><b>बी-पार्ट सारथी</b><small>नागपूर उपविभाग</small></div></div>
+  <div class="lgu" role="radiogroup" aria-label="लॉगिन निवडा"><button type="button" role="radio" data-lg="sdpo"><b>SDPO</b><small>सर्व पोलीस स्टेशन</small></button><button type="button" role="radio" data-lg="bela"><b>बेला</b><small>पो.स्टे.</small></button><button type="button" role="radio" data-lg="bori"><b>बोरी</b><small>पो.स्टे.</small></button><button type="button" role="radio" data-lg="midc"><b>एमआयडीसी</b><small>पो.स्टे.</small></button></div>
+  <label for="lgP">पासवर्ड</label><div class="lgp"><input id="lgP" type="password" autocomplete="current-password" data-notype="1" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" id="lgEye">दाखवा</button></div>
+  <div id="lgE" role="alert"></div><button class="btn pri" id="lgGo" type="submit">लॉगिन करा</button></form></div>
 <div id="sky" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="tabs" id="tabs">
   <div class="sbrand"><span class="lgx" aria-hidden="true">ब</span><b>B Part</b></div>
@@ -1022,8 +1032,9 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
   <!-- FILES -->
   <section id="v-files" class="hide">
     <div class="card">
-      <div class="row" style="align-items:center;gap:10px"><h2 style="margin:0">PS ची B Part फाईल टाका</h2><span id="monthChip" class="badge" style="display:none"></span><span style="flex:1"></span><button class="btn sm restartBtn hide" data-restart="1">नवीन महिना सुरू करा</button></div>
-      <p class="muted small" style="margin:4px 0 12px">प्रत्येक PS च्या खान्यात त्याची .docx फाईल टाका. तिन्ही आल्या की app आपोआप वाचून चुका शोधते. महिना फाईलमधूनच ओळखला जातो.</p>
+      <div class="row" style="align-items:center;gap:10px"><h2 style="margin:0"><span class="nops">PS ची </span>B Part फाईल टाका</h2><span id="monthChip" class="badge" style="display:none"></span><span style="flex:1"></span><button class="btn sm restartBtn hide" data-restart="1">नवीन महिना सुरू करा</button></div>
+      <p class="sdo muted small" style="margin:4px 0 12px">महिन्याची B Part Word फाईल (.docx) इथे टाका. ॲप ती वाचून चुका दाखवते. दुरुस्त फाईल पुन्हा टाकता येते.</p>
+      <p class="nops muted small" style="margin:4px 0 12px">प्रत्येक PS च्या खान्यात त्याची .docx फाईल टाका. तिन्ही आल्या की app आपोआप वाचून चुका शोधते. महिना फाईलमधूनच ओळखला जातो.</p>
       <div class="seg" id="fmSeg" style="margin-bottom:12px"><button data-fm="ps" class="on">PS वाईज फाईल</button><button data-fm="all">एकत्र फाईल</button></div>
       <div id="fmAll" class="hide">
         <p class="small muted" style="margin:0 0 10px">तिन्ही PS चे गुन्हे एकाच Word फाईलमध्ये असतील (विभागाची B Part), तर ती इथे टाका. प्रत्येक तक्त्यात पोस्टे चा रकाना असावा.</p>
@@ -1039,7 +1050,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <div class="flist" id="flist"></div>
     </div>
     <div id="skipBox"></div>
-    <details class="card tplcard"><summary><b>PS साठी प्रमाणित नमुना (Word)</b> <span class="small muted">– PS ला द्यायचा</span></summary>
+    <details class="card tplcard"><summary><b>PS साठी प्रमाणित नमुना (Word)</b> <span class="small muted nops">– PS ला द्यायचा</span></summary>
       <p class="small muted" style="margin-top:0">हा नमुना PS ला द्या. त्यातच B Part भरला तर app 100% अचूक वाचेल – रकाने, तक्ते व शीर्षक आधीच ठरलेले (Kruti Dev) आहेत.</p>
       <div class="row"><label class="small">माहे <input type="text" id="tplMonth" placeholder="11/2026" style="width:100px" data-notype="1"></label></div>
       <div class="tplg"><button class="btn" data-tpl="bela">⬇ बेला नमुना</button><button class="btn" data-tpl="bori">⬇ बोरी नमुना</button><button class="btn" data-tpl="midc">⬇ एमआयडीसी नमुना</button></div>
@@ -1274,7 +1285,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <button class="zst" data-go="fix"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/></svg></span><span class="x"><b>चुकांची यादी</b><small>पूर्ण वर्ष, पो.स्टे. ला WhatsApp संदेश</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <button class="zst" data-go="cmp"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V9M10 20V4M15 20v-8M20 20V7"/></svg></span><span class="x"><b>तुलना</b><small>मागील महिना आणि मागील वर्ष</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <button class="zst" data-go="log"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/><path d="M12 8v4.500l3 1.800"/></svg></span><span class="x"><b>बदलांची नोंद</b><small>केव्हा काय बदलले, परत फिरवा</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button class="zst" data-go="rules"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span class="x"><b>सेटिंग</b><small>आवाज, अक्षरांचा आकार, Google Sheet</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="zst" data-go="rules"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span class="x"><b>सेटिंग</b><small>आवाज, अक्षरांचा आकार, डेटाशीट, लॉगिन</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </section>
   <!-- v10: चुकांची यादी, तुलना, बदलांची नोंद -->
@@ -1287,7 +1298,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <button class="zst" style="border:0" data-go="log"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/><path d="M12 8v4.500l3 1.800"/></svg></span><span class="x"><b>बदलांची नोंद</b><small>केव्हा काय बदलले ते पाहा, चुकलेला बदल परत फिरवा</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 02-01-2027.1</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 02-01-2027.2</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -1301,41 +1312,21 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <div id="tySet"></div>
     </div>
     <div class="card hide" id="errBox"><h2>शेवटची अडचण</h2><p class="small" id="errTx" style="overflow-wrap:anywhere;margin:0 0 10px"></p><div class="row"><button class="btn sm" data-err="copy">कॉपी करा</button><button class="btn sm ghost" data-err="del">काढा</button></div></div>
-    <div class="card rcard" id="shCard">
-      <div class="ricon" style="background:var(--okSoft,var(--accentSoft));color:var(--ok)">G</div>
-      <h2>Google Sheet मध्ये आपोआप जतन</h2>
+    <div class="card" id="shCard">
+      <h2>मुख्य डेटाशीट <span class="small muted" id="shWho" style="font-weight:600;margin-left:auto"></span></h2>
       <div class="small" id="shSt" style="margin:2px 0 10px"></div>
-      <div id="shOn" class="hide">
-        <div id="shConf"></div>
-        <p class="muted small">ॲपमधील प्रत्येक बदल थोड्या वेळात Sheet मध्ये जातो. Sheet ही प्रत आहे, म्हणून बदल ॲपमध्येच करा.</p>
-        <div class="row"><a class="btn pri" id="shOpen" target="_blank" rel="noopener">Sheet उघडा</a><button class="btn" data-sh="now">आत्ता आणा आणि पाठवा</button></div>
-        <details class="yrmore"><summary>दुसरा फोन जोडा / जोडणी तोडा</summary>
-          <p class="small muted">हा कोड दुसऱ्या फोनच्या ॲपमध्ये लिंकच्या जागी टाका, सर्व महिने तिथे येतील. हा कोड म्हणजे तुमच्या माहितीची चावी आहे, इतर कोणालाही देऊ नका.</p>
-          <div class="row"><button class="btn" data-sh="pair">जोडणी कोड कॉपी करा</button><button class="btn ghost danger" data-sh="off">जोडणी तोडा</button></div>
-        </details>
+      <div id="shOn" class="hide"><div id="shConf"></div>
+        <p class="muted small">प्रत्येक बदल आपोआप डेटाशीटमध्ये जातो आणि दुसऱ्या फोन / संगणकावरही दिसतो.</p>
+        <div class="row"><a class="btn pri" id="shOpen" target="_blank" rel="noopener">डेटाशीट उघडा</a><button class="btn" data-sh="now">आत्ता आणा आणि पाठवा</button><button class="btn ghost" data-sh="out">लॉगिन बंद करा</button></div>
       </div>
-      <div id="shOff">
-        <p class="muted small">सर्व गुन्हे, निपटारा, NCRB माहिती, ॲट्रॉसिटी रजिस्टर आणि शिकवलेले नियम तुमच्या स्वतःच्या Google Sheet मध्ये आपोआप साठते. फोन बदलला तरी माहिती परत येते.</p>
-        <details class="yrmore"><summary>एकदाच जोडण्याच्या पायऱ्या (संगणकावर सोपे)</summary>
-          <ol class="small" style="padding-left:20px;line-height:1.7">
-            <li>हे बटण दाबा: <button class="btn sm" data-sh="code">कोड कॉपी करा</button></li>
-            <li><a href="https://sheets.new" target="_blank" rel="noopener">नवीन Google Sheet</a> उघडा आणि तिला नाव द्या.</li>
-            <li>वरच्या मेनूत <b>Extensions → Apps Script</b> उघडा. तिथले सर्व पुसून कोड paste करा आणि <b>Save</b> दाबा.</li>
-            <li><b>Deploy → New deployment</b>, प्रकार <b>Web app</b>. Execute as: <b>Me</b>, Who has access: <b>Anyone</b>. मग <b>Deploy</b>.</li>
-            <li>Google परवानगी मागेल, ती द्या. "Google hasn't verified this app" आले तर <b>Advanced → Go to…</b> दाबा. हा तुमचाच कोड आहे.</li>
-            <li>मिळालेली <b>/exec</b> ने संपणारी लिंक खाली टाका.</li>
-          </ol>
-        </details>
-        <input type="text" id="shUrl" data-notype="1" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/…/exec" style="width:100%;margin:8px 0">
-        <button class="btn pri" data-sh="join" style="width:100%">जोडा</button>
-      </div>
+      <div id="shOff" class="muted small">लॉगिन केल्यावर माहिती डेटाशीटमध्ये जतन होते.</div>
     </div>
-    <div class="card">
+    <div class="card nops">
       <h2>शिकलेले नियम <span class="count" id="ruleN">0</span></h2>
       <p class="muted small" style="margin-top:0">तुम्ही जतन केलेले नियम मूळ नियमांपेक्षा आधी लागू होतात.</p>
       <div class="list" id="ruleList"></div>
     </div>
-    <details class="card" id="moreSet"><summary style="cursor:pointer;font-weight:700">आणखी साधने (क्वचित लागणारी)</summary><div style="margin-top:10px">
+    <details class="card nops" id="moreSet"><summary style="cursor:pointer;font-weight:700">आणखी साधने (क्वचित लागणारी)</summary><div style="margin-top:10px">
     <div class="card">
       <h2>अंतिम विभाग B Part वरून शिका</h2>
       <p class="muted small" style="margin-top:0">तुम्ही हाताने तपासून पाठवलेली <b>अंतिम विभाग B Part</b> (.docx, एक किंवा अनेक महिने) निवडा. app प्रत्येक गुन्ह्याचा तुमचा हेड आणि app चा हेड जुळवून पाहील. जिथे फरक आहे ते खाली दिसेल – निवडलेल्यांसाठी नियम शिकला जाईल आणि पुढच्या महिन्यापासून तसाच हेड लागेल. चालू महिन्याच्या नोंदी उघड्या असतील तर त्यांनाही तो हेड लागतो.</p>
@@ -1370,6 +1361,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
   <button data-b="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>मुख्य</span></button>
   <button data-b="reg"><svg viewBox="0 0 24 24"><path d="M5 4h13v16H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11M9 8h5"/></svg><span>रजिस्टर</span></button>
   <button data-b="queue" class="fab" aria-label="तपासणी"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.800 2.800L16 9.500"/></svg><i class="bn-n hide" id="bnQ"></i></button>
+  <button data-b="files" class="pso"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M12.500 18v-7M9.500 13.500l3-3 3 3"/></svg><span>फाईल</span></button>
   <button data-b="reports"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg><span>अहवाल</span></button>
   <button data-b="more"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg><span>अधिक</span></button>
 </nav>
@@ -4979,7 +4971,11 @@ function loadDraft() { return null; }
 try { localStorage.removeItem('bps_draft'); } catch (e) {}
 Object.defineProperty(S, 'pvDone', { get: function () { return this._pv; }, set: function (v) { this._pv = v; if (v === false) { S.arcDirty = true; saveDraftSoon(); } }, configurable: true });
 S.pvDone = false;
-var PSU = { bela: 'बेला', bori: 'बोरी', midc: 'एमआयडीसी' };
+/* लॉगिन: SRV = मुख्य डेटाशीटची सेवा (पासवर्डशिवाय काहीही देत नाही). पो.स्टे. लॉगिनला ॲपमध्ये एकच पो.स्टे. दिसते */
+var SRV = window.BPS_SRV || '', PSALL = { bela: 'बेला', bori: 'बोरी', midc: 'एमआयडीसी' }, PSL = { sdpo: 'SDPO', bela: 'बेला', bori: 'बोरी', midc: 'एमआयडीसी' };
+var ME = (function () { var o = {}; if (SRV) try { o = JSON.parse(lsGet('bps_me')) || {}; } catch (e) {} if (!PSL[o.user] || !o.key) o = { last: PSL[o.last] ? o.last : '' }; return o; })();
+var PSU = PSALL[ME.user] ? (function () { var o = {}; o[ME.user] = PSALL[ME.user]; return o; })() : PSALL;
+if (PSALL[ME.user]) document.body.classList.add('psr');
 var ACTU = { BNS: 'बीएनएस', MVA: 'मो.वा.का.', MPOKA: 'मपोका', MDA: 'दारूबंदी', MJKA: 'जुगार', NDPS: 'एनडीपीएस', ARMS: 'आर्म ॲक्ट', POCSO: 'पोक्सो', IT: 'आयटी ॲक्ट', ANIMAL: 'प्राणी', ANIMAL76: 'प्राणी संरक्षण', ESSEN: 'जीवनावश्यक', LABOUR: 'बालमजुरी' };
 var UNC = 'अवर्गीकृत';
 var $ = function (id) { return document.getElementById(id); };
@@ -5074,9 +5070,11 @@ var VIEWS = ['home', 'marg', 'acci', 'women', 'files', 'queue', 'review', 'ncrb'
 var NAVOF = { review: 'queue', ncrb: 'queue', archive: 'rules', hbt: 'reports', preview: 'reports', women: 'reports' };
 var GRP = { home: 'home', files: 'month', queue: 'month', reports: 'month', yearly: 'reg', atro: 'reg', marg: 'reg', acci: 'reg', more: 'set', rules: 'set', fix: 'set', cmp: 'set', log: 'set' };
 var TITLES = { home: 'मुख्यपान', files: 'फाईल टाका', queue: 'तपासणी', reports: 'मासिक अहवाल', yearly: 'गुन्हे रजिस्टर', atro: 'ॲट्रॉसिटी रजिस्टर', marg: 'मर्ग रजिस्टर', acci: 'अपघात रजिस्टर', more: 'अधिक', rules: 'सेटिंग', fix: 'चुकांची यादी', cmp: 'तुलना', log: 'बदलांची नोंद' };
+if (PSALL[ME.user]) { TITLES.home = 'पो.स्टे. ' + PSALL[ME.user]; $('pgT').textContent = TITLES.home; }
 function show(v) {
   if (typeof EDIT === 'object' && EDIT && !EDIT.leave()) return; if (typeof RS === 'object' && RS) RS.close();
   if (v === 'mcr') { NIP.goM(); setTab('yearly', NIP.hasX() ? 'chk' : 'nip'); v = 'yearly'; } else if (v === 'reg') { v = S.lastReg || 'yearly'; if (v === 'yearly' && /chk|nip/.test((document.querySelector('.rtabs[data-rt=yearly] .on') || { dataset: {} }).dataset.t)) setTab('yearly', 'list'); }
+  if (document.body.classList.contains('psr') && /^(mcr|mcrh|reports|download|hbt|women|preview|cmp)$/.test(NAVOF[v] || v)) v = 'home';
   if (v === 'mcrh') return STAT.goHead();
   if (v === 'download') v = 'reports';
   if (v === 'dash' || v === 'typing' || v === 'archive' || VIEWS.indexOf(v) < 0) v = 'home';
@@ -5153,7 +5151,7 @@ function renderSteps() {
   $('stpT2').textContent = !n ? 'चुका तपासा' : d2 ? 'सर्व ठीक ✓' : (pend ? pend + ' चुका बाकी' : '') + (unc ? (pend ? ' · ' : '') + unc + ' अवर्गीकृत' : '');
   $('stpT3').textContent = d3 ? 'Word तयार ✓' : 'Word बनवा';
   var q = $('qN'); q.textContent = pend; q.classList.toggle('hide', !pend);
-  var nf = Object.keys(PSU).filter(function (k) { return S.records.some(function (r) { return r.ps === k; }) || S.files.some(function (f) { return f.ps === k; }); }).length, vf = $('nvF'); vf.textContent = nf + '/3'; vf.classList.toggle('hide', !S.month && !nf);
+  var nf = Object.keys(PSU).filter(function (k) { return S.records.some(function (r) { return r.ps === k; }) || S.files.some(function (f) { return f.ps === k; }); }).length, vf = $('nvF'); vf.textContent = nf + '/' + Object.keys(PSU).length; vf.classList.toggle('hide', !S.month && !nf);
 }
 
 /* ---------- files ---------- */
@@ -6010,7 +6008,7 @@ document.addEventListener('click', function (e) {
 /* ---------- फोनसाठी खालचा मेनू ---------- */
 function syncBnav() {
   var n = S.records.length ? pendingCount() : 0, pq = n; ['stQq', 'stQr'].forEach(function (id) { var x = $(id); if (x) { x.textContent = pq; x.classList.toggle('hide', !pq); } });
-  var nv = NAVOF[S.cur] || S.cur, on = GRP[nv] === 'reg' ? (regTab() === 'chk' || regTab() === 'nip' ? 'more' : 'reg') : { home: 'home', queue: 'queue', reports: 'reports' }[nv] || 'more';
+  var nv = NAVOF[S.cur] || S.cur, on = GRP[nv] === 'reg' ? (regTab() === 'chk' || regTab() === 'nip' ? 'more' : 'reg') : { home: 'home', queue: 'queue', reports: 'reports', files: document.body.classList.contains('psr') ? 'files' : 'more' }[nv] || 'more';
   Array.prototype.forEach.call(document.querySelectorAll('#bnav button'), function (b) { b.classList.toggle('on', b.dataset.b === on); });
   var q = $('bnQ'); q.textContent = n; q.classList.toggle('hide', !n);
 }
@@ -6539,7 +6537,7 @@ function renderQueue() {
   var unc = S.records.filter(function (r) { return !r.head; }).length;
   var h = (ids.length ? '<div class="bigcount"><b>' + ids.length + '</b> चुका बाकी</div><div class="qbar"><div style="width:' + pct + '%"></div></div><div class="small muted">' + n + ' नोंदींपैकी ' + total + ' नोंदींकडे लक्ष हवे; बाकीच्या बिनचूक वाटतात.</div>' : '');
   if (ids.length) h += '<div class="row" style="margin-top:8px"><button class="btn sm" id="qAllClean">त्रुटी नसलेल्या सर्व मंजूर करा</button></div>';
-  else h += '<div class="alldone"><div class="ok">✓ सर्व तपासले</div>' + (unc ? '<p style="color:var(--bad)">पण ' + unc + ' नोंदींचा प्रकार (हेड) ठरलेला नाही – "सर्व गुन्हे" मध्ये निवडा.</p>' : '<p class="muted">आता Word बनवा.</p>') + '<div class="row" style="justify-content:center;margin-top:8px"><button class="btn pri xl" data-go="reports">Word बनवा →</button></div><div style="margin-top:10px"><button class="btn sm ghost" data-go="review">सर्व गुन्हे पाहा</button></div></div>';
+  else h += '<div class="alldone"><div class="ok">✓ सर्व तपासले</div>' + (unc ? '<p style="color:var(--bad)">पण ' + unc + ' नोंदींचा प्रकार (हेड) ठरलेला नाही – "सर्व गुन्हे" मध्ये निवडा.</p>' : (ME.user && ME.user !== 'sdpo' ? '<p class="muted">या महिन्यात तपासायचे काही नाही.</p>' : '<p class="muted">आता Word बनवा.</p>')) + '<div class="row" style="justify-content:center;margin-top:8px"><button class="btn pri xl" data-go="reports">Word बनवा →</button></div><div style="margin-top:10px"><button class="btn sm ghost" data-go="review">सर्व गुन्हे पाहा</button></div></div>';
   if (S.lastMerge) h = '<div class="banner" style="margin:0 0 10px;background:var(--brandSoft);color:var(--brand);border-color:var(--brand2)"><b>अद्ययावत फाईलनंतर (' + fmtDT(S.lastMerge.t) + '): ' + esc(S.lastMerge.txt) + '</b></div>' + h;
   var afr = S.records.filter(function (r) { return r.af && r.af.length; });
   if (afr.length) h += '<details class="small" style="margin-top:10px"><summary style="cursor:pointer">🤖 app ने ' + afr.reduce(function (t, r) { return t + r.af.length; }, 0) + ' दुरुस्त्या आपोआप केल्या (' + afr.length + ' गुन्हे) – पाहा / मूळ परत आणा</summary><div class="list" style="margin-top:6px">' +
@@ -6595,7 +6593,7 @@ function renderPsStatus() {
     var body;
     if (nrec) {
       body = '<div class="st">✓ फाईल वाचली</div><div class="pst"><span>' + nrec + ' नोंदी</span>' + cchip + (pp ? '<span class="w">' + pp + ' तपासायच्या</span>' : '<span>✓ तपासले</span>') + (pu ? '<span class="b">' + pu + ' अवर्गीकृत</span>' : '') + '</div>' +
-        (errN ? '<button class="btn sm" data-waerr="' + k + '">रायटरला ' + errN + ' दुरुस्त्या WhatsApp करा</button>' : '') +
+        (errN ? '<button class="btn sm" data-waerr="' + k + '">' + (ME.user && ME.user !== 'sdpo' ? errN + ' दुरुस्त्या पाहा' : 'रायटरला ' + errN + ' दुरुस्त्या WhatsApp करा') + '</button>' : '') +
         '<label class="btn sm ghost slotbtn" style="margin-top:auto">↻ दुरुस्त फाईल टाका' + inp + '</label>';
     } else if (files.length) {
       body = '<div class="st">📄 ' + esc(files[0].name.slice(0, 34)) + '</div><label class="btn sm ghost slotbtn">फाईल बदला' + inp + '</label>';
@@ -6631,7 +6629,7 @@ function maybeAutoProcess(batch) {
   if (!S.files.some(function (f) { return !f.done; })) { h.innerHTML = ''; return; }
   if (S.files.some(function (f) { return !f.ps; })) { h.innerHTML = '<span style="color:var(--warn)">⚠ एका फाईलचा PS ओळखला नाही – खालील यादीत PS निवडा.</span>'; return; }
   var cov = {}; S.files.forEach(function (f) { cov[f.ps] = 1; });
-  if (S.records.length || Object.keys(cov).length === 3 || batch > 1) { h.innerHTML = ''; startProcess(); return; }
+  if (S.records.length || Object.keys(cov).length === Object.keys(PSU).length || batch > 1) { h.innerHTML = ''; startProcess(); return; }
   var miss = Object.keys(PSU).filter(function (k) { return !cov[k]; }).map(function (k) { return PSU[k]; }).join(', ');
   h.innerHTML = 'आणखी <b>' + miss + '</b> ची फाईल टाका. <button class="btn sm" id="goNow">आत्ता आहेत त्या घेऊन पुढे जा →</button>';
 }
@@ -6689,7 +6687,7 @@ var PSM = (function () {
   function html() {
     var P = Object.keys(PSU).filter(function (k) { return S.records.some(function (r) { return r.ps === k; }); }); if (!P.length) return '';
     var m = lsJSON('bps_pswa', {});
-    return '<div class="card pmc"><h2>पो.स्टे. रायटरला WhatsApp</h2>' + P.map(function (k) {
+    return '<div class="card pmc nops"><h2>पो.स्टे. रायटरला WhatsApp</h2>' + P.map(function (k) {
       var A = list(k), t = m[S.month + '|' + k], op = G.ps === k && A.length;
       return '<div class="fxp"><span class="x"><b>' + PSU[k] + '</b><small>' + (A.length ? A.length + (A.length === 1 ? ' दुरुस्ती कळवायची' : ' दुरुस्त्या कळवायच्या') : '✓ कळवण्यासारखे काही नाही') + (t ? ' · WhatsApp उघडले ' + fmtDT(t) : '') + '</small></span>' + (A.length ? '<button class="btn' + (op ? '' : ' pri') + '" data-pmo="' + k + '" aria-expanded="' + !!op + '">' + (op ? 'बंद करा' : 'संदेश तयार करा') + '</button>' : '') + '</div>' + (op ? box(k) : '');
     }).join('') + '<p class="small muted" style="margin:8px 0 0">ॲपला न दिसलेली चूक असेल तर त्या गुन्ह्यावरील "पो.स्टे. ला कळवा" दाबून लिहा.</p></div>';
@@ -8227,7 +8225,7 @@ var NIP = (function () {
     CMP.sec.forEach(function (z) { CMP.by(z[0]).forEach(function (w) { rows.push([w.k ? say(w.k) : PSU[w.ps], w.r && w.r.u ? String(w.r.u.filed || '') : '', dmy((w.x || {}).f) || '', z[1], w.w]); }); });
     showFile($('res-mcr'), NCRB.zipX([{ name: 'संख्या', title: 'B Part व MCR: गुन्ह्यांची संख्या – ' + CMP.n, headers: ['अ.क्र.', 'महिना', 'पो.स्टे.', 'B Part', 'MCR', 'फरक'], widths: [7, 20, 16, 11, 11, 11], center: [0, 3, 4, 5], rows: no(CMP.cnt.map(function (x) { return [x[0], x[1]].concat(f(x[2])); }).concat([['एकूण', ''].concat(f(CMP.tot))])) }, { name: 'हेडनुसार', title: 'B Part व MCR: हेडनुसार – ' + CMP.n, headers: ['अ.क्र.', 'हेड', 'B Part', 'MCR', 'फरक'], widths: [7, 48, 11, 11, 11], center: [0, 2, 3, 4], rows: no(CMP.hd.map(function (x) { return [x].concat(f(CMP.t.h[x])); }).concat([['एकूण'].concat(f(CMP.tot))])) }, { name: 'फरक असलेले गुन्हे', title: 'B Part व MCR: फरक असलेले गुन्हे – ' + CMP.n, headers: ['अ.क्र.', 'गुन्हा', 'B Part दाखल', 'MCR दाखल', 'काय फरक', 'तपशील'], widths: [7, 18, 24, 14, 34, 60], center: [0, 1, 3], rows: no(rows) }], 'B Part MCR tapasani ' + CMP.f + '.xlsx'));
   });
-  return { read: read, attach: attach, view: view, text: text, stamp: stamp, any: any, status: status, others: others, get: get, dmy: dmy, RES: RES, LBL: LBL, CODES: CODES, dump: function () { return any() || hasX() || hasO() ? load() : null; }, merge: merge, state: state, det: det, errs: errs, headBad: headBad, pend: pend, fate: fate, below: below, pplT: pplT, subs: subs, chk: chk, goM: goM, cmpW: function (mk, y, ps) { MC.mo = mk ? 1 : 0; if (mk) MC.mk = mk; else MC.y = y; MC.ps = ps || ''; drawCmp(); return { t: CMP.t.t, h: CMP.t.h, w: CMP.t.w, tot: CMP.tot }; }, hasX: hasX, hasO: hasO, detK: detK, readOld: readOld, xat: xat, allMonths: allMonths };
+  return { read: read, attach: attach, view: view, text: text, stamp: stamp, any: any, status: status, others: others, get: get, dmy: dmy, RES: RES, LBL: LBL, CODES: CODES, dump: function () { return any() || hasX() || hasO() ? load() : null; }, merge: merge, put: function (o) { if (!o || !o.e || !o.m) return; db = o; try { lsSet(KEY, JSON.stringify(db)); } catch (e) {} if (S.records.length) attach(S.records, S.month); }, state: state, det: det, errs: errs, headBad: headBad, pend: pend, fate: fate, below: below, pplT: pplT, subs: subs, chk: chk, goM: goM, cmpW: function (mk, y, ps) { MC.mo = mk ? 1 : 0; if (mk) MC.mk = mk; else MC.y = y; MC.ps = ps || ''; drawCmp(); return { t: CMP.t.t, h: CMP.t.h, w: CMP.t.w, tot: CMP.tot }; }, hasX: hasX, hasO: hasO, detK: detK, readOld: readOld, xat: xat, allMonths: allMonths };
 })();
 function api_niptara(files) { return NIP.read(files); }
 function api_oldMcr(files) { return NIP.readOld(files); }
@@ -9543,12 +9541,13 @@ var HOME = (function () {
     var n = S.records.length, pend = +$('qN').textContent || 0, k = monthKey(S.month), PK = Object.keys(PSU), by = PK.map(function (q) { return S.records.filter(function (r) { return r.ps === q; }).length; }), nf = by.filter(Boolean).length, d = new Date();
     var nx = k || MP_DEFAULT || d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2), ttl = MONTHS_MR[+nx.slice(5) - 1] + ' ' + nx.slice(0, 4), pv = !n && MP_DEFAULT ? new Date(+MP_DEFAULT.slice(0, 4), +MP_DEFAULT.slice(5) - 2, 1) : null, sk = (S.skipped || []).length;
     var X = NIP.hasX(), hb = n && X ? S.records.filter(function (r) { return NIP.headBad(r); }).length : 0;
-    var st = [[n > 0, n ? nf + '/3 पो.स्टे. च्या फाईल आल्या' : 'B Part फाईल टाका', n ? PK.map(function (q, i) { return PSU[q] + ' ' + by[i]; }).join(', ') + (sk ? '. ' + sk + (sk === 1 ? ' ओळ वाचता आली नाही' : ' ओळी वाचता आल्या नाहीत') : '') : 'पो.स्टे. वाईज किंवा एकत्र Word फाईल', 'files', 'फाईल टाका'],
+    var st = [[n > 0, n ? PK.length === 1 ? 'B Part फाईल आली' : nf + '/3 पो.स्टे. च्या फाईल आल्या' : 'B Part फाईल टाका', n ? PK.map(function (q, i) { return PSU[q] + ' ' + by[i]; }).join(', ') + (sk ? '. ' + sk + (sk === 1 ? ' ओळ वाचता आली नाही' : ' ओळी वाचता आल्या नाहीत') : '') : PK.length === 1 ? 'पो.स्टे. ' + PSU[PK[0]] + ' ची Word फाईल' : 'पो.स्टे. वाईज किंवा एकत्र Word फाईल', 'files', 'फाईल टाका'],
       [n > 0 && !pend, n ? (pend ? pend + ' ठिकाणी चुका तपासा' : 'तपासणी पूर्ण') : 'तपासणी', n ? (pend ? 'एका वेळी एक, स्वाइप करत' : 'सर्व तपासले') : 'चुका आपोआप दिसतात', 'queue', 'तपासा'],
       [n > 0 && X && !hb, n && X ? (hb ? hb + ' हेड MCR पेक्षा वेगळे' : 'हेड MCR शी जुळले') : 'MCR शी तपासणी', X ? 'MCR ची माहिती ' + NIP.xat() : 'आधी MCR मधून माहिती आणा', hb ? 'mcrh' : 'mcr', 'पहा'],
       [n > 0 && !pend && !!S.gen, 'मासिक अहवाल', S.gen ? 'तयार आहे, डाउनलोड करा' : 'B Part, HBT, Women Cell व इतर', 'reports', 'काढा']];
-    var act = !st[0][0] ? 0 : !st[1][0] ? 1 : hb ? 2 : !st[3][0] ? 3 : -1;
-    return '<div class="card"><div class="zch"><h2>' + ttl + ' चे काम</h2><span class="ztag">' + st.filter(function (x) { return x[0]; }).length + ' / 4</span></div>' + st.map(function (x, i) { return '<button class="zst' + (x[0] ? ' ok' : '') + '" data-go="' + x[3] + '"><i>' + (x[0] ? '✓' : i + 1) + '</i><span class="x"><b>' + x[1] + '</b><small>' + x[2] + '</small></span>' + (i === act ? '<span class="btn pri">' + x[4] + '</span>' : NX) + '</button>'; }).join('') + (pv ? '<button class="btn" style="margin-top:8px" data-mopen="' + pv.getFullYear() + '-' + ('0' + (pv.getMonth() + 1)).slice(-2) + '">मागील महिना उघडा: ' + MONTHS_MR[pv.getMonth()] + '</button>' : '') + '</div>';
+    if (PK.length === 1) st.length = 2;
+    var act = !st[0][0] ? 0 : !st[1][0] ? 1 : PK.length === 1 ? -1 : hb ? 2 : !st[3][0] ? 3 : -1;
+    return '<div class="card"><div class="zch"><h2>' + ttl + ' चे काम</h2><span class="ztag">' + st.filter(function (x) { return x[0]; }).length + ' / ' + st.length + '</span></div>' + st.map(function (x, i) { return '<button class="zst' + (x[0] ? ' ok' : '') + '" data-go="' + x[3] + '"><i>' + (x[0] ? '✓' : i + 1) + '</i><span class="x"><b>' + x[1] + '</b><small>' + x[2] + '</small></span>' + (i === act ? '<span class="btn pri">' + x[4] + '</span>' : NX) + '</button>'; }).join('') + (pv ? '<button class="btn" style="margin-top:8px" data-mopen="' + pv.getFullYear() + '-' + ('0' + (pv.getMonth() + 1)).slice(-2) + '">मागील महिना उघडा: ' + MONTHS_MR[pv.getMonth()] + '</button>' : '') + '</div>';
   }
   function pane(p, peek) {
     var T = HOME.t, Z = T ? T.q[p] : null, f = function (n) { return Z ? n.toLocaleString('en-IN') : '…'; }; Z = Z || zero(); var hs = Object.keys(Z.h).sort(function (a, b) { return Z.h[b] - Z.h[a]; }), mk = T ? Object.keys(T.mo).sort().pop() : '', mn = mk ? MONTHS_MR[+mk.slice(5) - 1] : '', mm = MONTHS_MR.map(function (m, i) { var o = T && T.mo[T.y + '-' + ('0' + (i + 1)).slice(-2)]; return o ? o.q[p].a : null; }), mx = Math.max.apply(null, mm.concat([1])), L = mk ? T.mo[mk].q[p] : zero(), hm = hs.length ? Z.h[hs[0]] : 1;
@@ -9562,29 +9561,24 @@ var HOME = (function () {
       '<div class="zg4">' + g('b', 'yearly', 'book', 'गुन्हे', Z.a, Z.d, Z.am ? Z.am + ' ची माहिती कमी' : '') + g('v', 'atro', 'scale', 'ॲट्रॉसिटी', Z.at, Z.atd, Z.atm ? Z.atm + ' त SC / ST नाही' : '') + g('r', 'marg', 'marg', 'मर्ग', Z.g, Z.gd, Z.gm ? Z.gm + ' ची ADSI माहिती कमी' : '') + g('o', 'acci', 'car', 'अपघात', Z.x, Z.xdn, Z.xm ? Z.xm + ' ची माहिती कमी' : '') + '</div>' +
       (Z.a ? '<div class="card"><div class="zch"><h2>महिन्यानुसार गुन्हे ' + T.y + '</h2><button class="btn" data-go="cmp">तुलना पाहा</button></div><div class="zmc">' + mm.map(function (n, i) { return '<div' + (mk && i === +mk.slice(5) - 1 ? ' class="now"' : '') + ' data-tip="' + esc(MONTHS_MR[i] + ' ' + T.y + ': ' + (n === null ? 'जमा नाही' : n + ' गुन्हे')) + '">' + (n === null ? '' : n) + '<u style="height:' + Math.round((n || 0) * 134 / mx) + 'px"></u></div>'; }).join('') + '</div><div class="zml">' + MONTHS_MR.map(function (m, i) { return '<span>' + (window.innerWidth < 1024 ? i + 1 : m.replace(/^(जाने|फेब्रु|एप्रि|ऑग|सप्टें|ऑक्टो|नोव्हें|डिसें).*$/, '$1')) + '</span>'; }).join('') + '</div></div>' : '');
   }
-  function paint() { var e = $('hmP'); if (!e) return; e.innerHTML = pane(PSW.ps()); joinNote(HOME.t); SHEET.note(); if (HOME.t) { badNote(); safeNote(HOME.t); } PSW.mark(); skyFit(); }
+  function paint() { var e = $('hmP'); if (!e) return; e.innerHTML = pane(PSW.ps()); SHEET.note(); if (HOME.t) { badNote(); safeNote(HOME.t); } PSW.mark(); skyFit(); }
   function badNote() {
     var k = Object.keys(ARC.bad).sort(), o = $('hmBad'); if (o) o.remove(); if (!k.length) return;
     var w = SHEET.cfg() && !k.some(function (q) { return ARC.bad[q] === 2; });
     $('hmR').insertAdjacentHTML('beforebegin', '<div class="card" id="hmBad" style="border-color:var(--bad)"><b>माहे ' + k.map(keyLabel).join(', ') + ' ची या संगणकावरील प्रत उघडत नाही.</b><br><span class="small">' + (w ? 'Google Sheet मध्ये त्याची प्रत आहे. इंटरनेट चालू असताना ती आपोआप परत येईल.' : 'बाकी महिने सुरक्षित आहेत. त्या महिन्याची ॲप फाईल किंवा B Part पुन्हा टाका.') + '</span></div>');
   }
-  // रिकामे ॲप आणि Sheet जोडलेली नाही: दुसरीकडचे काम इथे कसे आणायचे ते सांगणे
-  function joinNote(T) {
-    var o = $('hmJoin'); if (o) o.remove(); if ((T && T.n) || SHEET.cfg() || !$('hmR')) return;
-    $('hmR').insertAdjacentHTML('beforebegin', '<div class="card" id="hmJoin"><div class="safe"><div><b>दुसऱ्या फोन / संगणकावरचे काम इथे हवे आहे?</b><div class="small muted">इथे Google Sheet जोडलेली नाही, म्हणून ते दिसत नाही. ज्यावर काम आहे त्या ॲपच्या सेटिंगमधून "जोडणी कोड कॉपी करा" आणि तो इथे टाका.</div></div><button class="btn pri" data-safe="sheet">Google Sheet जोडा</button></div></div>');
-  }
   // माहिती फक्त या फोनमध्ये असेल किंवा Sheet मध्ये जात नसेल तर सांगणे
   function safeNote(T) {
     var o = $('hmSafe'); if (o) o.remove(); if (!T || !T.n) return; var q = SHEET.info(), bk = lsGet('bps_lastarc'), d = bk ? Math.floor((Date.now() - new Date(bk).getTime()) / 864e5) : -1, h = '';
-    if (!q.on && (d < 0 || d >= 7)) h = '<div><b>सर्व माहिती फक्त या फोन / संगणकात आहे</b><div class="small muted">' + (d < 0 ? 'अजून एकही प्रत घेतलेली नाही.' : 'शेवटची प्रत ' + d + ' दिवसांपूर्वी घेतली.') + ' फोन बदलला किंवा browser ची माहिती पुसली तर महिने परत येणार नाहीत.</div></div><button class="btn pri" data-safe="sheet">Google Sheet जोडा</button><button class="btn" id="hmCopy">प्रत घ्या</button>';
-    else if (q.on && q.n && (q.last ? Date.now() - q.last > 2 * 864e5 : q.err)) h = '<div><b>' + q.n + ' बदल Google Sheet मध्ये गेलेले नाहीत</b><div class="small muted">' + esc(q.err || 'इंटरनेट चालू आहे का ते पाहा.') + '</div></div><button class="btn pri" data-safe="sheet">जोडणी पाहा</button>';
+    if (!q.on && (d < 0 || d >= 7)) h = '<div><b>सर्व माहिती फक्त या फोन / संगणकात आहे</b><div class="small muted">' + (d < 0 ? 'अजून एकही प्रत घेतलेली नाही.' : 'शेवटची प्रत ' + d + ' दिवसांपूर्वी घेतली.') + ' फोन बदलला किंवा browser ची माहिती पुसली तर महिने परत येणार नाहीत.</div></div><button class="btn pri" id="hmCopy">प्रत घ्या</button>';
+    else if (q.on && q.n && (q.last ? Date.now() - q.last > 2 * 864e5 : q.err)) h = '<div><b>' + q.n + ' बदल डेटाशीटमध्ये गेलेले नाहीत</b><div class="small muted">' + esc(q.err || 'इंटरनेट चालू आहे का ते पाहा.') + '</div></div><button class="btn pri" data-safe="sheet">जोडणी पाहा</button>';
     if (!h) return; $('hmR').insertAdjacentHTML('beforebegin', '<div class="card" id="hmSafe" style="border-color:var(--warn)"><div class="safe">' + h + '</div><div class="dl-res" id="hmCopyRes"></div></div>'); if ($('hmCopy')) $('hmCopy').addEventListener('click', exportArchive);
   }
   document.addEventListener('click', function (e) { if (e.target.closest('[data-safe]')) { show('rules'); $('shCard').scrollIntoView({ block: 'start' }); } });
   var first = true;
   function render() {
     var e = $('hmP'); if (first) { e.classList.add('zin'); first = false; setTimeout(function () { e.classList.remove('zin'); }, 1200); } var h0 = pane(PSW.ps()); paint();
-    count().then(function (T) { if (!T || S.cur !== 'home') return; var go = function () { if (PSW.busy()) return setTimeout(go, 200); if (pane(PSW.ps()) !== h0) paint(); else { joinNote(T); SHEET.note(); badNote(); safeNote(T); } }; go(); });
+    count().then(function (T) { if (!T || S.cur !== 'home') return; var go = function () { if (PSW.busy()) return setTimeout(go, 200); if (pane(PSW.ps()) !== h0) paint(); else { SHEET.note(); badNote(); safeNote(T); } }; go(); });
   }
   return { render: render, count: count, pane: pane, paint: paint, one: one };
 })();
@@ -9768,209 +9762,279 @@ var WCELL = (function () {
   return { render: render, calc: calc, model: model, list: list, make: make };
 })();
 
+/* ===================== मुख्य डेटाशीट आणि लॉगिन =====================
+   सर्व माहिती एका Google Sheet मध्ये; हे उपकरण फक्त जवळची प्रत ठेवते (इंटरनेट नसतानाही काम चालावे म्हणून).
+   एक भाग = एक महिना + एक पो.स्टे. ("2026-12|bela"). दोन ठिकाणी एकाच वेळी काम झाले तर गुन्ह्यानुसार एकत्र होते;
+   एकाच गुन्ह्यात दोन्हीकडे वेगळा बदल असेल तरच विचारते.
+   s.rev = Sheet मधील आवृत्ती, s.lh = त्या वेळची इथली खूण, s.bh = तेव्हाचा प्रत्येक गुन्हा (कुठे बदल झाला ते कळण्यासाठी) */
 var SHEET = (function () {
-  var CF = 'bps_sheet', ST = 'bps_sheet_st', KY = 'bps_sheet_key', busyP = null, tm = null, raw = { put: ARC.put, del: ARC.del }, quiet = false;
-  function cfg() { var c = lsJSON(CF, null); return c && c.url && c.key ? c : null; }
-  function st() { var s = lsJSON(ST, {}); ['sent', 'dirty', 'del', 'conf', 'at'].forEach(function (k) { s[k] = s[k] || {}; }); return s; }
+  var ST = 'bps_db_st', BH = 'bps_db_b', raw = { put: ARC.put, del: ARC.del }, chain = Promise.resolve(), tm = null, lt = null, lastP = 0, running = null, quiet = 0, PO = { bela: 1, bori: 2, midc: 3 };
+  function cfg() { return ME.key ? { url: SRV, key: ME.key } : null; }
+  function boss() { return ME.user === 'sdpo'; }
+  function st() { var s = lsJSON(ST, {}); ['rev', 'lh', 'th', 'dirty', 'del', 'conf', 'at', 'by'].forEach(function (k) { s[k] = s[k] || {}; }); return s; }
   function upd(f) { var s = st(); f(s); lsSet(ST, JSON.stringify(s)); }
-  function key() { var k = lsGet(KY); if (!k) { var a = new Uint8Array(18); crypto.getRandomValues(a); k = Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); lsSet(KY, k); } return k; }
+  function bh(k, v) { var b = lsJSON(BH, {}); if (v === undefined) return b[k] || null; if (v) b[k] = v; else delete b[k]; lsSet(BH, JSON.stringify(b)); }
   function hash(s) { var a = 0xdeadbeef, b = 0x41c6ce57; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (b >>> 0).toString(16) + (a >>> 0).toString(16) + s.length.toString(16); }
-  function api(action, x, c) { c = c || cfg(); if (!c) return Promise.reject(new Error('Google Sheet जोडलेली नाही')); return DRV.call(action, x, c); }
-  function parts(s) { var o = [], i = 0; while (i < s.length) { var e = Math.min(i + 45000, s.length), c = s.charCodeAt(e - 1); if (e < s.length && c >= 0xD800 && c < 0xDC00) e--; o.push(s.slice(i, e)); i = e; } return o; }
+  function post(body) {
+    return fetch(SRV, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' }).then(function (r) { return r.text(); }).then(function (t) {
+      var j; try { j = JSON.parse(t); } catch (e) { throw new Error('डेटाशीटकडून उत्तर समजले नाही. थोड्या वेळाने पुन्हा करा.'); }
+      if (j.login && body.key && body.key === ME.key) { LOGIN.out(true); } if (j.err) throw new Error(j.err); return j;
+    });
+  }
+  function api(action, x) { if (!cfg()) return Promise.reject(new Error('आधी लॉगिन करा')); return post(Object.assign({ key: ME.key, action: action }, x || {})); }
+  function cut(s) { var o = [], i = 0; while (i < s.length) { var e = Math.min(i + 45000, s.length), c = s.charCodeAt(e - 1); if (e < s.length && c >= 0xD800 && c < 0xDC00) e--; o.push(s.slice(i, e)); i = e; } return o; }
+  function split(k) { var p = k.split('|'); return p[1] ? { mk: p[0], ps: p[1] } : null; }
 
   /* --- वाचता येणारे तक्ते --- */
-  var H1 = ['महिना', 'अ.क्र.', 'पो.स्टे.', 'प्रकार', 'क्रमांक', 'head', 'अप.क्र. व कलम', 'घटनास्थळ', 'घटना ता. वेळ', 'दाखल ता. वेळ', 'फिर्यादी व आरोपी', 'अटक व प्रतिबंधक', 'चोरीस गेलेला माल', 'वसूल माल', 'तपास अधिकारी', 'हकिकत', 'मृतक', 'मरणाचे कारण', 'निपटारा', 'निपटारा क्र.', 'निपटारा दिनांक', 'ॲट्रॉसिटी', 'NCRB माहिती', 'NCRB साठी कमी', 'कोर्ट', 'कोर्ट केस क्र.', 'कोर्ट निकाल', 'शिक्षा', 'निकाल तारीख', 'शेरा'];
-  var H2 = ['महिना', 'अ.क्र.', 'SC / ST', 'पो.स्टे.', 'क्रमांक', 'मुख्य head', 'अप.क्र. व कलम', 'घटनास्थळ', 'घटना ता. वेळ', 'दाखल ता. वेळ', 'फिर्यादी व आरोपी', 'अटक व प्रतिबंधक', 'तपास अधिकारी', 'हकिकत', 'दोषारोप क्र.', 'दोषारोप तारीख', 'निपटारा', 'सी.सी. / फायनल क्र.', 'सी.सी. / फायनल तारीख', 'कोर्ट', 'कोर्ट केस क्र.', 'निकाल', 'निकाल तारीख', 'शेरा'];
-  var H3 = ['महिना', 'अ.क्र.', 'पो.स्टे.', 'मर्ग क्र.', 'मर्ग क्र. व कलम', 'घटनास्थळ', 'घटना ता. वेळ', 'दाखल ता. वेळ', 'फिर्यादी / खबर देणार', 'मृतक', 'वय', 'लिंग', 'प्रकार', 'ADSI कारण', 'मरणाचे कारण', 'तपास अधिकारी', 'आत्महत्येचे कारण', 'इतर माहिती', 'कमी माहिती', 'शेरा'];
+  var H1 = ['महिना', 'अ.क्र.', 'पो.स्टे.', 'गुन्हा क्र.', 'हेड', 'अप.क्र. व कलम', 'घटनास्थळ', 'घटना ता. वेळ', 'दाखल ता. वेळ', 'फिर्यादी व आरोपी', 'अटक व प्रतिबंधक', 'चोरीस गेलेला माल', 'वसूल माल', 'तपास अधिकारी', 'हकिकत', 'उघड / अउघड', 'निपटारा', 'निपटारा क्र.', 'निपटारा दिनांक', 'ॲट्रॉसिटी', 'NCRB माहिती', 'NCRB साठी कमी', 'कोर्ट', 'कोर्ट केस क्र.', 'कोर्ट निकाल', 'शिक्षा', 'निकाल तारीख', 'शेरा'];
+  var H2 = ['महिना', 'अ.क्र.', 'SC / ST', 'पो.स्टे.', 'गुन्हा क्र.', 'हेड', 'अप.क्र. व कलम', 'घटनास्थळ', 'घटना ता. वेळ', 'दाखल ता. वेळ', 'फिर्यादी व आरोपी', 'अटक व प्रतिबंधक', 'तपास अधिकारी', 'हकिकत', 'दोषारोप क्र.', 'दोषारोप तारीख', 'निपटारा', 'सी.सी. / फायनल क्र.', 'सी.सी. / फायनल तारीख', 'कोर्ट', 'कोर्ट केस क्र.', 'निकाल', 'निकाल तारीख', 'शेरा'];
+  var H3 = ['महिना', 'अ.क्र.', 'पो.स्टे.', 'मर्ग क्र.', 'मर्ग क्र. व कलम', 'घटनास्थळ', 'घटना ता. वेळ', 'दाखल ता. वेळ', 'फिर्यादी / खबर देणार', 'मृतक', 'वय', 'लिंग', 'प्रकार', 'ADSI कारण', 'मरणाचे कारण', 'तपास अधिकारी', 'आत्महत्येचे कारण', 'निपटारा', 'निपटारा क्र.', 'निपटारा दिनांक', 'इतर माहिती', 'कमी माहिती', 'शेरा'];
   var H4 = ['महिना', 'अ.क्र.', 'पो.स्टे.', 'गुन्हा क्र.', 'अप.क्र. व कलम', 'घटना ता. वेळ', 'घटनास्थळ', 'रस्त्याचा प्रकार', 'ठिकाणाचा प्रकार', 'अपघाताचे कारण', 'वाहन', 'मृत', 'जखमी पुरुष', 'जखमी स्त्री', 'जखमी तृतीयपंथी', 'फिर्यादी व आरोपी', 'तपास अधिकारी', 'हकिकत', 'कमी माहिती'];
-  function tabs(m) {
-    var y = m.key.slice(0, 4), po = { bela: 1, bori: 2, midc: 3 }, a = [], b = [], g = [], ac = [];
-    var rs = NIP.attach(ensureU(JSON.parse(JSON.stringify(m.records)), m.month), m.month) || [];
-    rs.sort(function (p, q) { return (p.table === 'M') - (q.table === 'M') || (po[p.ps] || 9) - (po[q.ps] || 9) || p.no - q.no; });
+  function tabs(mk, month, recs) {
+    var y = mk.slice(0, 4), a = [], b = [], g = [], ac = [], m = { key: mk, month: month }, rs = NIP.attach(ensureU(JSON.parse(JSON.stringify(recs)), month), month) || []; m.records = rs;
+    rs.sort(function (p, q) { return p.no - q.no; });
     rs.forEach(function (r) {
-      var u = r.u || {}, M = r.table === 'M', v = NIP.view(r) || {}, n = NCRB.info(r), V = function (k) { return n.by[k] ? n.by[k].v : ''; }, at = ATR.is(r), no = (r.no || '?') + '/' + y;
-      a.push([m.key, '', PSU[r.ps] || '', M ? 'मर्ग' : 'गुन्हा', no, r.head || UNC, u.crime, u.place, u.occ, u.filed, u.party, u.arrest, u.stolen, u.recovered, u.invest, u.details, u.deceased, u.cause, v.t, v.n, v.d, at ? V('atc') || 'SC / ST?' : '',
-        n.f.filter(function (f) { return f.v; }).map(function (f) { return f.l + ': ' + f.v; }).join('; '), NCRB.miss(n).map(function (f) { return f.l; }).join('; '), V('ctn'), V('ctc'), V('crt'), V('pun'), V('crd'), [V('atn'), (r.nc || {}).psn].filter(Boolean).join('; ')]);
-      if (M) g.push([m.key, '', PSU[r.ps] || '', no, u.crime, u.place, u.occ, u.filed, u.party, u.deceased, n.vic.map(function (p) { return p.age.v; }).join(', '), n.vic.map(function (p) { return p.sex.v; }).join(', '), V('adt'), V('adc'), u.cause, u.invest, V('srs'), n.f.filter(function (f) { return f.v && !/^(vn|v\d.*|adt|adc|srs|atn)$/.test(f.k); }).map(function (f) { return f.l + ': ' + f.v; }).join('; '), NCRB.miss(n).map(function (f) { return f.l; }).join('; '), V('atn')]);
-      if (ACCI.is(r)) { var ax = { r: r, m: m, i: n }; ac.push([m.key, '', PSU[r.ps] || '', no, u.crime, u.occ, u.place, V('rxr'), V('rxp'), V('rxc'), V('rxv'), ACCI.deadN(ax), V('rxm'), V('rxf'), V('rxt'), u.party, u.invest, u.details, ACCI.miss(ax).map(function (f) { return f.l; }).join('; ')]); }
-      if (at) b.push([m.key, '', V('atc'), PSU[r.ps] || '', no, r.head || UNC, u.crime, u.place, u.occ, u.filed, u.party, u.arrest, u.invest, u.details, V('dpn'), V('dpd'), v.t || (V('dpn') || V('csn') ? 'दोषारोप' : ''), V('csn'), V('csd'), V('ctn'), V('ctc'), [V('crt'), V('pun')].filter(Boolean).join(', '), V('crd'), V('atn')]);
+      var u = r.u || {}, v = NIP.view(r) || {}, n = NCRB.info(r), V = function (k) { return n.by[k] ? n.by[k].v : ''; }, at = ATR.is(r), no = (r.no || '?') + '/' + y, ps = PSALL[r.ps], more = function (re) { return n.f.filter(function (f) { return f.v && !(re && re.test(f.k)); }).map(function (f) { return f.l + ': ' + f.v; }).join('; '); }, miss = NCRB.miss(n).map(function (f) { return f.l; }).join('; ');
+      if (r.table === 'M') { g.push([mk, '', ps, no, u.crime, u.place, u.occ, u.filed, u.party, u.deceased, n.vic.map(function (p) { return p.age.v; }).join(', '), n.vic.map(function (p) { return p.sex.v; }).join(', '), V('adt'), V('adc'), u.cause, u.invest, V('srs'), v.t, v.n, v.d, more(/^(vn|v\d.*|adt|adc|srs|atn)$/), miss, V('atn')]); return; }
+      a.push([mk, '', ps, no, r.head || UNC, u.crime, u.place, u.occ, u.filed, u.party, u.arrest, u.stolen, u.recovered, u.invest, u.details, NIP.det(r) ? 'उघड' : 'अउघड', v.t, v.n, v.d, at ? V('atc') || 'SC / ST?' : '', more(), miss, V('ctn'), V('ctc'), V('crt'), V('pun'), V('crd'), [V('atn'), (r.nc || {}).psn].filter(Boolean).join('; ')]);
+      if (ACCI.is(r)) { var ax = { r: r, m: m, i: n }; ac.push([mk, '', ps, no, u.crime, u.occ, u.place, V('rxr'), V('rxp'), V('rxc'), V('rxv'), ACCI.deadN(ax), V('rxm'), V('rxf'), V('rxt'), u.party, u.invest, u.details, ACCI.miss(ax).map(function (f) { return f.l; }).join('; ')]); }
+      if (at) b.push([mk, '', V('atc'), ps, no, r.head || UNC, u.crime, u.place, u.occ, u.filed, u.party, u.arrest, u.invest, u.details, V('dpn'), V('dpd'), v.t || (V('dpn') || V('csn') ? 'दोषारोप' : ''), V('csn'), V('csd'), V('ctn'), V('ctc'), [V('crt'), V('pun')].filter(Boolean).join(', '), V('crd'), V('atn')]);
     });
     var S1 = function (rows) { return rows.map(function (r) { return r.map(function (c) { return c == null ? '' : String(c); }); }); };
     return [{ name: 'अपघात ' + y, headers: H4, rows: S1(ac) }, { name: 'मर्ग ' + y, headers: H3, rows: S1(g) }, { name: 'ॲट्रॉसिटी ' + y, headers: H2, rows: S1(b) }, { name: 'गुन्हे ' + y, headers: H1, rows: S1(a) }];
   }
+
   /* --- शिकवलेले नियम, head क्रम, शब्द दुरुस्त्या, शिकलेले शब्द, PS नंबर --- */
   function setDump() {
-    var n = {}; Object.keys(PSU).forEach(function (k) { var v = lsGet('psnum_' + k); if (v) n[k] = v; });
+    var n = {}; Object.keys(PSALL).forEach(function (k) { var v = lsGet('psnum_' + k); if (v) n[k] = v; });
     return { v: 1, rules: getRules_(), heads: getHeads_(), fixes: getFixes_(), learn: lsJSON('bps_edlearn', {}), psnum: n };
   }
   function setTake(r, base) {
     if (!r || !r.rules) return; var l = setDump(), m = SETS.merge(base, l, r, ENG.HEADS); if (JSON.stringify(m) === JSON.stringify(l)) return;
-    setBig_('rules', m.rules); setBig_('heads', m.heads); setBig_('fixes', m.fixes); lsSet('bps_edlearn', JSON.stringify(m.learn)); Object.keys(PSU).forEach(function (k) { if (m.psnum[k]) lsSet('psnum_' + k, m.psnum[k]); else lsDel('psnum_' + k); });
+    setBig_('rules', m.rules); setBig_('heads', m.heads); setBig_('fixes', m.fixes); lsSet('bps_edlearn', JSON.stringify(m.learn)); Object.keys(PSALL).forEach(function (k) { if (m.psnum[k]) lsSet('psnum_' + k, m.psnum[k]); else lsDel('psnum_' + k); });
     S.rules = getRules_(); S.heads = getHeads_(); S.fixes = getFixes_(); S.pvDone = false; if (S.cur === 'rules') renderRules();
   }
-  function setGot(g) { var r = JSON.parse(g.data), b = st().setBase; setTake(r, b); upd(function (q) { q.setBase = r; q.sent.SET = g.hash; delete q.dirty.SET; }); setChk(); }
-  // बदल झाला असेल तरच पाठवायची खूण
+  // बदल झाला असेल तरच पाठवायची खूण. नियम फक्त SDPO ठेवतात, पो.स्टे. ते फक्त वापरतात
   function setChk() {
-    if (!cfg() || quiet) return; var d = setDump(), s = st(); if (hash(JSON.stringify(d)) === s.sent.SET || (!s.setBase && SETS.empty(d, ENG.HEADS))) return;
+    if (!cfg() || !boss()) return; var d = setDump(), s = st(); if (hash(JSON.stringify(d)) === s.lh.SET || (!s.setBase && SETS.empty(d, ENG.HEADS))) return;
     if (!s.dirty.SET) upd(function (q) { q.dirty.SET = 1; }); soon();
   }
-  function pack(k) {
-    if (k === 'SET') { var sd = JSON.stringify(setDump()); return Promise.resolve({ k: k, hash: hash(sd), n: 0, savedAt: Date.now(), parts: parts(sd), tabs: [] }); }
-    if (k === 'NIP') { var d = JSON.stringify(NIP.dump()); return Promise.resolve({ k: k, hash: hash(d), n: 0, savedAt: Date.now(), parts: parts(d), tabs: [] }); }
-    if (ARC.bad[k] === 2) return Promise.resolve(null);
-    return ARC.get(k).then(function (m) {
-      if (!m || !m.records) return null;
-      var t = tabs(m), core = {}; for (var x in m) if (x !== 'log' && x !== 'savedAt') core[x] = m[x];
-      var h = hash(JSON.stringify(m.skipped && m.skipped.length ? [m.records, t, m.skipped] : [m.records, t])); core.savedAt = m.savedAt; core.log = m.log; var d = JSON.stringify(core);
-      return { k: k, hash: h, n: m.records.length, savedAt: Date.now(), parts: parts(d), tabs: t };
-    });
-  }
 
-  /* --- पाठवणे --- */
-  function soon(ms) { if (!cfg()) return; clearTimeout(tm); tm = setTimeout(flush, ms == null ? 6000 : ms); }
-  function touch(k, ms) { if (!cfg() || quiet) return; upd(function (s) { if (!s.conf[k]) s.dirty[k] = 1; delete s.del[k]; }); soon(ms); }
-  function drop(k) { if (!cfg()) return; upd(function (s) { delete s.dirty[k]; delete s.conf[k]; delete s.sent[k]; s.del[k] = 1; }); soon(500); }
-  function send(k, force) {
-    var t0 = Date.now();
-    return pack(k).then(function (p) {
-      if (!p) return; var s = st(); if (!force && s.sent[k] === p.hash) return; /* फक्त उघडून पाहिले, बदल नाही */
-      p.base = s.sent[k] || ''; if (force) p.force = 1;
-      return api('put', p).then(function (j) {
-        if (!j.conflict) { upd(function (q) { q.sent[k] = p.hash; q.at[k] = t0; delete q.conf[k]; if (k === 'SET') q.setBase = JSON.parse(p.parts.join('')); }); return; }
-        if (k === 'SET') return api('get', { k: k }).then(setGot);
-        if (k === 'NIP') return api('get', { k: k }).then(function (g) { NIP.merge(JSON.parse(g.data)); upd(function (q) { q.sent[k] = g.hash; q.dirty[k] = 1; }); });
-        return edited(k).then(function (ed) { if (ed) { upd(function (q) { q.conf[k] = { at: j.savedAt, n: j.n }; }); note(); } else later(500); });
-      });
-    });
-  }
-  function flush() {
-    clearTimeout(tm); if (!cfg()) return Promise.resolve(); if (busyP) { soon(3000); return busyP; }
-    var s = st(), jobs = Object.keys(s.del).map(function (k) { return ['del', k]; }).concat(Object.keys(s.dirty).sort().map(function (k) { return ['put', k]; })); if (!jobs.length) return Promise.resolve();
-    paint(true);
-    busyP = jobs.reduce(function (p, j) {
-      return p.then(function () {
-        if (j[0] === 'del') return api('del', { k: j[1] }).then(function () { upd(function (q) { delete q.del[j[1]]; }); });
-        upd(function (q) { delete q.dirty[j[1]]; });                                     // पाठवताना पुन्हा बदल झाला तर नव्याने खूण लागते
-        return send(j[1]).catch(function (e) { upd(function (q) { q.dirty[j[1]] = 1; }); throw e; });
-      }).then(function () { paint(true); });
-    }, Promise.resolve()).then(function () { upd(function (q) { q.last = Date.now(); q.err = ''; }); }, function (e) {
-      upd(function (q) { q.err = navigator.onLine === false || /fetch|load failed|network/i.test(e && e.message || '') ? 'इंटरनेट नाही किंवा Sheet पर्यंत पोहोचता आले नाही. पुन्हा आपोआप प्रयत्न होईल.' : String(e && e.message || e); }); soon(60000);
-    }).then(function () { busyP = null; paint(); var q = st(); if (!q.err && Object.keys(q.dirty).length) soon(3000); });
-    return busyP;
-  }
-
-  /* --- Sheet मधून आणणे: या फोनवर नसलेले महिने, किंवा इथे न बदललेले पण दुसरीकडे बदललेले --- */
-  /* v02-01: इथे न पाठवलेला खरा बदल आहे का? मजकूर Sheet सारखाच असेल तर नाही; नसेल तर बदलांच्या नोंदीत (CLOG) शेवटच्या देवाणघेवाणीनंतरचा बदल शोधतो.
-     नुसते उघडणे / दाबणे म्हणजे बदल नाही. नक्की कळले नाही तर "बदल आहे" धरतो, म्हणजे काहीही न विचारता पुसले जात नाही. */
-  function edited(k) {
-    var s = st(); if (!s.sent[k]) return Promise.resolve(true);
-    return pack(k).then(function (p) {
-      if (!p || p.hash === s.sent[k]) return false; var t0 = s.at[k] || (s.conf[k] || !s.last ? 0 : s.last - 120000);
-      return CLOG.idle().then(CLOG.all).then(function (l) { return l.some(function (x) { return x.mk === k && x.t > t0; }); });
-    }).catch(function () { return true; });
-  }
-  function isLive(k) { return !!S.records.length && monthKey(S.month) === k; }
+  /* --- एक भाग --- */
+  function ids(recs) { var c = {}, o = {}; recs.forEach(function (r) { var k = recKey(r); c[k] = (c[k] || 0) + 1; o[k + (c[k] > 1 ? '#' + c[k] : '')] = r; }); return o; }
+  function marks(recs) { var o = ids(recs); Object.keys(o).forEach(function (k) { o[k] = hash(JSON.stringify(o[k])); }); return o; }
+  function core(p) { return hash(JSON.stringify([p.recs, p.sk])); }
+  function pick(m, ps) { return { recs: ((m && m.records) || []).filter(function (r) { return r.ps === ps; }), sk: ((m && m.skipped) || []).filter(function (x) { return x.ps === ps; }) }; }
+  function month(mk) { return ARC.bad[mk] ? Promise.resolve(null) : ARC.get(mk).catch(function () { return null; }); }
+  function isLive(mk) { return !!S.records.length && monthKey(S.month) === mk; }
   // लिहिणे, उघडी पाटी किंवा चालू काम असताना उघडा महिना बदलायचा नाही
   function hold() {
     var a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'file' && a.type !== 'checkbox') return true;
     return $('ov').style.display === 'grid' || document.body.classList.contains('rso') || ['kpal', 'pre', 'edp', 'bsheet'].some(function (i) { return $(i) && $(i).classList.contains('on'); }) || !!FRESH.on();
   }
-  function load(o) {
-    clearTimeout(_as); S.records = ensureU(o.records, o.month); S.month = o.month; S.gen = !!o.gen; S.log = o.log || []; S.skipped = o.skipped || []; if (!S.gen) fix285(S.records); S.batch = CHECKS.batch(S.records); S.batchOk = true; S.pvDone = false; S.arcDirty = false;
-    clearTimeout(_dt); $('monthIn').value = S.month; $('monthTag').textContent = 'माहे ' + S.month;
-  }
-  function take(k, auto) {
-    return api('get', { k: k }).then(function (g) {
-      if (k === 'SET') { setGot(g); return; } var o = JSON.parse(g.data), put = function () { return raw.put(o, true).then(function () { done(); if (auto && isLive(k)) load(o); }); }, done = function () { upd(function (s) { s.sent[k] = g.hash; s.at[k] = Date.now(); delete s.dirty[k]; delete s.conf[k]; }); };
-      if (k === 'NIP') { NIP.merge(o); done(); return; }
-      if (!o.records || o.key !== k) throw new Error('Sheet मधील ' + k + ' ची माहिती अपूर्ण आहे');
-      if (!auto || !st().sent[k]) return put();
-      // आणेपर्यंत इथे बदल झाला असेल तर थांबणे
-      return (isLive(k) ? autoSaveNow() : Promise.resolve()).then(function () { return edited(k); }).then(function (ed) { if (ed || (isLive(k) && hold())) { later(15000); return 0; } return put(); });
-    });
-  }
-  var back = [];                                                                         // या संगणकावर खराब झालेले, Sheet मधून परत आणलेले महिने
-  function pull(list) {
-    back = [];
-    return Promise.all([ARC.all(), list ? Promise.resolve(list) : api('list')]).then(function (a) {
-      var have = {}, s = st(); a[0].forEach(function (m) { if (m.records) have[m.key] = 1; });
-      upd(function (q) { q.url = a[1].url; q.name = a[1].name; });
-      Object.keys(ARC.bad).forEach(function (k) { ARC.bad[k] = (a[1].items || []).some(function (x) { return x.key === k; }) ? 1 : 2; if (ARC.bad[k] === 1) back.push(k); });
-      var got = [];
-      return (a[1].items || []).reduce(function (p, x) { return p.then(function () { return one(x); }); }, Promise.resolve()).then(function () { setChk(); note(); return got; });
-      function one(x) {
-        var k = x.key, go = function (auto) { return take(k, auto).then(function (r) { if (r !== 0 && k !== 'NIP' && k !== 'SET') got.push(k); }); };
-        if (back.indexOf(k) >= 0) return go(); if (s.del[k]) return; if (k === 'NIP' || k === 'SET') return s.sent[k] !== x.hash ? go() : 0; if (!have[k]) return go();
-        if (!s.sent[k] || s.sent[k] === x.hash) return;
-        return edited(k).then(function (ed) {
-          if (ed) { upd(function (q) { q.conf[k] = { at: x.savedAt, n: x.n }; delete q.dirty[k]; }); return; }
-          if (isLive(k) && hold()) { later(15000); return; } return go(true);
-        });
+  // इथल्या महिन्यात त्या पो.स्टे. चा भाग बदलणे. was = आधी वाचलेली खूण; तोपर्यंत इथे बदल झाला तर थांबते
+  function place(P, p, o, was, force) {
+    return (isLive(P.mk) ? autoSaveNow() : Promise.resolve()).then(function () { return month(P.mk); }).then(function (m) {
+      var cur = pick(m, P.ps), lv = isLive(P.mk); if (was && core(cur) !== was) { later(1500); return false; } if (lv && !force && hold()) { later(12000); return false; }
+      m = m && m.records ? m : { key: P.mk, month: o.month || keyLabel(P.mk), gen: !!o.gen, log: [], skipped: [], records: [] };
+      m.records = m.records.filter(function (r) { return r.ps !== P.ps; }).concat(p.recs).map(function (r, i) { return [PO[r.ps] || 9, i, r]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+      m.skipped = (m.skipped || []).filter(function (x) { return x.ps !== P.ps; }).concat(p.sk); m.savedAt = Date.now(); ensureU(m.records, m.month); m.n = m.records.length; m.counts = psCounts(m.records); m.sum = monthSum(m.records); m.ok = m.records.filter(function (r) { return r.ok; }).length;
+      if (lv) {
+        clearTimeout(_as); S.records = m.records; S.skipped = m.skipped; S.batch = CHECKS.batch(S.records); S.batchOk = true; S.pvDone = false; S.arcDirty = false; clearTimeout(_dt);
+        if (!m.records.length) { S.month = ''; $('monthTag').textContent = 'माहे —'; }
       }
+      if (!m.records.length) return raw.del(P.mk).then(function () { return pick(null, P.ps); });
+      return raw.put(m, true).then(function () { return pick(m, P.ps); });
     });
   }
-  function fresh() { _prevFor = null; if (S.records.length) NIP.attach(S.records, S.month); if (!hold()) { var y = window.scrollY; show(S.cur); window.scrollTo(0, y); } if (!S.records.length) autoOpenSaved(); }
-  /* दुसरीकडचे काम आणणे: ॲप उघडताना, पुन्हा समोर आल्यावर आणि उघडे असताना दर दीड मिनिटाने */
-  var runP = null, lastP = 0, lt = null;
-  function later(ms) { clearTimeout(lt); lt = setTimeout(sync, ms); }
-  function sync() {
-    if (!cfg()) return Promise.resolve(); if (runP) return runP; lastP = Date.now();
-    return (runP = Promise.resolve(busyP).then(autoSaveNow).then(function () { return start(); }).then(function (x) { runP = null; return x; }, function () { runP = null; }));
+  // तीन बाजू: मागची सारखी स्थिती (base), इथली, Sheet ची
+  function merge3(base, L, R) {
+    var l = ids(L.recs), r = ids(R.recs), lm = marks(L.recs), rm = marks(R.recs), b = base || {}, out = [], bad = [], seen = {};
+    Object.keys(r).concat(Object.keys(l)).forEach(function (k) {
+      if (seen[k]) return; seen[k] = 1; if (lm[k] === rm[k]) { out.push([k, r[k]]); return; }
+      if (base && lm[k] === b[k]) { if (r[k]) out.push([k, r[k]]); return; }
+      if (base && rm[k] === b[k]) { if (l[k]) out.push([k, l[k]]); return; }
+      if (!base && (!l[k] || !r[k])) { out.push([k, l[k] || r[k]]); return; }
+      bad.push(k); out.push([k, r[k] || l[k]]);
+    });
+    return { recs: out.map(function (x) { return x[1]; }), sk: R.sk, bad: bad };
   }
+  // इथे माणसाने केलेला, अजून न पाठवलेला बदल आहे का (बदलांच्या नोंदीतून)
+  function edited(k, P) { var t0 = st().at[k] || 0; return CLOG.idle().then(CLOG.all).then(function (l) { return l.some(function (x) { return x.mk === P.mk && x.t > t0; }); }).catch(function () { return true; }); }
+  function done(k, x, p, remote) { bh(k, marks(remote || p.recs)); upd(function (s) { s.rev[k] = x.hash; s.lh[k] = remote ? '' : core(p); s.at[k] = Date.now(); s.by[k] = x.by || ''; delete s.conf[k]; if (remote) s.dirty[P1(k)] = 1; }); }
+  function P1(k) { return k.split('|')[0]; }
+
+  /* --- Sheet मधून आणणे --- */
+  function takePart(x, how) {
+    var k = x.key, P = split(k), s = st(), L, was;
+    return (isLive(P.mk) ? autoSaveNow() : Promise.resolve()).then(function () { return month(P.mk); }).then(function (m) {
+      L = pick(m, P.ps); was = core(L); var ch = s.rev[k] ? was !== s.lh[k] : !!L.recs.length;
+      if (x.hash === 'DEL') {
+        if (ch || !L.recs.length || how) { upd(function (q) { q.rev[k] = 'DEL'; q.lh[k] = ''; }); return 0; }
+        return place(P, { recs: [], sk: [] }, {}, was).then(function (p) { if (p) { bh(k, null); upd(function (q) { q.rev[k] = 'DEL'; q.lh[k] = ''; }); } return p ? 1 : 0; });
+      }
+      return api('get', { k: k }).then(function (g) {
+        var o = JSON.parse(g.data); if (!o.records || o.key !== P.mk) throw new Error('डेटाशीट मधील ' + keyLabel(P.mk) + ' ची माहिती अपूर्ण आहे'); var R = { recs: ensureU(o.records, o.month), sk: o.skipped || [] };
+        if (!ch || how === 'get') return place(P, R, o, was, !!how).then(function (p) { if (!p) return 0; done(k, g, p); return 1; });
+        var M = merge3(s.rev[k] ? bh(k) : null, L, R);
+        return (M.bad.length ? edited(k, P) : Promise.resolve(false)).then(function (ed) {
+          if (ed) { upd(function (q) { q.conf[k] = { at: g.savedAt, by: g.by, n: M.bad.length, no: M.bad.slice(0, 4).map(function (z) { return z.split('|')[2].split('#')[0]; }) }; }); return 0; }
+          return place(P, M, o, was).then(function (p) { if (!p) return 0; if (core(p) === core(R)) done(k, g, p); else done(k, g, p, R.recs); return 1; });
+        });
+      });
+    });
+  }
+  function pull() {
+    return api('list').then(function (l) {
+      var got = 0, s = st(), items = l.items || []; upd(function (q) { q.url = l.url || ''; q.srv = l.v; });
+      return items.reduce(function (p, x) {
+        return p.then(function () {
+          if (x.key === 'SET' || x.key === 'NIP') {
+            if (s.rev[x.key] === x.hash) return; return api('get', { k: x.key }).then(function (g) {
+              var o = JSON.parse(g.data);
+              if (x.key === 'SET') { setTake(o, st().setBase); upd(function (q) { q.setBase = o; q.rev.SET = g.hash; q.lh.SET = hash(JSON.stringify(o)); delete q.dirty.SET; }); setChk(); }
+              else { var d = st().dirty.NIP; if (!boss() || !d) NIP.put(o); else NIP.merge(o); upd(function (q) { q.rev.NIP = g.hash; if (!d) delete q.dirty.NIP; }); got++; }
+            });
+          }
+          var P = split(x.key); if (!P || s.del[x.key] || s.conf[x.key]) return; if (s.rev[x.key] === x.hash && !ARC.bad[P.mk]) return;
+          return takePart(x).then(function (n) { got += n; });
+        });
+      }, Promise.resolve()).then(function () {
+        var h = {}; items.forEach(function (x) { h[P1(x.key)] = 1; }); Object.keys(ARC.bad).forEach(function (k) { ARC.bad[k] = h[k] ? 1 : 2; }); return got;
+      });
+    });
+  }
+
+  /* --- पाठवणे --- */
+  function small(k, d, savedAt) { return { k: k, hash: hash(d), n: 0, parts: cut(d), tabs: [] }; }
+  function put(k, q, ok) {
+    q.base = st().rev[k] || ''; if (q.base === q.hash) { ok(q); return Promise.resolve(); }
+    return api('put', q).then(function (j) { if (j.conflict) { later(400); upd(function (s) { s.dirty[P1(k)] = 1; }); return; } ok(q); });
+  }
+  function sendMonth(mk, force) {
+    var sv = function () { quiet++; var p = autoSaveNow(); return p.then(function () { quiet--; }); };      // इथला बदल लगेच पाठवणारच, नव्याने खूण नको
+    return (isLive(mk) ? sv() : Promise.resolve()).then(function () { return month(mk); }).then(function (m) {
+      if (!m || !m.records) return; var ps = Object.keys(ME.user === 'sdpo' ? PSALL : PSU);
+      return ps.reduce(function (p, w) {
+        return p.then(function () {
+          var k = mk + '|' + w, s = st(), c = pick(m, w); if ((!c.recs.length && !(s.rev[k] && s.rev[k] !== 'DEL')) || (s.conf[k] && force !== k) || (force && force !== k)) return;
+          var h = core(c), T = null, th = s.th[k]; if (boss()) { T = tabs(mk, m.month, c.recs); th = hash(JSON.stringify(T)); } if (!force && s.rev[k] && s.lh[k] === h && (!boss() || s.th[k] === th)) return;
+          T = T || tabs(mk, m.month, c.recs); var t0 = Date.now(), q = { k: k, hash: hash(h + JSON.stringify(T)), n: c.recs.length, parts: cut(JSON.stringify({ key: mk, month: m.month, gen: !!m.gen, records: c.recs, skipped: c.sk })), tabs: T }; if (force) q.force = 1;
+          return put(k, q, function () { bh(k, marks(c.recs)); upd(function (x) { x.rev[k] = q.hash; x.lh[k] = h; x.th[k] = th; x.at[k] = t0; x.by[k] = ME.user; delete x.conf[k]; }); });
+        });
+      }, Promise.resolve());
+    });
+  }
+  function sendAll() {
+    var s = st(), jobs = Object.keys(s.del).map(function (k) { return ['del', k]; }).concat(Object.keys(s.dirty).sort(function (a, b) { return a < b ? 1 : -1; }).map(function (k) { return ['put', k]; }));
+    return jobs.reduce(function (p, j) {
+      return p.then(function () {
+        paint(true); var k = j[1]; if (j[0] === 'del') return api('del', { k: k }).then(function () { bh(k, null); upd(function (q) { delete q.del[k]; q.rev[k] = 'DEL'; q.lh[k] = ''; }); });
+        upd(function (q) { delete q.dirty[k]; });                                        // पाठवताना पुन्हा बदल झाला तर नव्याने खूण लागते
+        var w = k === 'SET' || k === 'NIP' ? (boss() ? put(k, small(k, JSON.stringify(k === 'SET' ? setDump() : NIP.dump() || { e: {}, m: {} })), function (q) { upd(function (x) { x.rev[k] = q.hash; x.lh[k] = q.hash; if (k === 'SET') x.setBase = JSON.parse(q.parts.join('')); }); }) : null) : sendMonth(k);
+        return Promise.resolve(w).catch(function (e) { upd(function (q) { q.dirty[k] = 1; }); throw e; });
+      });
+    }, Promise.resolve());
+  }
+  function soon(ms) { if (!cfg()) return; clearTimeout(tm); tm = setTimeout(flush, ms == null ? 2500 : ms); }
+  function later(ms) { clearTimeout(lt); lt = setTimeout(sync, ms); }
+  function ok() { upd(function (q) { q.last = Date.now(); q.err = ''; }); }
+  function oops(e) { upd(function (q) { q.err = navigator.onLine === false || /fetch|load failed|network/i.test(e && e.message || '') ? 'इंटरनेट नाही. बदल इथे जतन आहेत, इंटरनेट आल्यावर डेटाशीटमध्ये जातील.' : String(e && e.message || e); }); if (cfg()) later(30000); }
+  function one(f) { var p = chain.then(f).then(function (x) { paint(); return x; }, function (e) { oops(e); paint(); }); chain = p; return p; }   // एका वेळी एकच देवाणघेवाण
+  function flush() { clearTimeout(tm); if (!cfg()) return Promise.resolve(); var s = st(); if (!Object.keys(s.dirty).length && !Object.keys(s.del).length) return chain; return one(function () { if (!cfg()) return; return sendAll().then(ok); }); }
+  function sync() {
+    if (!cfg()) return Promise.resolve(); if (running) return running; lastP = Date.now(); clearTimeout(lt);
+    return (running = one(function () { if (!cfg()) return; return pull().then(function (n) { if (n) fresh(); note(); return sendAll(); }).then(ok); }).then(function () { running = null; }));
+  }
+  function fresh() { if (!hold()) { var y = window.scrollY; show(S.cur); window.scrollTo(0, y); } if (!S.records.length) autoOpenSaved(); }
+  function start() { if (!cfg()) return Promise.resolve(); setChk(); return sync(); }
   function tick(gap) { if (cfg() && !document.hidden && navigator.onLine !== false && Date.now() - lastP > gap) sync(); }
-  setInterval(function () { tick(85000); }, 15000);
-  ['focus', 'pageshow'].forEach(function (ev) { window.addEventListener(ev, function () { tick(15000); }); });
-  // मुख्यपानावरची सूचना
-  function confHtml() { var s = st(); return Object.keys(s.conf).map(function (k) { return '<div class="atf" style="display:block"><div><b>माहे ' + keyLabel(k) + '</b> इथे आणि दुसऱ्या फोन / संगणकावर, दोन्हीकडे बदलला आहे.<br><small class="muted">कोणती प्रत ठेवायची? Sheet मधील प्रत: ' + (s.conf[k].n || 0) + ' नोंदी, ' + fmtDT(s.conf[k].at) + '. दुसरी प्रत राहणार नाही.</small></div><div class="row" style="margin-top:8px"><button class="btn sm pri" data-shc="get" data-k="' + k + '">Sheet ची ठेवा</button><button class="btn sm" data-shc="put" data-k="' + k + '">इथली ठेवा</button></div></div>'; }).join(''); }
+  setInterval(function () { tick(30000); }, 10000);
+  ['focus', 'pageshow'].forEach(function (ev) { window.addEventListener(ev, function () { tick(8000); }); });
+  window.addEventListener('online', function () { if (cfg()) sync(); });
+  document.addEventListener('visibilitychange', function () { if (!cfg()) return; if (document.hidden) { if (Object.keys(st().dirty).length) soon(200); } else tick(5000); });
+
+  function touch(k) { if (!cfg()) return; upd(function (s) { s.dirty[k] = 1; }); soon(); }
+  function drop(mk) { if (!cfg()) return; upd(function (s) { delete s.dirty[mk]; Object.keys(PSU).forEach(function (w) { var k = mk + '|' + w; delete s.conf[k]; if (s.rev[k] && s.rev[k] !== 'DEL') s.del[k] = 1; }); }); soon(500); }
+  function allDirty() { return ARC.all().catch(function () { return []; }).then(function (a) { upd(function (s) { a.forEach(function (m) { if (m.records) s.dirty[m.key] = 1; }); if (boss() && (NIP.any() || NIP.hasX() || NIP.hasO())) s.dirty.NIP = 1; }); setChk(); }); }
+  ARC.put = function (m, heal) { return raw.put(m, heal).then(function (x) { if (m && m.records && !quiet) touch(m.key); return x; }); };
+  var big = setBig_; setBig_ = function (k, v) { big(k, v); if (k === 'rules' || k === 'heads' || k === 'fixes') setTimeout(setChk, 0); };
+
+  /* --- पडदा --- */
+  function confHtml() {
+    var s = st(); return Object.keys(s.conf).map(function (k) {
+      var P = split(k), c = s.conf[k]; return '<div class="atf" style="display:block"><div><b>' + PSALL[P.ps] + ', माहे ' + keyLabel(P.mk) + ':</b> ' + (c.no && c.no.length ? 'गुन्हा क्र. ' + esc(c.no.join(', ')) + (c.n > c.no.length ? ' आणि आणखी ' + (c.n - c.no.length) : '') : c.n + ' गुन्हे') + ' इथे आणि दुसऱ्या ठिकाणी' + (PSL[c.by] ? ' (' + PSL[c.by] + ' लॉगिन)' : '') + ', दोन्हीकडे वेगळे बदलले आहेत.<br><small class="muted">कोणता बदल ठेवायचा? बाकी गुन्ह्यांतले दोन्हीकडचे बदल तसेच राहतील.</small></div><div class="row" style="margin-top:8px"><button class="btn sm pri" data-shc="get" data-k="' + k + '">डेटाशीट मधला</button><button class="btn sm" data-shc="put" data-k="' + k + '">इथला</button></div></div>';
+    }).join('');
+  }
   function note() {
     var o = $('hmConf'), r = $('hmR'), h = cfg() ? confHtml() : ''; if (o) o.remove();
     if (h && r) r.insertAdjacentHTML('beforebegin', '<div class="card" id="hmConf" style="border-color:var(--warn)">' + h + '</div>');
   }
-  function start() {
-    if (!cfg()) return Promise.resolve(); lastP = Date.now(); return pull().then(function (n) { if (n.length) { toast(back.length ? 'माहे ' + back.map(keyLabel).join(', ') + ' Google Sheet मधून परत आणला ✓' : 'Google Sheet मधून ' + n.length + ' महिने आले ✓'); fresh(); } else if (Object.keys(ARC.bad).length && S.cur === 'home') HOME.render(); paint(); soon(1500); }).catch(function () { paint(); soon(30000); later(30000); });
-  }
-  function connect(txt) {
-    var t = String(txt || '').trim(), m = t.match(/https:\/\/script\.google\.com\/[^\s#]+\/exec/), k = (t.match(/#([0-9a-f]{20,})/) || [])[1] || key(); if (!m) { toast('/exec ने संपणारी लिंक टाका', true); return; }
-    var c = { url: m[0], key: k }; busy(true, 'Google Sheet जोडत आहे…');
-    DRV.call('list', {}, c).then(function (l) {
-      if (!l.items) throw new Error('ही लिंक बी-पार्ट सारथीच्या Sheet ची नाही');
-      lsSet(CF, JSON.stringify(c)); lsSet(KY, k); lsSet(ST, '{}');
-      return pull(l).then(function (n) { return ARC.all().then(function (a) { upd(function (s) { a.forEach(function (x) { if (x.records && !s.sent[x.key]) s.dirty[x.key] = 1; }); if (NIP.any() || NIP.hasO()) s.dirty.NIP = 1; }); return n; }); });
-    }).then(function (n) { busy(false); toast('Google Sheet जोडली ✓' + (n.length ? ' · ' + n.length + ' महिने परत आले' : '')); fresh(); render(); return flush(); }).catch(function (e) { fail(e); });
-  }
-
-  /* --- पडदा --- */
-  function code() { return $('gsCode').textContent.trim().replace('__KEY__', key()); }
+  function left() { var s = st(); return Object.keys(s.dirty).length + Object.keys(s.del).length; }
   function paint(on) {
-    var c = cfg(), s = st(), n = Object.keys(s.dirty).length + Object.keys(s.del).length, x = $('shSt'); if (!x) return;
-    $('sFoot').textContent = !c ? 'Google Sheet: जोडलेली नाही' : s.err ? 'Google Sheet: अडचण आहे' : n ? 'Google Sheet: ' + n + ' बदल बाकी' : 'Google Sheet: सर्व जतन ✓';
-    $('shOff').classList.toggle('hide', !!c); $('shOn').classList.toggle('hide', !c); if (!c) { x.innerHTML = '<span class="muted">जोडलेली नाही</span>'; return; }
-    x.innerHTML = on ? '<span style="color:var(--accent)">जतन होत आहे… ' + (n ? n + ' बाकी' : '') + '</span>' : s.err ? '<span style="color:var(--bad)">' + esc(s.err) + '</span>' : n ? '<span class="muted">' + n + ' बदल जतन व्हायचे</span>' : '<span style="color:var(--ok)">✓ सर्व जतन' + (s.last ? ' · ' + fmtDT(s.last) : '') + '</span>';
-    var a = $('shOpen'); a.classList.toggle('hide', !/^https:\/\/docs\.google\.com\//.test(s.url || '')); a.href = s.url || '#';
-    $('shConf').innerHTML = confHtml(); note();
+    var c = cfg(), s = st(), n = left(), x = $('shSt'); if (!x) return; var tx = !c ? 'लॉगिन केलेले नाही' : on ? 'डेटाशीटमध्ये जतन होत आहे…' : s.err ? s.err : n ? n + ' बदल जायचे बाकी' : '✓ सर्व जतन' + (s.last ? ', ' + fmtDT(s.last) : '');
+    $('sFoot').textContent = 'डेटाशीट: ' + tx; $('shOn').classList.toggle('hide', !c); $('shOff').classList.toggle('hide', !!c); $('shWho').textContent = c ? PSL[ME.user] : '';
+    x.textContent = tx; x.style.color = !c ? 'var(--muted)' : s.err ? 'var(--bad)' : n || on ? 'var(--muted)' : 'var(--ok)';
+    var a = $('shOpen'); a.classList.toggle('hide', !/^https:\/\/docs\.google\.com\//.test(s.url || '')); a.href = s.url || '#'; $('shConf').innerHTML = c ? confHtml() : ''; note();
   }
-  function render() { paint(); }
-  paint();
+  // निवड: फक्त अडलेल्या गुन्ह्यांसाठी एक बाजू, बाकीचे एकत्र
+  function choose(k, mine) {
+    var P = split(k); return one(function () {
+      return api('get', { k: k }).then(function (g) {
+        var o = JSON.parse(g.data), R = { recs: ensureU(o.records, o.month), sk: o.skipped || [] }; return (isLive(P.mk) ? autoSaveNow() : Promise.resolve()).then(function () { return month(P.mk); }).then(function (m) {
+          var L = pick(m, P.ps), M = merge3(st().rev[k] ? bh(k) : null, L, R); if (mine) { var l = ids(L.recs), r = ids(R.recs), bad = {}; M.bad.forEach(function (z) { bad[z] = 1; }); var rs = M.recs.filter(function (q) { return !M.bad.some(function (z) { return (r[z] || l[z]) === q; }); }); M.bad.forEach(function (z) { if (l[z]) rs.push(l[z]); }); M.recs = rs; }
+          return place(P, M, o, '', true).then(function (p) { done(k, g, p, R.recs); return sendAll(); }).then(ok);
+        });
+      });
+    }).then(function () { fresh(); });
+  }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-sh]'), c = e.target.closest('[data-shc]'), k; if (!b && !c) return;
-    if (c) {
-      k = c.dataset.k; busy(true, 'माहे ' + keyLabel(k) + '…');
-      if (c.dataset.shc === 'put') { send(k, true).then(function () { busy(false); paint(); toast('इथली प्रत Sheet मध्ये गेली ✓'); }).catch(fail); return; }
-      take(k).then(function () { busy(false); if (k === monthKey(S.month)) { clearTimeout(_as); clearTimeout(_dt); S.records = []; location.reload(); return; } toast('Sheet ची प्रत घेतली ✓'); paint(); fresh(); }).catch(fail); return;
-    }
-    if (b.dataset.sh === 'code') { copyText(code()); toast('कोड कॉपी झाला ✓'); }
-    if (b.dataset.sh === 'join') connect($('shUrl').value);
-    if (b.dataset.sh === 'now') { upd(function (s) { s.err = ''; }); autoSaveNow().then(function () { return pull(); }).then(function (n) { if (n.length) { toast('Google Sheet मधून ' + n.length + ' महिने आले ✓'); fresh(); } return flush(); }).then(function () { paint(); }).catch(fail); }
-    if (b.dataset.sh === 'pair') { var q = cfg(); copyText(q.url + '#' + q.key); toast('जोडणी कोड कॉपी झाला ✓ फक्त स्वतःलाच पाठवा'); }
-    if (b.dataset.sh === 'off' && confirm('Google Sheet ची जोडणी तोडायची?\n\nSheet मधील माहिती तशीच राहील.')) { off(); paint(); }
+    var b = e.target.closest('[data-sh]'), c = e.target.closest('[data-shc]'); if (!b && !c) return;
+    if (c) { busy(true, 'बदल एकत्र करत आहे…'); choose(c.dataset.k, c.dataset.shc === 'put').then(function () { busy(false); toast(st().conf[c.dataset.k] ? 'पुन्हा एकदा करा' : 'झाले ✓'); note(); }); return; }
+    if (b.dataset.sh === 'now') { upd(function (s) { s.err = ''; }); sync().then(function () { var s = st(); toast(s.err || 'सर्व जतन ✓', !!s.err); }); }
+    if (b.dataset.sh === 'out') LOGIN.ask();
   });
-  function off() { lsDel(CF); lsDel(ST); }
-  ARC.put = function (m) { return raw.put(m).then(function (x) { if (m && m.records) touch(m.key); return x; }); };
-  window.addEventListener('online', function () { if (Object.keys(ARC.bad).length) start(); else soon(1000); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) { if (cfg() && Object.keys(st().dirty).length) soon(300); } else { soon(1500); tick(15000); } });
-  var big = setBig_; setBig_ = function (k, v) { big(k, v); if (k === 'rules' || k === 'heads' || k === 'fixes') setTimeout(setChk, 0); };
-  function info() { var s = st(); return { on: !!cfg(), n: Object.keys(s.dirty).length + Object.keys(s.del).length, err: s.err || '', last: s.last || 0 }; }
-  return { info: info, sync: sync, note: note, setDump: setDump, setTake: setTake, setChk: setChk, cfg: cfg, touch: touch, drop: drop, start: start, render: render, off: off, flush: flush, code: code, nip: function () { if (!cfg() || quiet) return; upd(function (s) { s.dirty.NIP = 1; }); ARC.all().then(function (a) { upd(function (s) { a.forEach(function (m) { if (m.records && !s.conf[m.key]) s.dirty[m.key] = 1; }); }); soon(); }); } };
+  function info() { var s = st(); return { on: !!cfg(), n: left(), err: s.err || '', last: s.last || 0 }; }
+  setTimeout(paint, 0);
+  return { info: info, sync: sync, note: note, post: post, setDump: setDump, setTake: setTake, setChk: setChk, cfg: cfg, touch: touch, drop: drop, start: start, render: function () { paint(); }, flush: flush, allDirty: allDirty, off: function () { lsDel(ST); lsDel(BH); },
+    nip: function () { if (!cfg() || !boss()) return; upd(function (s) { s.dirty.NIP = 1; }); allDirty().then(function () { soon(); }); } };
+})();
+
+/* ---------- लॉगिन: SDPO ला सर्व, पो.स्टे. ला फक्त स्वतःचे ---------- */
+var LOGIN = (function () {
+  var KEEP = /^bps_(th|fs|typing|typing_last|snd|sound|vib|me|one)/, sel = '';
+  function wipe() {                                                                      // दुसऱ्या लॉगिनची माहिती या उपकरणावर राहू द्यायची नाही
+    clearTimeout(_as); clearTimeout(_dt); S.records = []; S.month = '';
+    return ARC.all().catch(function () { return []; }).then(function (a) { return Promise.all(a.map(function (m) { return m.key; }).concat(Object.keys(ARC.bad)).map(function (k) { return ARC.del(k); })); }).then(function () {
+      ['bps_before', 'bps_log'].forEach(function (d) { try { indexedDB.deleteDatabase(d); } catch (e) {} });
+      try { Object.keys(localStorage).forEach(function (k) { if (!KEEP.test(k)) lsDel(k); }); } catch (e) {}
+    });
+  }
+  function draw() {
+    var e = $('lgn'); if (ME.key || !SRV) { e.classList.remove('on'); return; } e.classList.add('on'); sel = sel || ME.last || '';
+    Array.prototype.forEach.call(e.querySelectorAll('[data-lg]'), function (b) { var on = b.dataset.lg === sel; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); if (sel && window.innerWidth > 1023) $('lgP').focus();
+  }
+  function say(t) { $('lgE').textContent = t || ''; }
+  function save(o) { lsSet('bps_me', JSON.stringify(o)); }
+  function go() {
+    var pw = $('lgP').value.trim(), b = $('lgGo'); if (!sel) return say('आधी SDPO किंवा पो.स्टे. निवडा'); if (!pw) return say('पासवर्ड टाका'); say(''); b.disabled = true; b.textContent = 'तपासत आहे…'; var back = function () { b.disabled = false; b.textContent = 'लॉगिन करा'; };
+    SHEET.post({ action: 'login', user: sel, pw: pw }).then(function (j) {
+      var own = lsGet('bps_own'), me = { user: j.user, key: j.token, last: j.user };
+      return ARC.all().catch(function () { return []; }).then(function (a) {
+        var has = a.length > 0, same = own === j.user || (!own && j.user === 'sdpo');
+        if (has && !same && !confirm('या उपकरणावर ' + (own ? PSL[own] + ' लॉगिनची' : 'आधीची') + ' माहिती आहे. ' + PSL[j.user] + ' लॉगिन केल्यावर ती इथून निघेल' + (own ? '; डेटाशीट मध्ये ती तशीच राहील.' + (SHEET.info().n ? '\n\nलक्ष द्या: ' + SHEET.info().n + ' बदल अजून डेटाशीट मध्ये गेलेले नाहीत, ते जातील.' : '') : '. ती आधी SDPO लॉगिनने डेटाशीट मध्ये पाठवली आहे ना?') + '\n\nपुढे जायचे?')) { back(); return; }
+        var fresh = own === j.user; return (same ? Promise.resolve() : wipe()).then(function () { lsSet('bps_own', j.user); save(me); ME.user = j.user; ME.key = j.token; return fresh ? 0 : SHEET.allDirty(); }).then(function () { location.reload(); });
+      });
+    }).catch(function (e) { back(); say(/fetch|load failed|network/i.test(e.message) ? 'इंटरनेट चालू आहे का ते पाहा' : e.message); });
+  }
+  function out(lost) { save({ last: ME.user || ME.last || '' }); if (!lost && ME.key) SHEET.post({ action: 'logout', key: ME.key }).catch(function () {}); ME.last = ME.user; ME.key = ''; draw(); if (lost) say('पुन्हा लॉगिन करा. तुमचे काम इथे सुरक्षित आहे.'); }
+  function ask() {
+    if (!confirm('या उपकरणावरून ' + PSL[ME.user] + ' लॉगिन बंद करायचे?')) return; busy(true, 'बाकी बदल पाठवत आहे…');
+    autoSaveNow().then(function () { return SHEET.flush(); }).then(function () { busy(false); if (SHEET.info().n && !confirm('काही बदल अजून डेटाशीट मध्ये गेलेले नाहीत. ते याच उपकरणावर राहतील. तरी बाहेर पडायचे?')) return; out(); });
+  }
+  $('lgn').addEventListener('click', function (e) { var b = e.target.closest('[data-lg]'); if (b) { sel = b.dataset.lg; say(''); draw(); $('lgP').focus(); } if (e.target.closest('#lgEye')) { var p = $('lgP'), t = p.type === 'password'; p.type = t ? 'text' : 'password'; $('lgEye').textContent = t ? 'लपवा' : 'दाखवा'; } });
+  $('lgF').addEventListener('submit', function (e) { e.preventDefault(); go(); });
+  draw(); return { out: out, ask: ask, draw: draw };
 })();
 
 /* ===================== v10: बदलांची नोंद =====================
@@ -10238,99 +10302,6 @@ var BACK = (function () {
   var ob = new MutationObserver(N.soon); [$('kpal'), $('pre'), $('edp'), document.body].forEach(function (x) { ob.observe(x, { attributes: true, attributeFilter: ['class'] }); });
   return N;
 })();
-</script>
-<!-- Google Sheet मध्ये paste करायचा कोड (apps-script/SheetSync.gs ची प्रत) -->
-<script type="text/plain" id="gsCode">
-/**
- * बी-पार्ट सारथी: Google Sheet जतन सेवा
- * ही Sheet फक्त प्रत आहे. बदल ॲपमध्येच करा; ॲप इथे आपोआप लिहिते.
- * @OnlyCurrentDoc
- */
-var KEY = '__KEY__';
-
-function doGet() { return out_({ ok: 1, app: 'bps-sheet' }); }
-function doPost(e) {
-  var q, lock = LockService.getScriptLock();
-  try { q = JSON.parse(e.postData.contents); } catch (x) { return out_({ err: 'विनंती समजली नाही' }); }
-  if (q.key !== KEY) return out_({ err: 'चावी जुळत नाही' });
-  try {
-    lock.waitLock(60000);
-    var f = { list: list_, put: put_, get: get_, del: del_ }[q.action];
-    return out_(f ? f(q) : { err: 'अनोळखी विनंती' });
-  } catch (x) { return out_({ err: String(x && x.message || x) }); }
-  finally { lock.releaseLock(); }
-}
-function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function book_() { return SpreadsheetApp.getActiveSpreadsheet(); }
-function hidden_(name) {
-  var s = book_().getSheetByName(name);
-  if (!s) { s = book_().insertSheet(name, book_().getNumSheets()); s.hideSheet(); }
-  return s;
-}
-function values_(s, w) { var n = s.getLastRow(); return n ? s.getRange(1, 1, n, w).getValues() : []; }
-function write_(s, row, rows) {
-  if (!rows.length) return;
-  var need = row + rows.length - 1, w = rows[0].length;
-  if (s.getMaxRows() < need) s.insertRowsAfter(s.getMaxRows(), need - s.getMaxRows());
-  if (s.getMaxColumns() < w) s.insertColumnsAfter(s.getMaxColumns(), w - s.getMaxColumns());
-  s.getRange(row, 1, rows.length, w).setNumberFormat('@').setValues(rows);
-}
-
-// _यादी: महिना, आवृत्ती, जतन वेळ, गुन्हे, तुकड्यांची खूण
-function index_() { var o = {}; values_(hidden_('_index'), 5).forEach(function (r) { if (r[0]) o[r[0]] = { key: String(r[0]), hash: String(r[1]), savedAt: +r[2] || 0, n: +r[3] || 0, gen: String(r[4]) }; }); return o; }
-function saveIndex_(o) {
-  var s = hidden_('_index'), rows = Object.keys(o).sort().map(function (k) { var x = o[k]; return [k, x.hash, String(x.savedAt), String(x.n), x.gen]; }), old = s.getLastRow();
-  write_(s, 1, rows); if (old > rows.length) s.getRange(rows.length + 1, 1, old - rows.length, 5).clearContent();
-}
-function list_() { var o = index_(); return { ok: 1, name: book_().getName(), url: book_().getUrl(), items: Object.keys(o).map(function (k) { return o[k]; }) }; }
-function put_(q) {
-  var o = index_(), cur = o[q.k];
-  if (cur && cur.hash !== q.base && cur.hash !== q.hash && !q.force) return { conflict: 1, hash: cur.hash, savedAt: cur.savedAt, n: cur.n };
-  var gen = Utilities.getUuid(), d = hidden_('_data'), parts = q.parts.map(function (t, i) { return [q.k, gen, String(i), '|' + t]; });
-  write_(d, d.getLastRow() + 1, parts);
-  (q.tabs || []).forEach(function (t) { tab_(t, q.k); });
-  o[q.k] = { hash: q.hash, savedAt: q.savedAt || 0, n: q.n || 0, gen: gen }; saveIndex_(o);
-  sweep_(d, o);
-  return { ok: 1, hash: q.hash };
-}
-// जुन्या आवृत्तीचे तुकडे काढणे (नवीन पूर्ण लिहिल्यावरच)
-function sweep_(d, o) {
-  var v = values_(d, 2), i = v.length;
-  while (i > 0) {
-    if (o[v[i - 1][0]] && o[v[i - 1][0]].gen === v[i - 1][1]) { i--; continue; }
-    var end = i; while (i > 0 && !(o[v[i - 1][0]] && o[v[i - 1][0]].gen === v[i - 1][1])) i--;
-    if (end - i >= d.getMaxRows()) d.insertRowsAfter(d.getMaxRows(), 1);
-    d.deleteRows(i + 1, end - i);
-  }
-}
-function get_(q) {
-  var x = index_()[q.k]; if (!x) return { err: 'हा महिना Sheet मध्ये नाही' };
-  var p = values_(hidden_('_data'), 4).filter(function (r) { return r[0] === q.k && r[1] === x.gen; }).sort(function (a, b) { return a[2] - b[2]; });
-  return { ok: 1, hash: x.hash, savedAt: x.savedAt, data: p.map(function (r) { return String(r[3]).slice(1); }).join('') };
-}
-function del_(q) {
-  var o = index_(); delete o[q.k]; saveIndex_(o); sweep_(hidden_('_data'), o);
-  book_().getSheets().forEach(function (s) { var n = s.getName(); if (n.charAt(0) !== '_' && n.slice(-5) === ' ' + q.k.slice(0, 4) && s.getLastRow() > 1) tab_({ name: n, rows: [] }, q.k); });
-  return { ok: 1 };
-}
-// वाचता येणारा तक्ता: त्या महिन्याच्या ओळी बदलतो, बाकी तशाच
-function tab_(t, key) {
-  var s = book_().getSheetByName(t.name); if (!s && !t.rows.length) return;
-  if (!s) s = book_().insertSheet(t.name, 0);
-  var last = s.getLastRow(), head = t.headers || s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0], w = head.length;
-  var old = last > 1 ? s.getRange(2, 1, last - 1, w).getValues().filter(function (r) { return r[0] && r[0] !== key; }) : [];
-  var rows = old.concat(t.rows.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c).slice(0, 45000); return /^[=+]/.test(c) ? ' ' + c : c; }); }));
-  var P = ['बेला', 'बोरी', 'एमआयडीसी'], atro = head[2] === 'SC / ST';
-  var part = function (r) { return /SC/.test(r[2]) ? 0 : r[2] === 'ST' ? 1 : 2; }, cmp = function (a, b) { return a < b ? -1 : a > b ? 1 : 0; };
-  rows = rows.map(function (r, i) { return { r: r, i: i }; }).sort(function (a, b) {
-    return (atro ? part(a.r) - part(b.r) || P.indexOf(a.r[3]) - P.indexOf(b.r[3]) : 0) || cmp(a.r[0], b.r[0]) || a.i - b.i;
-  }).map(function (x) { return x.r; });
-  var c = [0, 0, 0]; rows.forEach(function (r, i) { r[1] = String(atro ? ++c[part(r)] : i + 1); });
-  write_(s, 1, [head]); write_(s, 2, rows);
-  if (last > rows.length + 1) s.getRange(rows.length + 2, 1, last - rows.length - 1, w).clearContent();
-  s.setFrozenRows(1); s.getRange(1, 1, 1, w).setFontWeight('bold').setBackground('#DCE6F2');
-  if (rows.length) s.getRange(2, 1, rows.length, w).setVerticalAlignment('top').setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP);
-}
 </script>
 </body>
 </html>
