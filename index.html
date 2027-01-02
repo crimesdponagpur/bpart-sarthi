@@ -1287,7 +1287,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <button class="zst" style="border:0" data-go="log"><span class="zsq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500"/><path d="M12 8v4.500l3 1.800"/></svg></span><span class="x"><b>बदलांची नोंद</b><small>केव्हा काय बदलले ते पाहा, चुकलेला बदल परत फिरवा</small></span><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="card">
-      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 01-01-2027.5</span></h2>
+      <h2>दिसणे <span class="small muted appver" style="font-weight:400;margin-left:auto">आवृत्ती: 02-01-2027.1</span></h2>
       <div class="row" style="gap:18px">
         <div><div class="small muted" style="margin-bottom:4px">अक्षरांचा आकार</div><div class="seg" id="segFs"><button data-fs="1">अ</button><button data-fs="1.15" style="font-size:1.1em">अ</button><button data-fs="1.3" style="font-size:1.25em">अ</button></div></div>
         <div><div class="small muted" style="margin-bottom:4px">रंगसंगती</div><div class="seg" id="segTh"><button data-th="auto">आपोआप</button><button data-th="light">उजळ</button><button data-th="dark">गडद</button></div></div>
@@ -1308,7 +1308,7 @@ body[data-dock="1"] .rgsb{flex:0 1 246px}body[data-dock="1"] .rgb:has(span){padd
       <div id="shOn" class="hide">
         <div id="shConf"></div>
         <p class="muted small">ॲपमधील प्रत्येक बदल थोड्या वेळात Sheet मध्ये जातो. Sheet ही प्रत आहे, म्हणून बदल ॲपमध्येच करा.</p>
-        <div class="row"><a class="btn pri" id="shOpen" target="_blank" rel="noopener">Sheet उघडा</a><button class="btn" data-sh="now">आत्ता जतन करा</button></div>
+        <div class="row"><a class="btn pri" id="shOpen" target="_blank" rel="noopener">Sheet उघडा</a><button class="btn" data-sh="now">आत्ता आणा आणि पाठवा</button></div>
         <details class="yrmore"><summary>दुसरा फोन जोडा / जोडणी तोडा</summary>
           <p class="small muted">हा कोड दुसऱ्या फोनच्या ॲपमध्ये लिंकच्या जागी टाका, सर्व महिने तिथे येतील. हा कोड म्हणजे तुमच्या माहितीची चावी आहे, इतर कोणालाही देऊ नका.</p>
           <div class="row"><button class="btn" data-sh="pair">जोडणी कोड कॉपी करा</button><button class="btn ghost danger" data-sh="off">जोडणी तोडा</button></div>
@@ -9562,11 +9562,16 @@ var HOME = (function () {
       '<div class="zg4">' + g('b', 'yearly', 'book', 'गुन्हे', Z.a, Z.d, Z.am ? Z.am + ' ची माहिती कमी' : '') + g('v', 'atro', 'scale', 'ॲट्रॉसिटी', Z.at, Z.atd, Z.atm ? Z.atm + ' त SC / ST नाही' : '') + g('r', 'marg', 'marg', 'मर्ग', Z.g, Z.gd, Z.gm ? Z.gm + ' ची ADSI माहिती कमी' : '') + g('o', 'acci', 'car', 'अपघात', Z.x, Z.xdn, Z.xm ? Z.xm + ' ची माहिती कमी' : '') + '</div>' +
       (Z.a ? '<div class="card"><div class="zch"><h2>महिन्यानुसार गुन्हे ' + T.y + '</h2><button class="btn" data-go="cmp">तुलना पाहा</button></div><div class="zmc">' + mm.map(function (n, i) { return '<div' + (mk && i === +mk.slice(5) - 1 ? ' class="now"' : '') + ' data-tip="' + esc(MONTHS_MR[i] + ' ' + T.y + ': ' + (n === null ? 'जमा नाही' : n + ' गुन्हे')) + '">' + (n === null ? '' : n) + '<u style="height:' + Math.round((n || 0) * 134 / mx) + 'px"></u></div>'; }).join('') + '</div><div class="zml">' + MONTHS_MR.map(function (m, i) { return '<span>' + (window.innerWidth < 1024 ? i + 1 : m.replace(/^(जाने|फेब्रु|एप्रि|ऑग|सप्टें|ऑक्टो|नोव्हें|डिसें).*$/, '$1')) + '</span>'; }).join('') + '</div></div>' : '');
   }
-  function paint() { var e = $('hmP'); if (!e) return; e.innerHTML = pane(PSW.ps()); if (HOME.t) { badNote(); safeNote(HOME.t); } PSW.mark(); skyFit(); }
+  function paint() { var e = $('hmP'); if (!e) return; e.innerHTML = pane(PSW.ps()); joinNote(HOME.t); SHEET.note(); if (HOME.t) { badNote(); safeNote(HOME.t); } PSW.mark(); skyFit(); }
   function badNote() {
     var k = Object.keys(ARC.bad).sort(), o = $('hmBad'); if (o) o.remove(); if (!k.length) return;
     var w = SHEET.cfg() && !k.some(function (q) { return ARC.bad[q] === 2; });
     $('hmR').insertAdjacentHTML('beforebegin', '<div class="card" id="hmBad" style="border-color:var(--bad)"><b>माहे ' + k.map(keyLabel).join(', ') + ' ची या संगणकावरील प्रत उघडत नाही.</b><br><span class="small">' + (w ? 'Google Sheet मध्ये त्याची प्रत आहे. इंटरनेट चालू असताना ती आपोआप परत येईल.' : 'बाकी महिने सुरक्षित आहेत. त्या महिन्याची ॲप फाईल किंवा B Part पुन्हा टाका.') + '</span></div>');
+  }
+  // रिकामे ॲप आणि Sheet जोडलेली नाही: दुसरीकडचे काम इथे कसे आणायचे ते सांगणे
+  function joinNote(T) {
+    var o = $('hmJoin'); if (o) o.remove(); if ((T && T.n) || SHEET.cfg() || !$('hmR')) return;
+    $('hmR').insertAdjacentHTML('beforebegin', '<div class="card" id="hmJoin"><div class="safe"><div><b>दुसऱ्या फोन / संगणकावरचे काम इथे हवे आहे?</b><div class="small muted">इथे Google Sheet जोडलेली नाही, म्हणून ते दिसत नाही. ज्यावर काम आहे त्या ॲपच्या सेटिंगमधून "जोडणी कोड कॉपी करा" आणि तो इथे टाका.</div></div><button class="btn pri" data-safe="sheet">Google Sheet जोडा</button></div></div>');
   }
   // माहिती फक्त या फोनमध्ये असेल किंवा Sheet मध्ये जात नसेल तर सांगणे
   function safeNote(T) {
@@ -9579,7 +9584,7 @@ var HOME = (function () {
   var first = true;
   function render() {
     var e = $('hmP'); if (first) { e.classList.add('zin'); first = false; setTimeout(function () { e.classList.remove('zin'); }, 1200); } var h0 = pane(PSW.ps()); paint();
-    count().then(function (T) { if (!T || S.cur !== 'home') return; var go = function () { if (PSW.busy()) return setTimeout(go, 200); if (pane(PSW.ps()) !== h0) paint(); else { badNote(); safeNote(T); } }; go(); });
+    count().then(function (T) { if (!T || S.cur !== 'home') return; var go = function () { if (PSW.busy()) return setTimeout(go, 200); if (pane(PSW.ps()) !== h0) paint(); else { joinNote(T); SHEET.note(); badNote(); safeNote(T); } }; go(); });
   }
   return { render: render, count: count, pane: pane, paint: paint, one: one };
 })();
@@ -9766,7 +9771,7 @@ var WCELL = (function () {
 var SHEET = (function () {
   var CF = 'bps_sheet', ST = 'bps_sheet_st', KY = 'bps_sheet_key', busyP = null, tm = null, raw = { put: ARC.put, del: ARC.del }, quiet = false;
   function cfg() { var c = lsJSON(CF, null); return c && c.url && c.key ? c : null; }
-  function st() { var s = lsJSON(ST, {}); ['sent', 'dirty', 'del', 'conf'].forEach(function (k) { s[k] = s[k] || {}; }); return s; }
+  function st() { var s = lsJSON(ST, {}); ['sent', 'dirty', 'del', 'conf', 'at'].forEach(function (k) { s[k] = s[k] || {}; }); return s; }
   function upd(f) { var s = st(); f(s); lsSet(ST, JSON.stringify(s)); }
   function key() { var k = lsGet(KY); if (!k) { var a = new Uint8Array(18); crypto.getRandomValues(a); k = Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); lsSet(KY, k); } return k; }
   function hash(s) { var a = 0xdeadbeef, b = 0x41c6ce57; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (b >>> 0).toString(16) + (a >>> 0).toString(16) + s.length.toString(16); }
@@ -9826,14 +9831,15 @@ var SHEET = (function () {
   function touch(k, ms) { if (!cfg() || quiet) return; upd(function (s) { if (!s.conf[k]) s.dirty[k] = 1; delete s.del[k]; }); soon(ms); }
   function drop(k) { if (!cfg()) return; upd(function (s) { delete s.dirty[k]; delete s.conf[k]; delete s.sent[k]; s.del[k] = 1; }); soon(500); }
   function send(k, force) {
+    var t0 = Date.now();
     return pack(k).then(function (p) {
-      if (!p) return; var s = st(); if (!force && s.sent[k] === p.hash) return;
+      if (!p) return; var s = st(); if (!force && s.sent[k] === p.hash) return; /* फक्त उघडून पाहिले, बदल नाही */
       p.base = s.sent[k] || ''; if (force) p.force = 1;
       return api('put', p).then(function (j) {
-        if (!j.conflict) { upd(function (q) { q.sent[k] = p.hash; delete q.conf[k]; if (k === 'SET') q.setBase = JSON.parse(p.parts.join('')); }); return; }
+        if (!j.conflict) { upd(function (q) { q.sent[k] = p.hash; q.at[k] = t0; delete q.conf[k]; if (k === 'SET') q.setBase = JSON.parse(p.parts.join('')); }); return; }
         if (k === 'SET') return api('get', { k: k }).then(setGot);
         if (k === 'NIP') return api('get', { k: k }).then(function (g) { NIP.merge(JSON.parse(g.data)); upd(function (q) { q.sent[k] = g.hash; q.dirty[k] = 1; }); });
-        upd(function (q) { q.conf[k] = { at: j.savedAt, n: j.n }; });
+        return edited(k).then(function (ed) { if (ed) { upd(function (q) { q.conf[k] = { at: j.savedAt, n: j.n }; }); note(); } else later(500); });
       });
     });
   }
@@ -9854,27 +9860,74 @@ var SHEET = (function () {
   }
 
   /* --- Sheet मधून आणणे: या फोनवर नसलेले महिने, किंवा इथे न बदललेले पण दुसरीकडे बदललेले --- */
-  function take(k) { return api('get', { k: k }).then(function (g) { if (k === 'SET') { setGot(g); return; } var o = JSON.parse(g.data); if (k === 'NIP') NIP.merge(o); else if (!o.records || o.key !== k) throw new Error('Sheet मधील ' + k + ' ची माहिती अपूर्ण आहे'); return (k === 'NIP' ? Promise.resolve() : raw.put(o, true)).then(function () { upd(function (s) { s.sent[k] = g.hash; delete s.dirty[k]; delete s.conf[k]; }); }); }); }
+  /* v02-01: इथे न पाठवलेला खरा बदल आहे का? मजकूर Sheet सारखाच असेल तर नाही; नसेल तर बदलांच्या नोंदीत (CLOG) शेवटच्या देवाणघेवाणीनंतरचा बदल शोधतो.
+     नुसते उघडणे / दाबणे म्हणजे बदल नाही. नक्की कळले नाही तर "बदल आहे" धरतो, म्हणजे काहीही न विचारता पुसले जात नाही. */
+  function edited(k) {
+    var s = st(); if (!s.sent[k]) return Promise.resolve(true);
+    return pack(k).then(function (p) {
+      if (!p || p.hash === s.sent[k]) return false; var t0 = s.at[k] || (s.conf[k] || !s.last ? 0 : s.last - 120000);
+      return CLOG.idle().then(CLOG.all).then(function (l) { return l.some(function (x) { return x.mk === k && x.t > t0; }); });
+    }).catch(function () { return true; });
+  }
+  function isLive(k) { return !!S.records.length && monthKey(S.month) === k; }
+  // लिहिणे, उघडी पाटी किंवा चालू काम असताना उघडा महिना बदलायचा नाही
+  function hold() {
+    var a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'file' && a.type !== 'checkbox') return true;
+    return $('ov').style.display === 'grid' || document.body.classList.contains('rso') || ['kpal', 'pre', 'edp', 'bsheet'].some(function (i) { return $(i) && $(i).classList.contains('on'); }) || !!FRESH.on();
+  }
+  function load(o) {
+    clearTimeout(_as); S.records = ensureU(o.records, o.month); S.month = o.month; S.gen = !!o.gen; S.log = o.log || []; S.skipped = o.skipped || []; if (!S.gen) fix285(S.records); S.batch = CHECKS.batch(S.records); S.batchOk = true; S.pvDone = false; S.arcDirty = false;
+    clearTimeout(_dt); $('monthIn').value = S.month; $('monthTag').textContent = 'माहे ' + S.month;
+  }
+  function take(k, auto) {
+    return api('get', { k: k }).then(function (g) {
+      if (k === 'SET') { setGot(g); return; } var o = JSON.parse(g.data), put = function () { return raw.put(o, true).then(function () { done(); if (auto && isLive(k)) load(o); }); }, done = function () { upd(function (s) { s.sent[k] = g.hash; s.at[k] = Date.now(); delete s.dirty[k]; delete s.conf[k]; }); };
+      if (k === 'NIP') { NIP.merge(o); done(); return; }
+      if (!o.records || o.key !== k) throw new Error('Sheet मधील ' + k + ' ची माहिती अपूर्ण आहे');
+      if (!auto || !st().sent[k]) return put();
+      // आणेपर्यंत इथे बदल झाला असेल तर थांबणे
+      return (isLive(k) ? autoSaveNow() : Promise.resolve()).then(function () { return edited(k); }).then(function (ed) { if (ed || (isLive(k) && hold())) { later(15000); return 0; } return put(); });
+    });
+  }
   var back = [];                                                                         // या संगणकावर खराब झालेले, Sheet मधून परत आणलेले महिने
   function pull(list) {
     back = [];
     return Promise.all([ARC.all(), list ? Promise.resolve(list) : api('list')]).then(function (a) {
-      var have = {}, s = st(), live = S.records.length ? monthKey(S.month) : ''; a[0].forEach(function (m) { if (m.records) have[m.key] = 1; });
+      var have = {}, s = st(); a[0].forEach(function (m) { if (m.records) have[m.key] = 1; });
       upd(function (q) { q.url = a[1].url; q.name = a[1].name; });
       Object.keys(ARC.bad).forEach(function (k) { ARC.bad[k] = (a[1].items || []).some(function (x) { return x.key === k; }) ? 1 : 2; if (ARC.bad[k] === 1) back.push(k); });
-      var want = (a[1].items || []).filter(function (x) {
-        if (back.indexOf(x.key) >= 0) return true; if (s.del[x.key]) return false; if (x.key === 'NIP' || x.key === 'SET') return s.sent[x.key] !== x.hash; if (!have[x.key]) return true;
-        if (s.sent[x.key] === x.hash) return false;
-        if (s.sent[x.key] && !s.dirty[x.key] && x.key !== live) return true;
-        if (s.sent[x.key]) upd(function (q) { q.conf[x.key] = { at: x.savedAt, n: x.n }; delete q.dirty[x.key]; });
-        return false;
-      }).map(function (x) { return x.key; });
-      return want.reduce(function (p, k) { return p.then(function () { return take(k); }); }, Promise.resolve()).then(function () { setChk(); return want.filter(function (k) { return k !== 'NIP' && k !== 'SET'; }); });
+      var got = [];
+      return (a[1].items || []).reduce(function (p, x) { return p.then(function () { return one(x); }); }, Promise.resolve()).then(function () { setChk(); note(); return got; });
+      function one(x) {
+        var k = x.key, go = function (auto) { return take(k, auto).then(function (r) { if (r !== 0 && k !== 'NIP' && k !== 'SET') got.push(k); }); };
+        if (back.indexOf(k) >= 0) return go(); if (s.del[k]) return; if (k === 'NIP' || k === 'SET') return s.sent[k] !== x.hash ? go() : 0; if (!have[k]) return go();
+        if (!s.sent[k] || s.sent[k] === x.hash) return;
+        return edited(k).then(function (ed) {
+          if (ed) { upd(function (q) { q.conf[k] = { at: x.savedAt, n: x.n }; delete q.dirty[k]; }); return; }
+          if (isLive(k) && hold()) { later(15000); return; } return go(true);
+        });
+      }
     });
   }
-  function fresh() { _prevFor = null; if (S.records.length) NIP.attach(S.records, S.month); if (GRP[S.cur] === 'reg' || S.cur === 'home') show(S.cur); if (!S.records.length) autoOpenSaved(); }
+  function fresh() { _prevFor = null; if (S.records.length) NIP.attach(S.records, S.month); if (!hold()) { var y = window.scrollY; show(S.cur); window.scrollTo(0, y); } if (!S.records.length) autoOpenSaved(); }
+  /* दुसरीकडचे काम आणणे: ॲप उघडताना, पुन्हा समोर आल्यावर आणि उघडे असताना दर दीड मिनिटाने */
+  var runP = null, lastP = 0, lt = null;
+  function later(ms) { clearTimeout(lt); lt = setTimeout(sync, ms); }
+  function sync() {
+    if (!cfg()) return Promise.resolve(); if (runP) return runP; lastP = Date.now();
+    return (runP = Promise.resolve(busyP).then(autoSaveNow).then(function () { return start(); }).then(function (x) { runP = null; return x; }, function () { runP = null; }));
+  }
+  function tick(gap) { if (cfg() && !document.hidden && navigator.onLine !== false && Date.now() - lastP > gap) sync(); }
+  setInterval(function () { tick(85000); }, 15000);
+  ['focus', 'pageshow'].forEach(function (ev) { window.addEventListener(ev, function () { tick(15000); }); });
+  // मुख्यपानावरची सूचना
+  function confHtml() { var s = st(); return Object.keys(s.conf).map(function (k) { return '<div class="atf" style="display:block"><div><b>माहे ' + keyLabel(k) + '</b> इथे आणि दुसऱ्या फोन / संगणकावर, दोन्हीकडे बदलला आहे.<br><small class="muted">कोणती प्रत ठेवायची? Sheet मधील प्रत: ' + (s.conf[k].n || 0) + ' नोंदी, ' + fmtDT(s.conf[k].at) + '. दुसरी प्रत राहणार नाही.</small></div><div class="row" style="margin-top:8px"><button class="btn sm pri" data-shc="get" data-k="' + k + '">Sheet ची ठेवा</button><button class="btn sm" data-shc="put" data-k="' + k + '">इथली ठेवा</button></div></div>'; }).join(''); }
+  function note() {
+    var o = $('hmConf'), r = $('hmR'), h = cfg() ? confHtml() : ''; if (o) o.remove();
+    if (h && r) r.insertAdjacentHTML('beforebegin', '<div class="card" id="hmConf" style="border-color:var(--warn)">' + h + '</div>');
+  }
   function start() {
-    if (!cfg()) return; pull().then(function (n) { if (n.length) { toast(back.length ? 'माहे ' + back.map(keyLabel).join(', ') + ' Google Sheet मधून परत आणला ✓' : 'Google Sheet मधून ' + n.length + ' महिने आले ✓'); fresh(); } else if (Object.keys(ARC.bad).length && S.cur === 'home') HOME.render(); paint(); soon(1500); }).catch(function () { paint(); soon(30000); });
+    if (!cfg()) return Promise.resolve(); lastP = Date.now(); return pull().then(function (n) { if (n.length) { toast(back.length ? 'माहे ' + back.map(keyLabel).join(', ') + ' Google Sheet मधून परत आणला ✓' : 'Google Sheet मधून ' + n.length + ' महिने आले ✓'); fresh(); } else if (Object.keys(ARC.bad).length && S.cur === 'home') HOME.render(); paint(); soon(1500); }).catch(function () { paint(); soon(30000); later(30000); });
   }
   function connect(txt) {
     var t = String(txt || '').trim(), m = t.match(/https:\/\/script\.google\.com\/[^\s#]+\/exec/), k = (t.match(/#([0-9a-f]{20,})/) || [])[1] || key(); if (!m) { toast('/exec ने संपणारी लिंक टाका', true); return; }
@@ -9894,7 +9947,7 @@ var SHEET = (function () {
     $('shOff').classList.toggle('hide', !!c); $('shOn').classList.toggle('hide', !c); if (!c) { x.innerHTML = '<span class="muted">जोडलेली नाही</span>'; return; }
     x.innerHTML = on ? '<span style="color:var(--accent)">जतन होत आहे… ' + (n ? n + ' बाकी' : '') + '</span>' : s.err ? '<span style="color:var(--bad)">' + esc(s.err) + '</span>' : n ? '<span class="muted">' + n + ' बदल जतन व्हायचे</span>' : '<span style="color:var(--ok)">✓ सर्व जतन' + (s.last ? ' · ' + fmtDT(s.last) : '') + '</span>';
     var a = $('shOpen'); a.classList.toggle('hide', !/^https:\/\/docs\.google\.com\//.test(s.url || '')); a.href = s.url || '#';
-    $('shConf').innerHTML = Object.keys(s.conf).map(function (k) { return '<div class="atf" style="display:block"><div><b>माहे ' + keyLabel(k) + '</b> दुसऱ्या फोन किंवा संगणकावर बदलला आहे.<br><small class="muted">कोणती प्रत ठेवायची? Sheet: ' + (s.conf[k].n || 0) + ' नोंदी, ' + fmtDT(s.conf[k].at) + '</small></div><div class="row" style="margin-top:8px"><button class="btn sm pri" data-shc="get" data-k="' + k + '">Sheet ची</button><button class="btn sm" data-shc="put" data-k="' + k + '">या फोनची</button></div></div>'; }).join('');
+    $('shConf').innerHTML = confHtml(); note();
   }
   function render() { paint(); }
   paint();
@@ -9902,22 +9955,22 @@ var SHEET = (function () {
     var b = e.target.closest('[data-sh]'), c = e.target.closest('[data-shc]'), k; if (!b && !c) return;
     if (c) {
       k = c.dataset.k; busy(true, 'माहे ' + keyLabel(k) + '…');
-      if (c.dataset.shc === 'put') { send(k, true).then(function () { busy(false); paint(); toast('या फोनची प्रत Sheet मध्ये गेली ✓'); }).catch(fail); return; }
+      if (c.dataset.shc === 'put') { send(k, true).then(function () { busy(false); paint(); toast('इथली प्रत Sheet मध्ये गेली ✓'); }).catch(fail); return; }
       take(k).then(function () { busy(false); if (k === monthKey(S.month)) { clearTimeout(_as); clearTimeout(_dt); S.records = []; location.reload(); return; } toast('Sheet ची प्रत घेतली ✓'); paint(); fresh(); }).catch(fail); return;
     }
     if (b.dataset.sh === 'code') { copyText(code()); toast('कोड कॉपी झाला ✓'); }
     if (b.dataset.sh === 'join') connect($('shUrl').value);
-    if (b.dataset.sh === 'now') { upd(function (s) { s.err = ''; }); autoSaveNow().then(function () { return pull(); }).then(function () { return flush(); }).then(function () { paint(); }).catch(fail); }
+    if (b.dataset.sh === 'now') { upd(function (s) { s.err = ''; }); autoSaveNow().then(function () { return pull(); }).then(function (n) { if (n.length) { toast('Google Sheet मधून ' + n.length + ' महिने आले ✓'); fresh(); } return flush(); }).then(function () { paint(); }).catch(fail); }
     if (b.dataset.sh === 'pair') { var q = cfg(); copyText(q.url + '#' + q.key); toast('जोडणी कोड कॉपी झाला ✓ फक्त स्वतःलाच पाठवा'); }
     if (b.dataset.sh === 'off' && confirm('Google Sheet ची जोडणी तोडायची?\n\nSheet मधील माहिती तशीच राहील.')) { off(); paint(); }
   });
   function off() { lsDel(CF); lsDel(ST); }
   ARC.put = function (m) { return raw.put(m).then(function (x) { if (m && m.records) touch(m.key); return x; }); };
   window.addEventListener('online', function () { if (Object.keys(ARC.bad).length) start(); else soon(1000); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) { if (cfg() && Object.keys(st().dirty).length) soon(300); } else soon(1500); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { if (cfg() && Object.keys(st().dirty).length) soon(300); } else { soon(1500); tick(15000); } });
   var big = setBig_; setBig_ = function (k, v) { big(k, v); if (k === 'rules' || k === 'heads' || k === 'fixes') setTimeout(setChk, 0); };
   function info() { var s = st(); return { on: !!cfg(), n: Object.keys(s.dirty).length + Object.keys(s.del).length, err: s.err || '', last: s.last || 0 }; }
-  return { info: info, setDump: setDump, setTake: setTake, setChk: setChk, cfg: cfg, touch: touch, drop: drop, start: start, render: render, off: off, flush: flush, code: code, nip: function () { if (!cfg() || quiet) return; upd(function (s) { s.dirty.NIP = 1; }); ARC.all().then(function (a) { upd(function (s) { a.forEach(function (m) { if (m.records && !s.conf[m.key]) s.dirty[m.key] = 1; }); }); soon(); }); } };
+  return { info: info, sync: sync, note: note, setDump: setDump, setTake: setTake, setChk: setChk, cfg: cfg, touch: touch, drop: drop, start: start, render: render, off: off, flush: flush, code: code, nip: function () { if (!cfg() || quiet) return; upd(function (s) { s.dirty.NIP = 1; }); ARC.all().then(function (a) { upd(function (s) { a.forEach(function (m) { if (m.records && !s.conf[m.key]) s.dirty[m.key] = 1; }); }); soon(); }); } };
 })();
 
 /* ===================== v10: बदलांची नोंद =====================
