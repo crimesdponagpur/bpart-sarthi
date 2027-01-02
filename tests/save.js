@@ -76,5 +76,6 @@ const web = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split
     await q.evaluate(() => show('files')); await T(300); await press('[data-fresh="go"]'); await T(700); await press('[data-fresh="stop"]'); await T(1500); L.push(await n());
     return L.map(x => x.join()).join(' ') === '0,12,10/2026 4,4,10/2026 8,8,10/2026 12,12,10/2026 12,12,10/2026' || L;
   });
+  if (desk) await require('./sync.js')(b, 'http://localhost:' + web.address().port + '/', ok);
   ok(!errs.length, 'पानात चूक नाही ' + errs.slice(0, 3)); await b.close(); web.close(); console.log(bad ? '\n✗ ' + bad + ' चुका' : '\nसर्व बरोबर'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error('✗ ' + (e.stack || e).slice(0, 800)); process.exit(1); });
