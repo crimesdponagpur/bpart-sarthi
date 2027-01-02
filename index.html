@@ -9860,8 +9860,11 @@ var SHEET = (function () {
     return { recs: out.map(function (x) { return x[1]; }), sk: R.sk, bad: bad };
   }
   // इथे माणसाने केलेला, अजून न पाठवलेला बदल आहे का (बदलांच्या नोंदीतून)
-  function edited(k, P) { var t0 = st().at[k] || 0; return CLOG.idle().then(CLOG.all).then(function (l) { return l.some(function (x) { return x.mk === P.mk && x.t > t0; }); }).catch(function () { return true; }); }
-  function done(k, x, p, remote) { bh(k, marks(remote || p.recs)); upd(function (s) { s.rev[k] = x.hash; s.lh[k] = remote ? '' : core(p); s.at[k] = Date.now(); s.by[k] = x.by || ''; delete s.conf[k]; if (remote) s.dirty[P1(k)] = 1; }); }
+  function edited(k, P, at) {
+    var t0 = st().at[k], o = lsJSON('bps_sheet_st', {});                                  // पहिल्यांदा: जुन्या Sheet सोबत शेवटची देवाणघेवाण झाली तेव्हापासून
+    if (!t0) t0 = o.sent && o.sent[P.mk] ? Math.min((o.at || {})[P.mk] || (o.last || 0) - 120000, at || 0) : 0;
+    return CLOG.idle().then(CLOG.all).then(function (l) { return l.some(function (x) { return x.mk === P.mk && x.t > t0; }); }).catch(function () { return true; }); }
+  function done(k, x, p, remote) { bh(k, marks(remote || p.recs)); upd(function (s) { s.rev[k] = x.hash; s.lh[k] = remote ? '' : core(p); s.at[k] = Date.now(); s.by[k] = x.by || ''; delete s.conf[k]; if (remote || (x.by === 'old' && boss())) s.dirty[P1(k)] = 1; }); }
   function P1(k) { return k.split('|')[0]; }
 
   /* --- Sheet मधून आणणे --- */
@@ -9877,8 +9880,9 @@ var SHEET = (function () {
         var o = JSON.parse(g.data); if (!o.records || o.key !== P.mk) throw new Error('डेटाशीट मधील ' + keyLabel(P.mk) + ' ची माहिती अपूर्ण आहे'); var R = { recs: ensureU(o.records, o.month), sk: o.skipped || [] };
         if (!ch || how === 'get') return place(P, R, o, was, !!how).then(function (p) { if (!p) return 0; done(k, g, p); return 1; });
         var M = merge3(s.rev[k] ? bh(k) : null, L, R);
-        return (M.bad.length ? edited(k, P) : Promise.resolve(false)).then(function (ed) {
+        return (M.bad.length ? edited(k, P, g.savedAt) : Promise.resolve(false)).then(function (ed) {
           if (ed) { upd(function (q) { q.conf[k] = { at: g.savedAt, by: g.by, n: M.bad.length, no: M.bad.slice(0, 4).map(function (z) { return z.split('|')[2].split('#')[0]; }) }; }); return 0; }
+          if (M.bad.length && !s.rev[k]) M = R;                                          // इथे स्वतःचा बदल नाही: डेटाशीटची प्रत जशीच्या तशी
           return place(P, M, o, was).then(function (p) { if (!p) return 0; if (core(p) === core(R)) done(k, g, p); else done(k, g, p, R.recs); return 1; });
         });
       });
@@ -9909,7 +9913,7 @@ var SHEET = (function () {
   function small(k, d, savedAt) { return { k: k, hash: hash(d), n: 0, parts: cut(d), tabs: [] }; }
   function put(k, q, ok) {
     q.base = st().rev[k] || ''; if (q.base === q.hash) { ok(q); return Promise.resolve(); }
-    return api('put', q).then(function (j) { if (j.conflict) { later(400); upd(function (s) { s.dirty[P1(k)] = 1; }); return; } ok(q); });
+    return api('put', q).then(function (j) { if (j.conflict) { later(400); upd(function (s) { s.dirty[P1(k)] = 1; }); return; } ok(q, j); });
   }
   function sendMonth(mk, force) {
     var sv = function () { quiet++; var p = autoSaveNow(); return p.then(function () { quiet--; }); };      // इथला बदल लगेच पाठवणारच, नव्याने खूण नको
@@ -9920,7 +9924,7 @@ var SHEET = (function () {
           var k = mk + '|' + w, s = st(), c = pick(m, w); if ((!c.recs.length && !(s.rev[k] && s.rev[k] !== 'DEL')) || (s.conf[k] && force !== k) || (force && force !== k)) return;
           var h = core(c), T = null, th = s.th[k]; if (boss()) { T = tabs(mk, m.month, c.recs); th = hash(JSON.stringify(T)); } if (!force && s.rev[k] && s.lh[k] === h && (!boss() || s.th[k] === th)) return;
           T = T || tabs(mk, m.month, c.recs); var t0 = Date.now(), q = { k: k, hash: hash(h + JSON.stringify(T)), n: c.recs.length, parts: cut(JSON.stringify({ key: mk, month: m.month, gen: !!m.gen, records: c.recs, skipped: c.sk })), tabs: T }; if (force) q.force = 1;
-          return put(k, q, function () { bh(k, marks(c.recs)); upd(function (x) { x.rev[k] = q.hash; x.lh[k] = h; x.th[k] = th; x.at[k] = t0; x.by[k] = ME.user; delete x.conf[k]; }); });
+          return put(k, q, function (z, j) { bh(k, marks(c.recs)); upd(function (x) { x.rev[k] = q.hash; x.lh[k] = h; x.th[k] = j && j.shown === 0 ? '' : th; x.at[k] = t0; x.by[k] = ME.user; delete x.conf[k]; }); });
         });
       }, Promise.resolve());
     });

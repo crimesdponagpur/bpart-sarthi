@@ -15,7 +15,7 @@ function askPassword() {
   var a = ui.prompt('कोणाचा पासवर्ड?', ids.map(function (k, i) { return (i + 1) + ' = ' + USERS[k]; }).join('\n') + '\n\nक्रमांक लिहा:', ui.ButtonSet.OK_CANCEL); if (a.getSelectedButton() !== yes) return;
   var id = ids[+String(a.getResponseText()).trim() - 1]; if (!id) { ui.alert('1 ते 4 मधील क्रमांक लिहा.'); return; }
   var b = ui.prompt(USERS[id] + ' चा नवीन पासवर्ड', 'किमान 6 अक्षरे किंवा अंक:', ui.ButtonSet.OK_CANCEL); if (b.getSelectedButton() !== yes) return;
-  var e = setPassword_(id, b.getResponseText()); ui.alert(e || USERS[id] + ' चा पासवर्ड ठेवला. या लॉगिनने उघडलेल्या जुन्या उपकरणांवर तो पुन्हा विचारला जाईल.');
+  var e = setPassword_(id, b.getResponseText()); old_(); ui.alert(e || USERS[id] + ' चा पासवर्ड ठेवला. या लॉगिनने उघडलेल्या जुन्या उपकरणांवर तो पुन्हा विचारला जाईल.');
 }
 function logoutAll() { kick_(); SpreadsheetApp.getUi().alert('झाले. आता प्रत्येक उपकरणावर पुन्हा लॉगिन करावे लागेल.'); }
 
@@ -48,7 +48,7 @@ function doPost(e) {
   try { q = JSON.parse(e.postData.contents); } catch (x) { return out_({ err: 'विनंती समजली नाही' }); }
   try {
     if (q.action !== 'login') { u = who_(q.key); if (!u) return out_({ err: 'पुन्हा लॉगिन करा', login: 1 }); }
-    lock.waitLock(60000);
+    lock.waitLock(60000); old_();
     if (q.action === 'login') return out_(login_(q));
     if (q.action === 'logout') { props_().deleteProperty('T_' + sha_(String(q.key))); return out_({ ok: 1 }); }
     var f = { list: list_, put: put_, get: get_, del: del_ }[q.action];
@@ -83,7 +83,7 @@ function hidden_(name) {
   if (!s) { s = book_().insertSheet(name, book_().getNumSheets()); s.hideSheet(); }
   return s;
 }
-function values_(s, w) { var n = s.getLastRow(); return n ? s.getRange(1, 1, n, w).getValues() : []; }
+function values_(s, w) { if (s.getMaxColumns() < w) s.insertColumnsAfter(s.getMaxColumns(), w - s.getMaxColumns()); var n = s.getLastRow(); return n ? s.getRange(1, 1, n, w).getValues() : []; }
 function write_(s, row, rows) {
   if (!rows.length) return;
   var need = row + rows.length - 1, w = rows[0].length;
@@ -107,8 +107,8 @@ function put_(q, u) {
   var gen = Utilities.getUuid(), d = hidden_('_data'), parts = q.parts.map(function (t, i) { return [q.k, gen, String(i), '|' + t]; });
   write_(d, d.getLastRow() + 1, parts);
   o[q.k] = { hash: q.hash, savedAt: Date.now(), n: q.n || 0, gen: gen, by: u }; saveIndex_(o); sweep_(d, o);
-  if (P) { (q.tabs || []).forEach(function (t) { tab_(t, P); }); sum_(P.mk.slice(0, 4)); }
-  return { ok: 1, hash: q.hash };
+  var shown = 1; if (P) try { (q.tabs || []).forEach(function (t) { tab_(t, P); }); sum_(P.mk.slice(0, 4)); } catch (x) { shown = 0; console.error(x); }   // माहिती जतन झालेलीच आहे; तक्ते पुढच्या वेळी
+  return { ok: 1, hash: q.hash, shown: shown };
 }
 // जुन्या आवृत्तीचे तुकडे काढणे (नवीन पूर्ण लिहिल्यावरच)
 function sweep_(d, o) {
@@ -134,6 +134,24 @@ function del_(q, u) {
   return { ok: 1 };
 }
 
+/* जुन्या Sheet मधून आणलेले महिने (एका महिन्यात तिन्ही पो.स्टे.) एकदाच पो.स्टे. नुसार वेगळे करणे. मजकूर बदलत नाही.
+   by = old: पहिल्या SDPO लॉगिनला ॲप त्याचे तक्ते नव्याने मांडते */
+function old_() {
+  var o = index_(), ks = Object.keys(o).filter(function (k) { return /^\d{4}-\d\d$/.test(k); }); if (!ks.length) return;
+  var d = hidden_('_data'), t = {}; values_(d, 4).forEach(function (r) { if (o[r[0]] && o[r[0]].gen === r[1]) (t[r[0]] = t[r[0]] || []).push(r); });
+  ks.forEach(function (k) {
+    var m = JSON.parse((t[k] || []).sort(function (a, b) { return a[2] - b[2]; }).map(function (r) { return String(r[3]).slice(1); }).join('')), rows = [], n = 0;
+    Object.keys(USERS).forEach(function (u) {
+      if (u === 'sdpo') return; var c = m.records.filter(function (r) { return r.ps === u; }); n += c.length; if (!c.length) return;
+      var s = JSON.stringify({ key: k, month: m.month, gen: !!m.gen, records: c, skipped: (m.skipped || []).filter(function (x) { return x.ps === u; }) }), gen = Utilities.getUuid();
+      for (var i = 0, j = 0; i < s.length; j++) { var e = Math.min(i + 45000, s.length), h = s.charCodeAt(e - 1); if (e < s.length && h >= 0xD800 && h < 0xDC00) e--; rows.push([k + '|' + u, gen, String(j), '|' + s.slice(i, e)]); i = e; }
+      o[k + '|' + u] = { hash: 'old-' + gen, savedAt: o[k].savedAt, n: c.length, gen: gen, by: 'old' };
+    });
+    if (n !== m.records.length) throw new Error(k + ': पो.स्टे. नसलेल्या नोंदी आहेत'); write_(d, d.getLastRow() + 1, rows); delete o[k];
+  });
+  saveIndex_(o); sweep_(d, o);
+}
+
 /* --- वाचता येणारे तक्ते: गुन्हे, मर्ग, ॲट्रॉसिटी, अपघात (वर्षाला एक पान) आणि गोषवारा, हेडनुसार --- */
 var TABS = ['गुन्हे', 'मर्ग', 'ॲट्रॉसिटी', 'अपघात'], TINT = { 'गुन्हे': '#1F4E9E', 'मर्ग': '#9C2F4B', 'ॲट्रॉसिटी': '#6A3FA0', 'अपघात': '#B4530A', 'गोषवारा': '#14294D', 'हेडनुसार': '#14294D' };
 var WIDE = { 'महिना': 70, 'अ.क्र.': 46, 'पो.स्टे.': 84, 'गुन्हा क्र.': 84, 'मर्ग क्र.': 78, 'हेड': 150, 'अप.क्र. व कलम': 200, 'मर्ग क्र. व कलम': 180, 'हकिकत': 380, 'फिर्यादी व आरोपी': 260, 'फिर्यादी / खबर देणार': 220, 'घटनास्थळ': 190, 'उघड / अउघड': 84, 'SC / ST': 60 };
@@ -142,6 +160,7 @@ function sheet_(name, at) { var b = book_(), s = b.getSheetByName(name); return 
 function tab_(t, P) {
   var kind = TABS.filter(function (x) { return t.name === x + ' ' + P.mk.slice(0, 4); })[0], name = USERS[P.ps]; if (!kind) return;
   var s = book_().getSheetByName(t.name); if (!s && !t.rows.length) return; var fresh = !s; if (!s) s = sheet_(t.name);
+  if (!fresh && t.headers && s.getRange(1, 1, 1, Math.min(t.headers.length, s.getMaxColumns())).getValues()[0].join('|') !== t.headers.join('|')) { s.clear(); fresh = true; }   // जुन्या मांडणीचे पान
   var last = s.getLastRow(), head = t.headers || s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0], w = head.length, c = head.indexOf('पो.स्टे.');
   var old = last > 1 ? s.getRange(2, 1, last - 1, w).getValues().filter(function (r) { return r[0] && !(r[0] === P.mk && r[c] === name); }) : [];
   var rows = old.concat(t.rows.filter(function (r) { return r[0] === P.mk && r[c] === name && r.length === w; }).map(function (r) { return r.map(function (x) { x = String(x == null ? '' : x).slice(0, 45000); return /^[=+]/.test(x) ? ' ' + x : x; }); }));
