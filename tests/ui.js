@@ -24,6 +24,7 @@ async function seed() {
 (async () => {
   await new Promise(k => web.listen(0, k)); const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
   const c = await b.newContext(Object.assign({ serviceWorkers: 'block' }, desk ? { viewport: { width: 1366, height: 800 } } : { viewport: { width: 400, height: 860 }, isMobile: true, hasTouch: true }, process.env.SHOT ? { deviceScaleFactor: 2, colorScheme: process.env.DARK ? 'dark' : 'light' } : {})); await c.route(u => u.hostname !== 'localhost', r => r.abort());
+  await c.addInitScript(() => { window.BPS_FULL = 1; }); // लपवलेला कोडही (रजिस्टर, MCR, Sheet) तपासत राहतो
   const q = await c.newPage(), errs = [], T = x => q.waitForTimeout(x || 400); q.on('pageerror', e => errs.push(e.message)); q.on('dialog', d => d.accept());
   const ready = () => q.waitForFunction(() => typeof S !== 'undefined' && S.heads && S.heads.length); await q.goto('http://localhost:' + web.address().port + '/'); await ready(); await q.evaluate(seed); await q.reload(); await ready(); await T(2000);
   const log = () => q.evaluate(async () => { await CLOG.idle(); return (await CLOG.all()).map(x => ({ n: x.n, op: x.op, nm: x.nm, back: x.back, un: x.un, c: x.c })); });
